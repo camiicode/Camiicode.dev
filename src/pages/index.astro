@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/astro/Hero.astro';
+import SectionFX from '../components/astro/SectionFX.astro';
+import { FEATURED_PROJECTS, STATS, STUDIO_PROJECTS } from '../lib/content';
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section id="about" class="section section--about">
+    <SectionFX variant="about" />
+
+    <div class="section-shell grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
+      <div data-reveal>
+        <p class="eyebrow">About</p>
+        <h2 class="section-title mt-5" data-split>Autodidacta desde los catorce.</h2>
+        <p class="mt-6 max-w-xl leading-relaxed text-muted">
+          Empecé escribiendo interfaces por curiosidad y terminé diseñando sistemas completos:
+          producto, arquitectura, AI aplicada y dirección visual. Trabajo donde el código y el
+          diseño comparten el mismo sistema de coordenadas.
+        </p>
+        <p class="mt-4 max-w-xl leading-relaxed text-muted">
+          Hoy construyo productos con Astro, React, TypeScript y Three.js, con foco en rendimiento,
+          accesibilidad y detalle.
+        </p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-3 lg:grid-cols-1" data-reveal>
+        {
+          STATS.map((stat) => (
+            <div class="stat">
+              <span class="stat__value">{stat.value}</span>
+              <span class="stat__label">{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section section--projects">
+    <span id="all-projects" class="scroll-anchor" aria-hidden="true"></span>
+    <SectionFX variant="projects" />
+
+    <div class="section-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Featured projects</p>
+        <h2 class="section-title" data-split>Productos en producción.</h2>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-parallax-grid>
+        {
+          FEATURED_PROJECTS.map((project, index) => (
+            <article class="card-wrap" data-parallax-card data-cursor="view">
+              <div class="card-reveal" data-card-reveal>
+                <div class="card" data-tilt>
+                  <span class="card__index">{String(index + 1).padStart(2, '0')}</span>
+                  <h3 class="card__title">{project.name}</h3>
+                  <p class="card__meta">{project.meta}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" class="section section--lab">
+    <SectionFX variant="lab" />
+
+    <div class="section-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Mixxy Studio Lab</p>
+        <h2 class="section-title" data-split>En desarrollo continuo.</h2>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2" data-parallax-grid>
+        {
+          STUDIO_PROJECTS.map((item, index) => (
+            <article class="card-wrap" data-parallax-card>
+              <div class="card-reveal" data-card-reveal>
+                <div class="card" data-tilt>
+                  <span class="card__index">{index === 0 ? 'Active' : 'Building'}</span>
+                  <h3 class="card__title">{item.name}</h3>
+                  <p class="card__meta">{item.meta}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

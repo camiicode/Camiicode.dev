@@ -1,0 +1,77 @@
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Activar modo claro"
+  aria-pressed="false"
+>
+  <svg
+    class="theme-toggle__icon theme-toggle__icon--sun"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4.2"></circle>
+    <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"></path>
+  </svg>
+  <svg
+    class="theme-toggle__icon theme-toggle__icon--moon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"></path>
+  </svg>
+</button>
+
+<script>
+  import {
+    getTheme,
+    nextTheme,
+    saveTheme,
+    THEME_EVENT,
+    type Theme,
+    type ThemeChangeDetail,
+  } from '../../lib/theme';
+
+  const root = document.documentElement;
+
+  function syncToggle(): void {
+    const theme = getTheme();
+    const nextTheme = theme === 'light' ? 'oscuro' : 'claro';
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(theme === 'light'));
+      button.setAttribute('aria-label', `Activar modo ${nextTheme}`);
+    });
+
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#ece5f0' : '#191028');
+  }
+
+  function applyTheme(theme: Theme): void {
+    root.dataset.theme = theme;
+    saveTheme(theme);
+
+    syncToggle();
+    window.dispatchEvent(
+      new CustomEvent<ThemeChangeDetail>(THEME_EVENT, { detail: { theme } }),
+    );
+  }
+
+  document.addEventListener('click', (event) => {
+    const trigger = (event.target as Element | null)?.closest('[data-theme-toggle]');
+    if (!trigger) return;
+
+    applyTheme(nextTheme(getTheme()));
+  });
+
+  syncToggle();
+</script>
