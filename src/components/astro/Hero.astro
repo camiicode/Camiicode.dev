@@ -1,0 +1,86 @@
+---
+import { existsSync } from 'node:fs';
+
+import HeroScene from '../react/HeroScene';
+import CvDownload from './CvDownload.astro';
+import SocialLinks from './SocialLinks.astro';
+
+/** The black-and-white portrait that floats in front of the 3D diamond. */
+const portraitFile = new URL('../../../public/images/main-hero.png', import.meta.url);
+const hasPortrait = existsSync(portraitFile);
+const portraitSrc = '/images/main-hero.png';
+
+const crossColumns = [0, 33.333, 66.666, 100];
+---
+
+<section id="top" class="hero" data-hero>
+  <div class="grid-frame" aria-hidden="true">
+    <span class="grid-frame__v" style="left: 33.333%"></span>
+    <span class="grid-frame__v" style="left: 66.666%"></span>
+    <span class="grid-frame__h" style="top: var(--header-h)"></span>
+    <span class="grid-frame__h" style="bottom: 0"></span>
+
+    <div class="grid-crosses" style="top: var(--header-h)">
+      {crossColumns.map((left) => <span class="cross-mark grid-cross" style={`left: ${left}%`} />)}
+    </div>
+    <div class="grid-crosses" style="top: 62%">
+      {crossColumns.map((left) => <span class="cross-mark grid-cross" style={`left: ${left}%`} />)}
+    </div>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__badge" data-hero-reveal>
+        <span class="hero__badge-dot" aria-hidden="true"></span>
+        Open to Work
+      </p>
+
+      <h1 class="hero-title">
+        <span class="hero-title__kicker" data-split="load">Creative Web</span>
+        <span class="hero-title__lead" data-split="load">Developer</span>
+      </h1>
+
+      <p class="hero__rule" aria-hidden="true" data-hero-reveal></p>
+      <p class="hero__subtitle" data-hero-reveal>UX/UI Designer</p>
+
+      <p class="hero__description" data-hero-reveal>
+        Web Developer &amp; UX/UI Designer based in Medellín, Colombia. I create modern, responsive
+        and user-focused web experiences using clean code, thoughtful design and performance-driven
+        solutions.
+      </p>
+
+      <div class="hero__actions" data-hero-reveal>
+        <a class="hero-btn hero-btn--ghost" href="#contact" data-magnetic>
+          Let's talk <span aria-hidden="true">→</span>
+        </a>
+        <a class="hero-btn hero-btn--solid" href="#projects" data-magnetic>Featured Work</a>
+        <CvDownload variant="hero" />
+      </div>
+
+      <div class="hero__meta" data-hero-reveal>
+        <SocialLinks />
+      </div>
+    </div>
+
+    <div class="hero__visual" data-cursor="expand">
+      <div class="hero__canvas">
+        <HeroScene client:load />
+      </div>
+
+      {
+        hasPortrait && (
+          <figure class="hero__portrait" data-hero-portrait>
+            <img
+              src={portraitSrc}
+              alt="Retrato de Camila Torres"
+              width="1000"
+              height="973"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        )
+      }
+    </div>
+  </div>
+</section>

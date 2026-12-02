@@ -1,0 +1,33 @@
+---
+interface Props {
+  variant?: 'about' | 'projects' | 'lab' | 'footer';
+  crosses?: boolean;
+}
+
+const { variant = 'about', crosses = true } = Astro.props;
+const rows = [0, 1, 2, 3, 4];
+---
+
+<div class:list={['section-fx', `section-fx--${variant}`]} data-fx aria-hidden="true">
+  <span class="section-fx__orb section-fx__orb--violet" data-fx-orb data-fx-speed="0.3"></span>
+  <span class="section-fx__orb section-fx__orb--teal" data-fx-orb data-fx-speed="-0.22"></span>
+
+  {
+    crosses && (
+      <div class="section-fx__crosses">
+        {rows.map((row) => (
+          <div
+            class="section-fx__row"
+            data-fx-row
+            data-fx-speed={row % 2 === 0 ? 0.55 : -0.42}
+            style={`top: ${8 + row * 21}%`}
+          >
+            {[0, 1, 2, 3].map(() => (
+              <span class="cross-mark" />
+            ))}
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>
