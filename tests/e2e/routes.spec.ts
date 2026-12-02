@@ -58,9 +58,14 @@ test('unknown routes and unknown slugs render the custom 404 page', async ({ pag
   for (const route of ['/this-route-does-not-exist', '/work/unknown-project', '/blog/no-post']) {
     const response = await page.goto(route, { waitUntil: 'load' });
 
+    const notFound = page.locator('[data-not-found]');
+
     expect(response?.status(), `${route} should return 404`).toBe(404);
-    await expect(page.locator('[data-not-found]')).toBeVisible();
-    await expect(page.getByRole('link', { name: /volver|inicio|home/i })).toBeVisible();
+    await expect(notFound).toBeVisible();
+    await expect(notFound.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute(
+      'href',
+      '/',
+    );
   }
 });
 
