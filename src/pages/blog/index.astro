@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROUTES } from '../../lib/routes';
+---
+
+<BaseLayout
+  title="Blog — Camiicode"
+  description="Notas sobre ingeniería de producto, AI aplicada y desarrollo web."
+>
+  <section class="section section--projects">
+    <div class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Blog</p>
+        <h1 class="section-title" data-split>Notas de construcción.</h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted">
+          Escritos sobre arquitectura, AI aplicada y las decisiones detrás de los proyectos.
+        </p>
+      </div>
+
+      <p class="max-w-2xl text-sm leading-relaxed text-muted" data-blog-empty>
+        Todavía no hay artículos publicados.
+      </p>
+
+      <p class="mt-10">
+        <a class="social-link" href={ROUTES.home}>← Volver al inicio</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

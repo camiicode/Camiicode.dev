@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Project } from '../../lib/content';
+import { FEATURED_PROJECTS } from '../../lib/content';
+import { ROUTES } from '../../lib/routes';
+
+export function getStaticPaths() {
+  return FEATURED_PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.name} — Work — Camiicode`}
+  description={`Caso de estudio de ${project.name}: ${project.meta}.`}
+>
+  <section class="section section--projects">
+    <div class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">{project.meta}</p>
+        <h1 class="section-title" data-split>{project.name}</h1>
+      </div>
+
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">
+        Caso de estudio en preparación. El contenido completo de este proyecto se publica con la
+        colección de proyectos.
+      </p>
+
+      <p class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+        <a class="social-link" href={ROUTES.work}>← Todos los proyectos</a>
+        <a class="social-link" href={ROUTES.contact}>Hablemos</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
