@@ -1,0 +1,56 @@
+---
+interface Props {
+  variant?: 'hero' | 'footer';
+  class?: string;
+}
+
+const { variant = 'hero', class: className } = Astro.props;
+---
+
+<div class:list={['cv-download', `cv-download--${variant}`, className]} data-cv-download>
+  <a
+    class="cv-download__main"
+    href="/cv/Hoja%20de%20Vida%20-%20Camila%20Torres.pdf"
+    download="Hoja de Vida - Camila Torres.pdf"
+    data-cv-link
+    data-magnetic
+    aria-label="Descargar hoja de vida en español (PDF)"
+  >
+    <svg
+      class="cv-download__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3v11"></path>
+      <path d="m7.5 9.5 4.5 4.5 4.5-4.5"></path>
+      <path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"></path>
+    </svg>
+    <span data-cv-label>Descargar CV</span>
+  </a>
+
+  <div class="cv-download__langs" role="group" aria-label="Idioma del CV">
+    <button
+      class="cv-lang is-active"
+      type="button"
+      data-cv-lang="es"
+      aria-pressed="true"
+      aria-label="Hoja de vida en español"
+    >
+      ES
+    </button>
+    <button
+      class="cv-lang"
+      type="button"
+      data-cv-lang="en"
+      aria-pressed="false"
+      aria-label="Resume in English"
+    >
+      EN
+    </button>
+  </div>
+</div>

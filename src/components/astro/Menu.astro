@@ -1,0 +1,67 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { label: 'Home', hash: '#top' },
+  { label: 'Featured', hash: '#projects' },
+  { label: 'All Projects', hash: '#all-projects' },
+  { label: 'About', hash: '#about' },
+  { label: 'Contact', hash: '#contact' },
+];
+---
+
+<div class="site-menu" id="site-menu" data-menu aria-hidden="true" inert>
+  <div class="grid-frame" aria-hidden="true">
+    <span class="grid-frame__v" style="left: 33.333%"></span>
+    <span class="grid-frame__v" style="left: 66.666%"></span>
+    <span class="grid-frame__h" style="top: var(--header-h)"></span>
+    <span class="grid-frame__h" style="bottom: 0"></span>
+  </div>
+
+  <div class="site-menu__body" data-menu-body>
+    <nav class="site-menu__nav" aria-label="Menú principal">
+      {
+        links.map((link, index) => (
+          <a class:list={['menu-link', { 'is-active': index === 0 }]} data-menu-link href={link.hash}>
+            <span class="menu-link__inner" data-menu-link-inner>
+              {link.label}
+            </span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="site-menu__footer" data-menu-footer>
+    <div class="site-menu__footer-inner">
+      <div class="lang-switch">
+        <svg
+          class="lang-switch__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3.4 9h17.2M3.4 15h17.2"></path>
+          <path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3Z"></path>
+        </svg>
+        <span>Language</span>
+        <div class="lang-switch__options" role="group" aria-label="Language">
+          <button type="button" class="lang-option is-active" data-lang-option="es" aria-pressed="true">
+            ES
+          </button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <div class="site-menu__footer-right">
+        <ThemeToggle />
+        <SocialLinks />
+      </div>
+    </div>
+  </div>
+</div>

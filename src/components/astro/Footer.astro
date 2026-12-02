@@ -1,0 +1,55 @@
+---
+import CvDownload from './CvDownload.astro';
+
+const links = [
+  { href: 'https://github.com/camiicode', label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/camiicode', label: 'LinkedIn' },
+  { href: 'https://www.instagram.com/camiicode', label: 'Instagram' },
+  { href: 'https://www.facebook.com/camiicode', label: 'Facebook' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="site-footer">
+  <div class="section-shell">
+    <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-xl">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title mt-4" data-split>¿Construimos algo?</h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Disponible para proyectos de producto, AI y experiencias 3D en la web.
+        </p>
+
+        <div class="site-footer__actions">
+          <a class="btn" href="mailto:hola@camiicode.dev" data-magnetic>hola@camiicode.dev</a>
+          <CvDownload variant="footer" />
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Redes sociales">
+        {
+          links.map((link) => (
+            <a
+              class="social-link"
+              href={link.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              data-magnetic
+            >
+              {link.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between"
+    >
+      <p>© {year} Camiicode. Todos los derechos reservados.</p>
+      <p>Astro · React Islands · Three.js · GSAP · Lenis</p>
+    </div>
+  </div>
+</footer>
