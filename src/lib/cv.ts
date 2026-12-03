@@ -1,9 +1,6 @@
-export type CvLanguage = 'es' | 'en';
+import { resolveLanguage, type Language } from './language';
 
-/** Storage key holding the visitor's preferred CV language. */
-export const CV_STORAGE_KEY = 'cc-cv-lang';
-
-export const DEFAULT_CV_LANGUAGE: CvLanguage = 'es';
+export type CvLanguage = Language;
 
 export interface CvVariant {
   /** Public path of the PDF. */
@@ -31,36 +28,12 @@ export const CV_VARIANTS: Record<CvLanguage, CvVariant> = {
   },
 };
 
-/** Resolves the storage implementation, tolerating browsers that block it. */
-function resolveStorage(storage?: Storage | null): Storage | null {
-  if (storage !== undefined) return storage;
-
-  try {
-    return typeof localStorage === 'undefined' ? null : localStorage;
-  } catch {
-    return null;
-  }
-}
-
-/** Normalizes arbitrary input to a supported CV language. */
+/**
+ * Resolves the CV document for a language.
+ *
+ * The CV owns no preference of its own: the former CV-only storage key is gone,
+ * and the document always follows the site-wide language in `src/lib/language.ts`.
+ */
 export function resolveCvLanguage(value: string | null | undefined): CvLanguage {
-  return value === 'en' ? 'en' : DEFAULT_CV_LANGUAGE;
-}
-
-/** Reads the persisted CV language, defaulting to Spanish. */
-export function readStoredCvLanguage(storage?: Storage | null): CvLanguage {
-  try {
-    return resolveCvLanguage(resolveStorage(storage)?.getItem(CV_STORAGE_KEY));
-  } catch {
-    return DEFAULT_CV_LANGUAGE;
-  }
-}
-
-/** Persists the CV language without throwing when storage is unavailable. */
-export function saveCvLanguage(language: CvLanguage, storage?: Storage | null): void {
-  try {
-    resolveStorage(storage)?.setItem(CV_STORAGE_KEY, language);
-  } catch {
-    /* Storage can be unavailable in private mode. */
-  }
+  return resolveLanguage(value);
 }

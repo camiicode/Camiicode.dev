@@ -51,11 +51,18 @@ const path = Astro.url.pathname;
         </svg>
         <span>Language</span>
         <div class="lang-switch__options" role="group" aria-label="Language">
-          <button type="button" class="lang-option is-active" data-lang-option="es" aria-pressed="true">
+          <button type="button" class="lang-option" data-lang-option="es" aria-pressed="false">
             ES
           </button>
           <span aria-hidden="true">/</span>
-          <button type="button" class="lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+          <button
+            type="button"
+            class="lang-option is-active"
+            data-lang-option="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
         </div>
       </div>
 

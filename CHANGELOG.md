@@ -21,6 +21,9 @@ not be presented as shipped.
 -   Global navigation driven by the shared route map: Inicio, Trabajo, LAB,
     Sobre mí, CV, Blog and Contacto, with inline navigation for wide viewports
     and the existing full-screen menu for every viewport.
+-   A persisted language preference shared by the whole document: the stored
+    choice is restored before the first paint, reapplied after every view
+    transition, and mirrored on `<html lang>` and `data-lang`.
 
 ### Changed
 
@@ -29,6 +32,12 @@ not be presented as shipped.
     `/contact`.
 -   Active navigation entries are announced with `aria-current` and highlighted
     for both exact and nested routes.
+-   The menu selector and the CV download now write the same language
+    preference, so choosing a language anywhere updates the document, both
+    selectors and the downloaded document together.
+-   The default language is English while the English baseline from
+    `milestone-0.1.10` is in progress. A previously stored CV-only language is
+    migrated once, so an earlier choice is not silently discarded.
 -   Internal navigation now runs through Astro View Transitions: pages swap
     client-side, work and LAB cards morph into their case-study headings, and
     every client script re-initializes per page while releasing its listeners,
