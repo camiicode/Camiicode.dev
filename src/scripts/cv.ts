@@ -1,20 +1,13 @@
-import {
-  CV_VARIANTS,
-  readStoredCvLanguage,
-  resolveCvLanguage,
-  saveCvLanguage,
-  type CvLanguage,
-} from '../lib/cv';
-
-let delegated = false;
+import { CV_VARIANTS, type CvLanguage } from '../lib/cv';
 
 /**
- * Applies a language to every CV control currently in the document.
+ * Renders the CV controls for a language.
  *
- * The controls are re-queried on each call because the router replaces them on
- * every navigation; only the delegated click listener is bound once.
+ * This module holds no state and binds no listener: `src/scripts/language.ts`
+ * owns the single preference and calls this on boot and on every change, after
+ * re-querying the DOM because the router replaces the controls per navigation.
  */
-function applyLanguage(language: CvLanguage): void {
+export function applyCvLanguage(language: CvLanguage): void {
   const variant = CV_VARIANTS[language];
 
   document.querySelectorAll<HTMLElement>('[data-cv-download]').forEach((group) => {
@@ -35,26 +28,4 @@ function applyLanguage(language: CvLanguage): void {
       button.setAttribute('aria-pressed', String(isActive));
     });
   });
-
-  saveCvLanguage(language);
-}
-
-function onDocumentClick(event: MouseEvent): void {
-  const trigger = (event.target as Element | null)?.closest<HTMLElement>('[data-cv-lang]');
-  if (!trigger) return;
-
-  applyLanguage(resolveCvLanguage(trigger.dataset.cvLang));
-}
-
-export function initCv(): () => void {
-  if (document.querySelectorAll('[data-cv-download]').length === 0) return () => {};
-
-  if (!delegated) {
-    document.addEventListener('click', onDocumentClick);
-    delegated = true;
-  }
-
-  applyLanguage(readStoredCvLanguage());
-
-  return () => {};
 }

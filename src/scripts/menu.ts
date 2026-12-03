@@ -5,40 +5,6 @@ import { mediaMatches } from '../lib/media';
 const MENU_OPEN_EVENT = 'cc:menu-open';
 const MENU_CLOSE_EVENT = 'cc:menu-close';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-const LANGUAGE_STORAGE_KEY = 'cc-lang';
-
-type Language = 'es' | 'en';
-
-function applyLanguage(language: Language): void {
-  document.documentElement.lang = language;
-
-  document.querySelectorAll<HTMLButtonElement>('[data-lang-option]').forEach((button) => {
-    const isActive = button.dataset.langOption === language;
-    button.classList.toggle('is-active', isActive);
-    button.setAttribute('aria-pressed', String(isActive));
-  });
-
-  try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-  } catch {
-    /* Storage may be unavailable in private mode. */
-  }
-}
-
-function readStoredLanguage(): Language {
-  try {
-    return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'es';
-  } catch {
-    return 'es';
-  }
-}
-
-/** Re-applies the stored language to the buttons of the swapped document. */
-function initLanguage(): void {
-  if (document.querySelectorAll('[data-lang-option]').length === 0) return;
-
-  applyLanguage(readStoredLanguage());
-}
 
 /**
  * Binds the overlay to the current document and returns its teardown.
@@ -49,8 +15,6 @@ function initLanguage(): void {
  */
 export function initMenu(): () => void {
   const reducedMotion = mediaMatches(REDUCED_MOTION);
-
-  initLanguage();
 
   const cleanups: Array<() => void> = [];
   const menu = document.querySelector<HTMLElement>('[data-menu]');

@@ -1,6 +1,7 @@
+import { applyStoredLanguage } from '../lib/language';
 import { applyStoredTheme } from '../lib/theme';
-import { initCv } from './cv';
 import { initCursor } from './cursor';
+import { initLanguage } from './language';
 import { initMagnetic } from './magnetic';
 import { initMenu } from './menu';
 import { initScroll } from './scroll';
@@ -19,10 +20,10 @@ type Teardown = () => void;
 const INITIALIZERS: ReadonlyArray<() => Teardown> = [
   initScroll,
   initMenu,
+  initLanguage,
   initCursor,
   initMagnetic,
   initTilt,
-  initCv,
 ];
 
 let teardowns: Teardown[] = [];
@@ -54,6 +55,7 @@ document.addEventListener('astro:before-swap', teardown);
 // moment where the palette can be restored without a flash.
 document.addEventListener('astro:after-swap', () => {
   applyStoredTheme();
+  applyStoredLanguage();
 });
 
 // Safety net: if the router never announces the first page, the site must still
