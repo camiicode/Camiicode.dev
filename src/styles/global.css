@@ -522,6 +522,51 @@ html.lenis body {
     color: var(--cc-primary-light);
   }
 
+  /* Inline navigation — hidden until the viewport has room for it. */
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 1.6vw, 1.9rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--cc-header-fg) 74%, transparent);
+    transition: color 0.25s ease;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current] {
+    color: var(--cc-primary-light);
+  }
+
+  .site-nav__link[aria-current]::after {
+    content: '';
+    display: block;
+    height: 1px;
+    margin-top: 0.3rem;
+    background: currentColor;
+  }
+
+  .site-nav__link:focus-visible,
+  .menu-link:focus-visible,
+  .social-link:focus-visible {
+    outline: 2px solid var(--cc-primary-light);
+    outline-offset: 4px;
+  }
+
   /* The overlay is always dark, so the header chrome flips back to light. */
   html.menu-open .site-header {
     color: var(--cc-accent-light);
@@ -610,8 +655,17 @@ html.lenis body {
   }
 
   .menu-link:hover,
-  .menu-link.is-active {
+  .menu-link[aria-current] {
     color: var(--cc-primary-light);
+  }
+
+  .menu-link[aria-current] .menu-link__inner::after {
+    content: '';
+    display: block;
+    width: 0.75em;
+    height: 0.055em;
+    margin-top: 0.08em;
+    background: currentColor;
   }
 
   .site-menu__footer {
@@ -1096,6 +1150,30 @@ html.lenis body {
     margin-bottom: clamp(2rem, 5vw, 3.5rem);
   }
 
+  /* Shared page wrapper ------------------------------------------ */
+  .page-lead {
+    max-width: 44rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--cc-text-muted);
+  }
+
+  .page-prose {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--cc-text-muted);
+  }
+
+  .page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.75rem;
+  }
+
   /* Split text reveal -------------------------------------------- */
   .split-word {
     display: inline-block;
@@ -1243,6 +1321,30 @@ html.lenis body {
   .social-link:hover {
     color: var(--cc-accent);
   }
+
+  /* Footer navigation -------------------------------------------- */
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem clamp(1rem, 2vw, 2rem);
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .site-footer__nav a {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cc-text-muted);
+    transition: color 0.25s ease;
+  }
+
+  .site-footer__nav a:hover,
+  .site-footer__nav a[aria-current] {
+    color: var(--cc-primary-light);
+  }
 }
 
 @keyframes cc-pulse {
@@ -1268,6 +1370,10 @@ html.lenis body {
 }
 
 @media (min-width: 1024px) {
+  .site-nav {
+    display: block;
+  }
+
   .hero__inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentLayout from '../../layouts/ContentLayout.astro';
 
 /**
  * The article route exists in the public architecture, but no posts are
@@ -12,10 +12,10 @@ export function getStaticPaths() {
 }
 ---
 
-<BaseLayout title="Artículo — Camiicode" description="Artículo del blog de Camiicode.">
-  <section class="section section--projects">
-    <div class="section-shell">
-      <h1 class="section-title">Artículo</h1>
-    </div>
-  </section>
-</BaseLayout>
+<ContentLayout
+  title="Artículo — Camiicode"
+  description="Artículo del blog de Camiicode."
+  eyebrow="Blog"
+  heading="Artículo"
+  variant="projects"
+/>

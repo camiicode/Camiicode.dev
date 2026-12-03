@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentLayout from '../../layouts/ContentLayout.astro';
 import type { Project } from '../../lib/content';
 import { STUDIO_PROJECTS } from '../../lib/content';
 import { ROUTES } from '../../lib/routes';
@@ -18,26 +18,15 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<BaseLayout
+<ContentLayout
   title={`${project.name} — Lab — Camiicode`}
   description={`Experimento ${project.name} (${project.meta}) en desarrollo continuo.`}
->
-  <section class="section section--lab">
-    <div class="section-shell">
-      <div class="section-heading">
-        <p class="eyebrow">{project.meta}</p>
-        <h1 class="section-title" data-split>{project.name}</h1>
-      </div>
-
-      <p class="max-w-2xl text-sm leading-relaxed text-muted">
-        Devlog en preparación. Las notas de desarrollo, capturas y decisiones técnicas se publican
-        con la colección del LAB.
-      </p>
-
-      <p class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-        <a class="social-link" href={ROUTES.lab}>← Todo el LAB</a>
-        <a class="social-link" href={ROUTES.work}>Proyectos</a>
-      </p>
-    </div>
-  </section>
-</BaseLayout>
+  eyebrow={project.meta}
+  heading={project.name}
+  lead="Devlog en preparación. Las notas de desarrollo, capturas y decisiones técnicas se publican con la colección del LAB."
+  variant="lab"
+  links={[
+    { href: ROUTES.lab, label: '← Todo el LAB' },
+    { href: ROUTES.work, label: 'Proyectos' },
+  ]}
+/>
