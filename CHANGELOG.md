@@ -29,6 +29,11 @@ not be presented as shipped.
     `/contact`.
 -   Active navigation entries are announced with `aria-current` and highlighted
     for both exact and nested routes.
+-   Internal navigation now runs through Astro View Transitions: pages swap
+    client-side, work and LAB cards morph into their case-study headings, and
+    every client script re-initializes per page while releasing its listeners,
+    GSAP tweens and ScrollTriggers before the document is swapped. The
+    choreography is disabled under `prefers-reduced-motion`.
 
 ### Fixed
 
