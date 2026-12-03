@@ -129,11 +129,21 @@ master
         |
         ├── milestone-0.1.3_astro-view-transitions
         |
-        ├── milestone-0.1.4_theme-language-persistence
+        ├── milestone-0.1.4_language-persistence
         |
         ├── milestone-0.1.5_animation-lifecycle
         |
-        └── milestone-0.1.6_cloudflare-cicd
+        ├── milestone-0.1.6_cloudflare-cicd
+        |
+        ├── milestone-0.1.7_dependency-vulnerability-audit
+        |
+        ├── milestone-0.1.8_fullscreen-menu-cursor-ux
+        |
+        ├── milestone-0.1.9_unified-custom-cursor-links
+        |
+        ├── milestone-0.1.10_english-copy-consistency
+        |
+        └── milestone-0.1.11_system-theme-preference
 ```
 
 This example represents the development cycle for release `v0.2.0`.
@@ -493,40 +503,37 @@ Scope:
 - Transitions degrade gracefully when unsupported.
 - Reduced-motion preferences are respected.
 
-### milestone-0.1.4 — Theme & Language Persistence
+### milestone-0.1.4 — Language Preference Persistence
 
-**Branch:** `milestone-0.1.4_theme-language-persistence`
+**Branch:** `milestone-0.1.4_language-persistence`
 
 **Description:**
 
-Centralize theme and language preferences.
+Persist the visitor's language preference so it survives navigation and later visits.
+
+Theme was originally paired with this task. It is now tracked as `milestone-0.1.11 — System Theme Preference`, because the three-way Light / Dark / System model carries its own scope, risks and tests. The language behaviour itself is completed by the single-route architecture in `v0.8.0`; this task only establishes the persistence layer that architecture builds on. See `ROADMAP.md` § 8.4.
 
 Scope:
 
-- Dark/light mode persistence.
-- Pre-paint theme restoration.
-- Language preference persistence.
+- Language preference storage.
 - Consistent preference behavior between routes.
-- Theme-aware component states.
 - Language-aware navigation.
+- Restoration before visual rendering where possible.
 
 **Affected stack:** Astro, TypeScript, Vanilla JS, SCSS.
 
 **Test-first requirements:**
 
-- Theme initialization tests.
-- Persistence tests.
 - Language persistence tests.
 - Navigation consistency tests.
-- First-render flash tests.
+- First-render restoration tests.
 
 **Acceptance criteria:**
 
-- Theme selection persists between visits.
 - Language selection persists between visits.
-- Preferences are restored before visual rendering where possible.
-- All routes respect current preferences.
+- All routes respect the stored preference when `v0.8.0` ships.
 - No hydration or navigation inconsistencies.
+- Theme behaviour is out of scope and covered by `milestone-0.1.11`.
 
 ### milestone-0.1.5 — Centralized Animation Lifecycle
 
@@ -605,6 +612,197 @@ Scope:
 - Failed builds cannot be treated as successful releases.
 - Rollback procedure is documented and tested.
 - No secrets are committed to the repository.
+
+### milestone-0.1.7 — Dependency Vulnerability Audit & Remediation
+
+**Branch:** `milestone-0.1.7_dependency-vulnerability-audit`
+
+**Description:**
+
+Establish an evidence-based security baseline for the current dependency tree and remediate every non-breaking finding.
+
+Scope:
+
+- GitHub security advisories and Dependabot alerts.
+- `pnpm audit`, including the production-only view.
+- Severity and dependency-path triage (direct versus transitive).
+- Compatibility review and bundle impact of each candidate upgrade.
+- Non-breaking patch and minor upgrades.
+- Documented mitigation for deferred findings.
+- Full quality gate re-run.
+
+**Affected stack:** pnpm, `package.json`, `pnpm-lock.yaml`, GitHub Security, Cloudflare Pages, Vitest, Playwright.
+
+**Test-first requirements:**
+
+- Baseline audit recorded before any change.
+- Vulnerability regression test for the identifiers under remediation.
+- Existing suites green at every step.
+- Post-remediation audit assertion for critical and high findings.
+
+**Acceptance criteria:**
+
+- No open critical or high severity finding remains unaddressed.
+- Every finding has a recorded severity, dependency path and decision.
+- Every deferred finding has a documented mitigation and a follow-up proposal.
+- No major upgrade without owner approval.
+- No overrides or advisory suppression used to hide a finding.
+- No repository security setting modified.
+- The lockfile diff contains no unrelated churn.
+- Full quality gate passes.
+
+### milestone-0.1.8 — Full-Screen Menu Cursor UX
+
+**Branch:** `milestone-0.1.8_fullscreen-menu-cursor-ux`
+
+**Description:**
+
+Remove the magnetic attraction applied to entries inside the full-screen menu so hovering an entry stays precise, while the menu keeps its current interaction quality.
+
+The custom cursor currently pulls its ring 55% of the way towards the centre of any `a[href]`, `button` or `[data-magnetic]` element, which separates the ring from the pointer across the full-width menu rows.
+
+Scope:
+
+- A precise cursor state for menu entries.
+- An explicit decision for the overlay chrome (theme toggle, social icons).
+- A documented opt-out mechanism for future components.
+- Preserved fine-pointer, touch and reduced-motion fallbacks.
+
+**Affected stack:** Vanilla TypeScript, GSAP, Astro, Playwright.
+
+**Test-first requirements:**
+
+- Unit tests for the element-to-state resolution.
+- Unit tests for the magnetic opt-out selector.
+- E2E pointer-to-ring distance assertion over a menu entry.
+- Regression of the menu, navigation and theme suites.
+
+**Acceptance criteria:**
+
+- Menu entries no longer pull the cursor ring.
+- The cursor stays visible and correctly sized over entries.
+- Compact controls outside the menu keep their magnetic behaviour.
+- Touch and reduced-motion fallbacks unchanged.
+- No duplicate pointer listeners.
+- Keyboard navigation and active states unaffected.
+- Full quality gate passes.
+
+### milestone-0.1.9 — Unified Custom Cursor Across Links
+
+**Branch:** `milestone-0.1.9_unified-custom-cursor-links`
+
+**Description:**
+
+Make the dynamic custom cursor consistent across the interface: every interactive element runs under the custom cursor on supported fine-pointer devices, with no native pointer leaking over it and with the documented fallbacks preserved.
+
+The current reset only covers `a` and `button`, while several interactive surfaces rely on classes or data attributes and four rules still set `cursor: pointer`.
+
+Scope:
+
+- Audit of every interactive element and its cursor source.
+- One authoritative interactive selector list shared by CSS and the cursor script.
+- Extension of the `cursor: none` reset.
+- Re-scoping of conflicting `cursor: pointer` declarations.
+- Verification on every public route, the overlay and the footer.
+
+**Affected stack:** CSS, Vanilla TypeScript, GSAP, Astro, Playwright.
+
+**Test-first requirements:**
+
+- Unit test for the shared selector helper.
+- Unit test for the fallback path with a coarse pointer and reduced motion.
+- E2E computed-cursor assertions per interactive element kind.
+- E2E assertions for the fallback cursor.
+- Regression across every public route.
+
+**Acceptance criteria:**
+
+- No interactive element shows the native pointer while the custom cursor is active.
+- The custom cursor appears on every interactive element on every route.
+- Touch and reduced-motion visitors keep the native cursor.
+- No form control is left without a visible caret.
+- Focus styles, hover states and accessible names unchanged.
+- No duplicate listeners or cursor roots.
+- Full quality gate passes.
+
+### milestone-0.1.10 — English Copy Consistency
+
+**Branch:** `milestone-0.1.10_english-copy-consistency`
+
+**Description:**
+
+Unify every visible string into English as the temporary pre-i18n baseline, removing the mixed Spanish and English copy that currently shares the same screens.
+
+`v0.8.0` later makes Spanish the default language of the single-route architecture, with English available through the toggle; this task produces the consistent English baseline that the dictionaries are extracted from.
+
+Scope:
+
+- Page copy, navigation and menu labels, footer, headings, eyebrows and placeholders.
+- Accessible names, `alt` text and skip link.
+- Titles and descriptions for every route.
+- The document `lang` attribute.
+- Consistent terminology across routes.
+
+**Affected stack:** Astro, TypeScript, `src/lib` display strings, Vitest, Playwright.
+
+**Test-first requirements:**
+
+- Copy audit test failing on a maintained list of Spanish markers.
+- Assertion that the document language is `en`.
+- Extended prohibited-string scan.
+- E2E assertions of the English labels per route.
+- Regression with only the expected strings updated.
+
+**Acceptance criteria:**
+
+- No Spanish UI copy in markup, metadata or accessible names.
+- `<html lang="en">` on every route.
+- Terms are consistent across routes.
+- No factual claim added, removed or strengthened.
+- The CV selector still offers both files.
+- The prohibited brand string remains absent.
+- Full quality gate passes.
+
+### milestone-0.1.11 — System Theme Preference
+
+**Branch:** `milestone-0.1.11_system-theme-preference`
+
+**Description:**
+
+Give the visitor three theme modes — Light, Dark and System — where System follows the operating system and reacts to live changes, restoring the correct palette before first paint.
+
+This expands the theme scope of `milestone-0.1.4`, which is narrowed to language persistence because language behaviour moves to the single-route architecture in `v0.8.0`.
+
+Scope:
+
+- Three-value preference: `light`, `dark`, `system`.
+- `prefers-color-scheme` resolution with a live change listener.
+- Pre-paint restoration without flash.
+- Persistence with migration of existing `light` / `dark` values.
+- Keyboard-operable, state-exposing control.
+- Listener detach and duplicate prevention.
+- English copy for the new control.
+
+**Affected stack:** Astro, TypeScript, Vanilla JS, CSS custom properties, Playwright.
+
+**Test-first requirements:**
+
+- Preference resolution tests for the three values.
+- Storage round-trip and legacy migration tests.
+- Listener attach and detach tests.
+- Pre-paint and runtime resolution equivalence test.
+- Flash-free first paint E2E, live OS change E2E and persistence E2E.
+- Keyboard and state exposure E2E.
+
+**Acceptance criteria:**
+
+- Three modes exist and System follows the OS live.
+- The preference persists across reloads and routes.
+- No flash of the wrong palette on load or navigation.
+- Stored `light` / `dark` values keep working; unknown values fall back to System.
+- The control is keyboard operable and exposes its selected state.
+- No duplicate media query listeners accumulate.
+- Full quality gate passes.
 
 **Release target:** `v0.2.0`
 
@@ -1245,36 +1443,65 @@ Scope:
 
 # v0.8.0 — Complete Internationalization
 
-**Objective:** Deliver a complete and consistent Spanish and English experience.
+**Objective:** Deliver a complete and consistent Spanish and English experience on a single canonical route set.
 
 **Status:** Planned.
 
+## Approved i18n architecture — single route, default Spanish
+
+`v0.8.0` does not introduce language-prefixed routes. The canonical, unprefixed paths remain the only URLs:
+
+```text
+/
+/work
+/lab
+/about
+/resume
+/blog
+/contact
+```
+
+- Spanish (`es`) is the primary language and the default for every route.
+- English (`en`) is available through the language control.
+- Switching the language changes every piece of UI copy and every localized content string at runtime, and persists the choice, without changing the URL path.
+- The document `lang` attribute reflects the active language.
+- A visitor who lands on or shares a URL always receives the same path; only the rendered language differs.
+- A `/es` and `/en` prefixed route strategy is explicitly rejected: it would duplicate every URL and split the canonical identity of each page.
+
+This architecture replaces the language-prefixed strategy described in earlier drafts of this section. `milestone-0.1.10` establishes the temporary English-only baseline the dictionaries are extracted from, and `milestone-0.1.4` provides the persistence layer.
+
 ### milestone-0.7.1 — Internationalization Architecture
 
-**Branch:** `milestone-0.7.1_i18n-routing-architecture`
+**Branch:** `milestone-0.7.1_i18n-single-route-architecture`
+
+**Description:**
+
+Build the translation layer for the single-route architecture defined above. Routes do not change; only the rendered language does.
 
 Scope:
 
-- `/es` and `/en` route strategy.
-- Language-aware navigation.
-- Language switcher.
-- Translation dictionaries.
-- Localized shared components.
-- Locale-aware metadata.
-- Language persistence.
+- Translation dictionaries for UI copy, keyed by route and component.
+- Bilingual source for localized content strings.
+- Language switcher that does not alter the URL.
+- Language-aware navigation labels and metadata.
+- Language preference persistence, built on `milestone-0.1.4`.
+- Runtime application of the active language across the whole document.
+- A defined fallback when a translation is missing.
 
 **Tests first:**
 
-- Locale resolution.
-- Route mapping.
+- Locale resolution from the stored preference, defaulting to Spanish.
+- Assertion that the built output contains no language-prefixed paths.
 - Missing translation detection.
-- Language switch behavior.
+- Runtime language switch without a path change.
+- Metadata regeneration on language switch.
 
 **Acceptance criteria:**
 
-- Every supported public route has a language strategy.
-- Switching languages preserves the current page where a translation exists.
-- Missing translations have a defined fallback.
+- Routes remain unprefixed and canonical.
+- Switching language changes all UI copy and localized content without changing the path.
+- Missing translations fall back to Spanish and are reported by the tests.
+- No language-prefixed duplicate route exists anywhere in the build output.
 - No mixed-language navigation.
 
 ### milestone-0.7.2 — Complete Content Localization
@@ -1295,43 +1522,56 @@ Scope:
 - Contact.
 - Error pages.
 
+Every item above is authored in both Spanish and English and renders in the active language on the same path.
+
 **Tests first:**
 
-- Translation coverage.
-- Content schema validation.
-- Language-specific navigation.
-- Language-specific metadata.
+- Translation coverage per route, in both languages.
+- Content schema validation for both language variants.
+- Language-specific metadata generation.
+- Assertion that no internal link carries a language prefix.
 
 **Acceptance criteria:**
 
-- All published content is available in Spanish and English according to the approved translation policy.
-- No accidental language mixing.
-- All internal links point to the correct locale.
+- All published content is available in Spanish and English.
+- No accidental language mixing within a page.
+- Every internal link resolves to the same unprefixed route regardless of the active language.
+- The active language is announced through the document `lang` attribute.
 
 ### milestone-0.7.3 — International SEO
 
 **Branch:** `milestone-0.7.3_i18n-seo`
 
+**Description:**
+
+Validate the search-facing behaviour of a single-URL, two-language site.
+
 Scope:
 
-- Canonical URLs.
-- `hreflang`.
-- Language-specific Open Graph metadata.
-- Localized sitemap.
+- One canonical URL per route, identical for both languages.
+- Dynamic `lang` attribute that follows the active language.
+- Language-aware titles, descriptions and Open Graph metadata, resolved from the active language.
 - Language-aware structured data.
+- Sitemap entries that list each canonical route exactly once.
+- No `hreflang` alternates, because no alternate URLs exist.
 
 **Tests first:**
 
-- Canonical integrity.
-- `hreflang` validation.
-- Sitemap validation.
+- Canonical integrity: exactly one canonical URL per route.
+- Assertion that no `hreflang` alternate is emitted for an unprefixed route.
+- Sitemap validation: one entry per canonical route.
 - Duplicate metadata detection.
+- Structured data validation against the active language.
 
 **Acceptance criteria:**
 
-- Search engines can identify language variants.
-- Each translated page has an appropriate canonical URL.
-- No duplicate or contradictory locale metadata.
+- Each route declares exactly one canonical URL.
+- The `lang` attribute and the metadata agree with the rendered language.
+- The sitemap lists each canonical route once.
+- No `/es` or `/en` duplicate entry appears in the sitemap or in structured data.
+- No conflicting locale metadata is emitted.
+
+**Trade-off:** with one URL per page, search engines index the default Spanish version. That is the accepted consequence of the approved architecture and must be stated in the release notes.
 
 **Release target:** `v0.8.0`
 
