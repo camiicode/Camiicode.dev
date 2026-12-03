@@ -7,8 +7,8 @@ import { FEATURED_PROJECTS, STUDIO_PROJECTS } from '../../src/lib/content';
 import { applyStoredTheme } from '../../src/lib/theme';
 import { projectViewTransitionName } from '../../src/lib/transitions';
 import { initCursor } from '../../src/scripts/cursor';
-import { initCv } from '../../src/scripts/cv';
 import { initMagnetic } from '../../src/scripts/magnetic';
+import { initLanguage } from '../../src/scripts/language';
 import { initMenu } from '../../src/scripts/menu';
 import { initScroll } from '../../src/scripts/scroll';
 import { initTilt } from '../../src/scripts/tilt';
@@ -75,7 +75,7 @@ describe('script lifecycle', () => {
     ['cursor', initCursor],
     ['magnetic', initMagnetic],
     ['tilt', initTilt],
-    ['cv', initCv],
+    ['language', initLanguage],
   ])('%s exports an init function that returns a teardown', (_name, init) => {
     expect(typeof init).toBe('function');
 
@@ -86,7 +86,7 @@ describe('script lifecycle', () => {
   });
 
   it('initializes nothing at import time', () => {
-    ['menu', 'scroll', 'cursor', 'magnetic', 'tilt', 'cv'].forEach((name) => {
+    ['menu', 'scroll', 'cursor', 'magnetic', 'tilt', 'language'].forEach((name) => {
       const source = read(`src/scripts/${name}.ts`);
 
       // A module-level boot call sits at column 0; the same call inside an

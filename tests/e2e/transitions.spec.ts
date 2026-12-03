@@ -58,14 +58,14 @@ test('updates the active navigation state after a client-side navigation', async
   await expect(page.locator('[data-menu] [aria-current="page"]')).toHaveCount(1);
 });
 
-test('history navigation keeps the theme and the CV language', async ({ page }) => {
+test('history navigation keeps the theme and the language', async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' });
   const stamp = await stampDocument(page);
 
-  await page.locator('#top [data-cv-lang="en"]').click();
+  await page.locator('#top [data-cv-lang="es"]').click();
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('cc-cv-lang')))
-    .toBe('en');
+    .poll(() => page.evaluate(() => localStorage.getItem('cc-lang')))
+    .toBe('es');
 
   await page.locator('[data-menu-toggle]').click();
   await page.locator('[data-menu] [data-theme-toggle]').first().click();
@@ -75,6 +75,7 @@ test('history navigation keeps the theme and the CV language', async ({ page }) 
   await page.locator('[data-primary-nav] a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 
   await page.goBack();
 
@@ -85,7 +86,7 @@ test('history navigation keeps the theme and the CV language', async ({ page }) 
   const cvHref = await page
     .locator('#top [data-cv-download] [data-cv-link]')
     .getAttribute('href');
-  expect(cvHref).toContain('Curriculum');
+  expect(cvHref).toContain('Hoja');
 
   await page.goForward();
 
