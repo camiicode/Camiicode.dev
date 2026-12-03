@@ -271,17 +271,3 @@ window.addEventListener('cc:menu-open', () => {
 window.addEventListener('cc:menu-close', () => {
   lenis?.start();
 });
-
-/** Menu links close the overlay first, then request the scroll here. */
-window.addEventListener('cc:menu-navigate', (event) => {
-  const hash = (event as CustomEvent<{ hash?: string }>).detail?.hash;
-  lenis?.start();
-
-  if (!hash || hash === '#') return;
-
-  const target = document.querySelector<HTMLElement>(hash);
-  if (!target) return;
-
-  if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.2 });
-  else target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-});

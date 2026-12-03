@@ -1,9 +1,31 @@
 ---
+import { NAV_ITEMS, ROUTES, ariaCurrentValue } from '../../lib/routes';
+
+const path = Astro.url.pathname;
 ---
 
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
-    <a class="site-header__brand" href="#top" aria-label="Camiicode — inicio">CAMIICODE</a>
+    <a class="site-header__brand" href={ROUTES.home} aria-label="Camiicode — inicio">CAMIICODE</a>
+
+    <nav class="site-nav" aria-label="Navegación principal" data-primary-nav>
+      <ul class="site-nav__list">
+        {
+          NAV_ITEMS.map((item) => (
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link"
+                href={item.href}
+                data-nav-link={item.id}
+                aria-current={ariaCurrentValue(path, item.id)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
     <button
       class="menu-toggle"

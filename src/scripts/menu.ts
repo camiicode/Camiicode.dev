@@ -2,11 +2,6 @@ import gsap from 'gsap';
 
 const MENU_OPEN_EVENT = 'cc:menu-open';
 const MENU_CLOSE_EVENT = 'cc:menu-close';
-const MENU_NAVIGATE_EVENT = 'cc:menu-navigate';
-
-interface MenuNavigateDetail {
-  hash: string;
-}
 
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -112,18 +107,12 @@ if (menu && toggle) {
     if (event.key === 'Escape' && isOpen) closeMenu();
   });
 
+  /**
+   * Menu entries are real application routes, so the browser must follow them.
+   * The overlay only closes first; navigation is never intercepted.
+   */
   links.forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-
-      const hash = link.getAttribute('href') ?? '';
-      links.forEach((item) => item.classList.toggle('is-active', item === link));
-
-      closeMenu(false);
-      window.dispatchEvent(
-        new CustomEvent<MenuNavigateDetail>(MENU_NAVIGATE_EVENT, { detail: { hash } }),
-      );
-    });
+    link.addEventListener('click', () => closeMenu(false));
   });
 }
 
