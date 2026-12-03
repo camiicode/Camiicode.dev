@@ -16,12 +16,19 @@ not be presented as shipped.
 
 ### Added
 
--   Reserved for changes merged into the integration branch and intended
-    for the next release.
+-   Shared page shell and reusable page wrapper, so every public route renders
+    the same header, full-screen menu, footer, hairline grid and skip link.
+-   Global navigation driven by the shared route map: Inicio, Trabajo, LAB,
+    Sobre mí, CV, Blog and Contacto, with inline navigation for wide viewports
+    and the existing full-screen menu for every viewport.
 
 ### Changed
 
--   Reserved for modifications to existing functionality.
+-   Navigation links now target real application routes instead of
+    homepage-only anchors, and the footer contact call to action points at
+    `/contact`.
+-   Active navigation entries are announced with `aria-current` and highlighted
+    for both exact and nested routes.
 
 ### Fixed
 
