@@ -29,6 +29,14 @@ not be presented as shipped.
 -   A persisted language preference shared by the whole document: the stored
     choice is restored before the first paint, reapplied after every view
     transition, and mirrored on `<html lang>` and `data-lang`.
+-   A GitHub Actions quality gate that runs `pnpm astro check`,
+    `pnpm test:unit`, `pnpm test:e2e` and `pnpm build` on every pull request into
+    `DEV` or `master` and every push to either branch, uploading the Playwright
+    report when a step fails.
+-   `docs/DEPLOYMENT.md`, documenting the Cloudflare Pages Git integration, the
+    production and preview branches, environment variable handling, and the
+    rollback procedure through both the dashboard and a `git revert` pull
+    request.
 
 ### Changed
 
@@ -43,6 +51,9 @@ not be presented as shipped.
 -   The default language is English while the English baseline from
     `milestone-0.1.10` is in progress. A previously stored CV-only language is
     migrated once, so an earlier choice is not silently discarded.
+-   Local environment files are ignored by pattern instead of two hardcoded
+    names, so `.env.local` and other variants can no longer be committed by
+    accident; `.env.example` stays committable for documentation.
 -   Internal navigation now runs through Astro View Transitions: pages swap
     client-side, work and LAB cards morph into their case-study headings, and
     every client script re-initializes per page while releasing its listeners,
