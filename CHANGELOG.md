@@ -21,6 +21,11 @@ not be presented as shipped.
 -   Global navigation driven by the shared route map: Inicio, Trabajo, LAB,
     Sobre mí, CV, Blog and Contacto, with inline navigation for wide viewports
     and the existing full-screen menu for every viewport.
+-   A centralized animation lifecycle: one controller owns the page
+    initializers, mounting is idempotent, teardown runs newest-first and a
+    changing `prefers-reduced-motion` preference re-applies every effect.
+-   A read-only `window.__ccAnimation` audit surface reporting the live Lenis,
+    cursor, resize and ScrollTrigger counts, plus Three.js scene lifetime.
 -   A persisted language preference shared by the whole document: the stored
     choice is restored before the first paint, reapplied after every view
     transition, and mirrored on `<html lang>` and `data-lang`.
@@ -46,7 +51,14 @@ not be presented as shipped.
 
 ### Fixed
 
--   Reserved for bug fixes.
+-   Smooth scrolling, the custom cursor and magnetic effects no longer outlive
+    the page they belong to, and turning reduced motion on releases the smooth
+    scroller instead of waiting for a reload.
+-   ScrollTrigger recalculates once per resize burst instead of once per resize
+    event, and any trigger created outside the page context is killed on
+    teardown.
+-   The hero scene now releases its WebGL context when it is disposed, so
+    navigating back and forth cannot exhaust the browser's context limit.
 
 ### Removed
 

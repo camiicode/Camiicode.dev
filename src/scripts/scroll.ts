@@ -1,49 +1,14 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-
 import { getHeroScroll } from '../lib/heroScroll';
 import { mediaMatches } from '../lib/media';
+import { onCoalescedResize } from '../lib/resize';
+import { getSmoothScroll, releaseSmoothScroll } from '../lib/smoothScroll';
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
-/**
- * Lenis drives the whole document, so it is created once and reused across
- * navigations: creating a second instance would fight the first one.
- */
-let lenis: Lenis | null = null;
-let lenisCreated = false;
-
 function hasBrowserMedia(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function';
-}
-
-function getSmoothScroll(): Lenis | null {
-  if (lenisCreated) return lenis;
-  if (!hasBrowserMedia()) return null;
-
-  lenisCreated = true;
-
-  if (mediaMatches(REDUCED_MOTION)) return null;
-
-  const instance = new Lenis({
-    duration: 1.1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    touchMultiplier: 1.4,
-    wheelMultiplier: 1,
-  });
-
-  instance.on('scroll', () => ScrollTrigger.update());
-
-  gsap.ticker.add((time) => {
-    instance.raf(time * 1000);
-  });
-  gsap.ticker.lagSmoothing(0);
-
-  lenis = instance;
-
-  return lenis;
 }
 
 /** Splits a heading into masked words so each one can slide into place. */
@@ -90,8 +55,17 @@ export function initScroll(): () => void {
   gsap.registerPlugin(ScrollTrigger);
 
   const reducedMotion = mediaMatches(REDUCED_MOTION);
-  const smooth = getSmoothScroll();
+
+  // A visitor who turns motion off mid-session must lose the smoothing too.
+  if (reducedMotion) releaseSmoothScroll();
+
+  const smooth = reducedMotion ? null : getSmoothScroll();
   const heroScroll = getHeroScroll();
+
+  // Everything this page creates is above this line, so anything newer is hers
+  // to kill on teardown even if it escaped the GSAP context.
+  const baseline = new Set(ScrollTrigger.getAll());
+  let disposed = false;
 
   smooth?.start();
 
@@ -266,6 +240,18 @@ export function initScroll(): () => void {
     });
   });
 
+  /** One recalculation per resize burst, never one per event. */
+  const stopResize = onCoalescedResize(() => ScrollTrigger.refresh());
+
+  /** Layout shifts once the webfonts land, so the measurements must be redone. */
+  if ('fonts' in document) {
+    document.fonts.ready
+      .then(() => {
+        if (!disposed) ScrollTrigger.refresh();
+      })
+      .catch(() => {});
+  }
+
   /** Hero portrait drifts against the pointer to read as depth over the 3D diamond. */
   const heroPortrait = document.querySelector<HTMLElement>('[data-hero-portrait]');
   let removePortraitDrift = (): void => {};
@@ -313,6 +299,10 @@ export function initScroll(): () => void {
   ScrollTrigger.refresh();
 
   return () => {
+    disposed = true;
+
+    stopResize();
+
     document.removeEventListener('click', onAnchorClick);
     window.removeEventListener('cc:menu-open', onMenuOpen);
     window.removeEventListener('cc:menu-close', onMenuClose);
@@ -320,6 +310,17 @@ export function initScroll(): () => void {
     removePortraitDrift();
     context.revert();
 
-    smooth?.start();
+    // The context owns every trigger; this kills any that escaped it.
+    ScrollTrigger.getAll().forEach((trigger) => {
+      if (!baseline.has(trigger)) trigger.kill();
+    });
+
+    if (reducedMotion) releaseSmoothScroll();
+    else smooth?.start();
   };
+}
+
+/** Live ScrollTrigger total, reported by the animation audit. */
+export function scrollTriggerCount(): number {
+  return ScrollTrigger.getAll().length;
 }
