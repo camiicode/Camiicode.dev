@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 
+import { animationAudit } from '../lib/animationAudit';
 import { mediaMatches } from '../lib/media';
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
@@ -30,7 +31,7 @@ const EMPTY_TARGET: CursorTarget = { state: 'default', element: null };
  */
 let refs: CursorRefs | null = null;
 let target: CursorTarget = EMPTY_TARGET;
-let listenersBound = false;
+let unbindListeners: (() => void) | null = null;
 
 /** Resolves the cursor state for the element currently under the pointer. */
 function resolveTarget(node: EventTarget | null): CursorTarget {
@@ -93,31 +94,53 @@ function handlePointerMove(event: PointerEvent): void {
   current.dotY(pointer.y);
 }
 
-/** Document-level listeners must survive navigation, so they are bound once. */
+/**
+ * Binds the document-level listeners for the current page.
+ *
+ * The guard makes a double init harmless, but the listeners are no longer
+ * permanent: the page teardown removes them so nothing survives a navigation
+ * that it does not belong to.
+ */
 function bindListeners(): void {
-  if (listenersBound) return;
-  listenersBound = true;
+  if (unbindListeners) return;
 
-  document.addEventListener('pointermove', handlePointerMove, { passive: true });
-
-  document.addEventListener('pointerover', (event) => {
+  const onPointerOver = (event: Event): void => {
     if (!refs) return;
 
     target = resolveTarget(event.target);
     applyState(target.state);
-  });
+  };
 
-  document.addEventListener('pointerleave', () => {
+  const onPointerLeave = (): void => {
     if (refs) refs.root.dataset.visible = 'false';
-  });
+  };
 
-  document.addEventListener('pointerenter', () => {
+  const onPointerEnter = (): void => {
     if (refs) refs.root.dataset.visible = 'true';
-  });
+  };
 
-  window.addEventListener('blur', () => {
+  const onBlur = (): void => {
     if (refs) refs.root.dataset.visible = 'false';
-  });
+  };
+
+  document.addEventListener('pointermove', handlePointerMove, { passive: true });
+  document.addEventListener('pointerover', onPointerOver);
+  document.addEventListener('pointerleave', onPointerLeave);
+  document.addEventListener('pointerenter', onPointerEnter);
+  window.addEventListener('blur', onBlur);
+
+  animationAudit.cursorBinds += 1;
+
+  unbindListeners = () => {
+    document.removeEventListener('pointermove', handlePointerMove);
+    document.removeEventListener('pointerover', onPointerOver);
+    document.removeEventListener('pointerleave', onPointerLeave);
+    document.removeEventListener('pointerenter', onPointerEnter);
+    window.removeEventListener('blur', onBlur);
+
+    unbindListeners = null;
+    animationAudit.cursorUnbinds += 1;
+  };
 }
 
 export function initCursor(): () => void {
@@ -128,6 +151,7 @@ export function initCursor(): () => void {
   if (!root || !ring || !dot) return () => {};
 
   if (!mediaMatches(FINE_POINTER) || mediaMatches(REDUCED_MOTION)) {
+    unbindListeners?.();
     document.documentElement.classList.remove('has-custom-cursor');
 
     return () => {};
@@ -156,6 +180,8 @@ export function initCursor(): () => void {
 
   return () => {
     if (refs) gsap.killTweensOf([refs.ring, refs.dot]);
+
+    unbindListeners?.();
 
     refs = null;
     target = EMPTY_TARGET;
