@@ -3,6 +3,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 import type { Project } from '../../lib/content';
 import { FEATURED_PROJECTS } from '../../lib/content';
 import { ROUTES } from '../../lib/routes';
+import { projectViewTransitionName } from '../../lib/transitions';
 
 export function getStaticPaths() {
   return FEATURED_PROJECTS.map((project) => ({
@@ -24,6 +25,7 @@ const { project } = Astro.props;
   eyebrow={project.meta}
   heading={project.name}
   lead="Caso de estudio en preparación. El contenido completo de este proyecto se publica con la colección de proyectos."
+  headingTransitionName={projectViewTransitionName('work', project.slug)}
   variant="projects"
   links={[
     { href: ROUTES.work, label: '← Todos los proyectos' },

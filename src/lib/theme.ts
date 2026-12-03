@@ -51,3 +51,19 @@ export function getTheme(): Theme {
   if (typeof document === 'undefined') return DEFAULT_THEME;
   return document.documentElement.dataset.theme === 'light' ? 'light' : DEFAULT_THEME;
 }
+
+/**
+ * Applies the persisted palette to the document root and returns it.
+ *
+ * The inline boot script in `BaseLayout` can only run for the first document, and
+ * Astro does not copy `<html>` attributes when it swaps pages, so every view
+ * transition has to restore the theme explicitly before the new page paints.
+ */
+export function applyStoredTheme(root?: HTMLElement | null): Theme {
+  const theme = readStoredTheme();
+  const target = root ?? (typeof document === 'undefined' ? null : document.documentElement);
+
+  if (target) target.dataset.theme = theme;
+
+  return theme;
+}

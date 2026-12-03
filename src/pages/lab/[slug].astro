@@ -3,6 +3,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 import type { Project } from '../../lib/content';
 import { STUDIO_PROJECTS } from '../../lib/content';
 import { ROUTES } from '../../lib/routes';
+import { projectViewTransitionName } from '../../lib/transitions';
 
 export function getStaticPaths() {
   return STUDIO_PROJECTS.map((project) => ({
@@ -24,6 +25,7 @@ const { project } = Astro.props;
   eyebrow={project.meta}
   heading={project.name}
   lead="Devlog en preparación. Las notas de desarrollo, capturas y decisiones técnicas se publican con la colección del LAB."
+  headingTransitionName={projectViewTransitionName('lab', project.slug)}
   variant="lab"
   links={[
     { href: ROUTES.lab, label: '← Todo el LAB' },

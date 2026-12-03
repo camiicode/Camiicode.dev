@@ -16,6 +16,8 @@ interface Props {
   variant?: 'about' | 'projects' | 'lab' | 'plain';
   /** Secondary destinations rendered under the content. */
   links?: PageLink[];
+  /** Shared `view-transition-name` when a card morphs into this heading. */
+  headingTransitionName?: string;
   /** Marks the error page so the shared shell can style it. */
   notFound?: boolean;
 }
@@ -28,6 +30,7 @@ const {
   lead,
   variant = 'about',
   links = [],
+  headingTransitionName,
   notFound = false,
 } = Astro.props;
 ---
@@ -48,7 +51,15 @@ const {
     <div class="section-shell">
       <div class="section-heading">
         <p class="eyebrow">{eyebrow}</p>
-        <h1 class="section-title" data-split>{heading}</h1>
+        {
+          headingTransitionName ? (
+            <h1 class="section-title" data-split transition:name={headingTransitionName}>
+              {heading}
+            </h1>
+          ) : (
+            <h1 class="section-title" data-split>{heading}</h1>
+          )
+        }
         {lead && <p class="page-lead">{lead}</p>}
       </div>
 
