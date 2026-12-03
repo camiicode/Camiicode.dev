@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEATURED_PROJECTS } from '../../lib/content';
+import { ROUTES, detailPath } from '../../lib/routes';
+---
+
+<BaseLayout
+  title="Work — Camiicode"
+  description="Casos de estudio de producto: arquitectura, AI aplicada y dirección visual."
+>
+  <section class="section section--projects">
+    <div class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Work</p>
+        <h1 class="section-title" data-split>Productos en producción.</h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted">
+          Cinco proyectos donde el producto, la arquitectura y el detalle visual se diseñaron como un
+          solo sistema.
+        </p>
+      </div>
+
+      <ul class="grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          FEATURED_PROJECTS.map((project, index) => (
+            <li class="card-wrap">
+              <a class="card" href={detailPath('work', project.slug)}>
+                <span class="card__index">{String(index + 1).padStart(2, '0')}</span>
+                <h2 class="card__title">{project.name}</h2>
+                <p class="card__meta">{project.meta}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-10">
+        <a class="social-link" href={ROUTES.home}>← Volver al inicio</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

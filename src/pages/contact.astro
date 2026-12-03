@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/astro/SocialLinks.astro';
+import { ROUTES } from '../lib/routes';
+
+const EMAIL = 'hola@camiicode.dev';
+---
+
+<BaseLayout
+  title="Contacto — Camiicode"
+  description="Hablemos de producto, AI y experiencias web. hola@camiicode.dev"
+>
+  <section class="section section--about">
+    <div class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Contact</p>
+        <h1 class="section-title" data-split>¿Construimos algo?</h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted">
+          Disponible para proyectos de producto, AI y experiencias 3D en la web. El formulario llega
+          con el hito de contacto; por ahora el correo directo es la vía más rápida.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a class="btn" href={`mailto:${EMAIL}`} data-magnetic>{EMAIL}</a>
+        <SocialLinks />
+      </div>
+
+      <p class="mt-10">
+        <a class="social-link" href={ROUTES.home}>← Volver al inicio</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

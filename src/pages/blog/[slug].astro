@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+/**
+ * The article route exists in the public architecture, but no posts are
+ * published yet: the blog content collection arrives with the v0.6.0 milestone.
+ * Until then this returns no paths, so every unknown slug resolves to the
+ * custom 404 page.
+ */
+export function getStaticPaths() {
+  return [];
+}
+---
+
+<BaseLayout title="Artículo — Camiicode" description="Artículo del blog de Camiicode.">
+  <section class="section section--projects">
+    <div class="section-shell">
+      <h1 class="section-title">Artículo</h1>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES } from '../lib/routes';
+---
+
+<BaseLayout
+  title="Sobre mí — Camiicode"
+  description="Camila Torres: AI Engineer, desarrollo web full-stack y game development."
+>
+  <section class="section section--about">
+    <div class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">About</p>
+        <h1 class="section-title" data-split>Autodidacta desde los catorce.</h1>
+      </div>
+
+      <div class="max-w-2xl space-y-4 text-sm leading-relaxed text-muted">
+        <p>
+          Empecé escribiendo interfaces por curiosidad y terminé diseñando sistemas completos:
+          producto, arquitectura, AI aplicada y dirección visual.
+        </p>
+        <p>
+          Trabajo donde el código y el diseño comparten el mismo sistema de coordenadas, con foco en
+          rendimiento, accesibilidad y detalle.
+        </p>
+        <p>
+          La narrativa completa y la línea de tiempo profesional se publican con los hitos de
+          contenido.
+        </p>
+      </div>
+
+      <p class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+        <a class="social-link" href={ROUTES.work}>Ver proyectos →</a>
+        <a class="social-link" href={ROUTES.resume}>Currículum →</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
