@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('full-screen menu opens, navigates and closes', async ({ page }) => {
+test('full-screen menu opens, navigates to a route and closes', async ({ page }) => {
   await page.goto('/');
 
   const toggle = page.locator('[data-menu-toggle]');
@@ -13,15 +13,13 @@ test('full-screen menu opens, navigates and closes', async ({ page }) => {
 
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(menu).toHaveAttribute('aria-hidden', 'false');
-  await expect(menu.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'About', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Inicio', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Trabajo', exact: true })).toBeVisible();
 
-  await menu.getByRole('link', { name: 'Featured', exact: true }).click();
+  await menu.getByRole('link', { name: 'Trabajo', exact: true }).click();
 
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(menu).toHaveAttribute('aria-hidden', 'true');
-
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await page.waitForURL('**/work');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Productos en producción');
 });
 
 test('menu closes with the Escape key', async ({ page }) => {
@@ -36,4 +34,12 @@ test('menu closes with the Escape key', async ({ page }) => {
 
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('[data-menu]')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('in-page anchors keep their smooth scroll behavior', async ({ page }) => {
+  await page.goto('/');
+
+  await page.locator('[data-hero]').getByRole('link', { name: 'Featured Work' }).click();
+
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
 });

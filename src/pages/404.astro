@@ -1,27 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentLayout from '../layouts/ContentLayout.astro';
 import { ROUTES } from '../lib/routes';
 ---
 
-<BaseLayout
+<ContentLayout
   title="404 — Página no encontrada — Camiicode"
   description="La página que buscas no existe."
->
-  <section class="section section--about" data-not-found>
-    <div class="section-shell">
-      <div class="section-heading">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="section-title" data-split>Página no encontrada.</h1>
-        <p class="max-w-2xl text-sm leading-relaxed text-muted">
-          La ruta que buscas no existe o cambió de lugar. Desde aquí puedes volver al inicio o saltar
-          directo a los proyectos.
-        </p>
-      </div>
-
-      <p class="flex flex-wrap items-center gap-6">
-        <a class="btn" href={ROUTES.home}>Volver al inicio</a>
-        <a class="social-link" href={ROUTES.work}>Ver proyectos →</a>
-      </p>
-    </div>
-  </section>
-</BaseLayout>
+  eyebrow="Error 404"
+  heading="Página no encontrada."
+  lead="La ruta que buscas no existe o cambió de lugar. Desde aquí puedes volver al inicio o saltar directo a los proyectos."
+  variant="about"
+  notFound
+  links={[
+    { href: ROUTES.home, label: 'Volver al inicio' },
+    { href: ROUTES.work, label: 'Ver proyectos →' },
+  ]}
+/>

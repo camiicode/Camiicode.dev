@@ -43,7 +43,7 @@ export interface NavItem {
 const NAV_LABELS: Record<RouteId, string> = {
   home: 'Inicio',
   work: 'Trabajo',
-  lab: 'Lab',
+  lab: 'LAB',
   about: 'Sobre mí',
   resume: 'CV',
   blog: 'Blog',
@@ -105,6 +105,32 @@ export function matchDynamicRoute(path: string): RouteMatch | null {
  */
 export function isKnownPath(path: string): boolean {
   return resolveRoute(path) !== null || matchDynamicRoute(path) !== null;
+}
+
+/**
+ * The navigation entry that owns a path: the route itself when it matches, or
+ * the section that owns a detail route. Unknown paths own no entry, so a 404
+ * page never highlights a destination it does not belong to.
+ */
+export function activeNavId(path: string): RouteId | null {
+  const routeId = resolveRoute(path);
+  if (routeId) return routeId;
+
+  return matchDynamicRoute(path)?.section ?? null;
+}
+
+export function isNavItemActive(path: string, id: RouteId): boolean {
+  return activeNavId(path) === id;
+}
+
+/**
+ * The `aria-current` value for a navigation entry: `page` when the entry is the
+ * document being displayed, `true` when the document belongs to its section.
+ */
+export function ariaCurrentValue(path: string, id: RouteId): 'page' | 'true' | undefined {
+  if (!isNavItemActive(path, id)) return undefined;
+
+  return resolveRoute(path) === id ? 'page' : 'true';
 }
 
 /**

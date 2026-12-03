@@ -1,0 +1,70 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface PageLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lead?: string;
+  /** Section surface the page is presented on. */
+  variant?: 'about' | 'projects' | 'lab' | 'plain';
+  /** Secondary destinations rendered under the content. */
+  links?: PageLink[];
+  /** Marks the error page so the shared shell can style it. */
+  notFound?: boolean;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  heading,
+  lead,
+  variant = 'about',
+  links = [],
+  notFound = false,
+} = Astro.props;
+---
+
+<BaseLayout {title} {description}>
+  <section
+    class:list={['section', variant !== 'plain' && `section--${variant}`]}
+    data-page
+    data-not-found={notFound || undefined}
+  >
+    <div class="grid-frame" aria-hidden="true" data-layout-grid>
+      <span class="grid-frame__v" style="left: 33.333%"></span>
+      <span class="grid-frame__v" style="left: 66.666%"></span>
+      <span class="grid-frame__h" style="top: var(--header-h)"></span>
+      <span class="grid-frame__h" style="bottom: 0"></span>
+    </div>
+
+    <div class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="section-title" data-split>{heading}</h1>
+        {lead && <p class="page-lead">{lead}</p>}
+      </div>
+
+      <slot />
+
+      {
+        links.length > 0 && (
+          <nav class="page-links" aria-label="Navegación de la página">
+            {links.map((link) => (
+              <a class="social-link" href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,40 +1,29 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentLayout from '../../layouts/ContentLayout.astro';
 import { STUDIO_PROJECTS } from '../../lib/content';
 import { ROUTES, detailPath } from '../../lib/routes';
 ---
 
-<BaseLayout
+<ContentLayout
   title="Lab — Camiicode"
   description="Experimentos en desarrollo continuo: producto, AI y sistemas interactivos."
+  eyebrow="Lab"
+  heading="En desarrollo continuo."
+  lead="Proyectos experimentales que evolucionan en público y no siguen una fecha de entrega."
+  variant="lab"
+  links={[{ href: ROUTES.home, label: '← Volver al inicio' }]}
 >
-  <section class="section section--lab">
-    <div class="section-shell">
-      <div class="section-heading">
-        <p class="eyebrow">Lab</p>
-        <h1 class="section-title" data-split>En desarrollo continuo.</h1>
-        <p class="max-w-2xl text-sm leading-relaxed text-muted">
-          Proyectos experimentales que evolucionan en público y no siguen una fecha de entrega.
-        </p>
-      </div>
-
-      <ul class="grid list-none gap-5 p-0 sm:grid-cols-2">
-        {
-          STUDIO_PROJECTS.map((project) => (
-            <li class="card-wrap">
-              <a class="card" href={detailPath('lab', project.slug)}>
-                <span class="card__index">{project.meta}</span>
-                <h2 class="card__title">{project.name}</h2>
-                <p class="card__meta">Notas de desarrollo</p>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <p class="mt-10">
-        <a class="social-link" href={ROUTES.home}>← Volver al inicio</a>
-      </p>
-    </div>
-  </section>
-</BaseLayout>
+  <ul class="grid list-none gap-5 p-0 sm:grid-cols-2">
+    {
+      STUDIO_PROJECTS.map((project) => (
+        <li class="card-wrap">
+          <a class="card" href={detailPath('lab', project.slug)}>
+            <span class="card__index">{project.meta}</span>
+            <h2 class="card__title">{project.name}</h2>
+            <p class="card__meta">Notas de desarrollo</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</ContentLayout>

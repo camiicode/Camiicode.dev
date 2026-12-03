@@ -1,5 +1,6 @@
 ---
 import CvDownload from './CvDownload.astro';
+import { NAV_ITEMS, ROUTES, ariaCurrentValue } from '../../lib/routes';
 
 const links = [
   { href: 'https://github.com/camiicode', label: 'GitHub' },
@@ -8,11 +9,22 @@ const links = [
   { href: 'https://www.facebook.com/camiicode', label: 'Facebook' },
 ];
 
+const path = Astro.url.pathname;
 const year = new Date().getFullYear();
 ---
 
-<footer id="contact" class="site-footer">
+<footer class="site-footer" data-site-footer>
   <div class="section-shell">
+    <nav class="site-footer__nav" aria-label="Navegación del sitio" data-footer-nav>
+      {
+        NAV_ITEMS.map((item) => (
+          <a class="social-link" href={item.href} aria-current={ariaCurrentValue(path, item.id)}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
     <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
       <div class="max-w-xl">
         <p class="eyebrow">Contact</p>
@@ -23,6 +35,7 @@ const year = new Date().getFullYear();
 
         <div class="site-footer__actions">
           <a class="btn" href="mailto:hola@camiicode.dev" data-magnetic>hola@camiicode.dev</a>
+          <a class="social-link" href={ROUTES.contact}>Página de contacto →</a>
           <CvDownload variant="footer" />
         </div>
       </div>

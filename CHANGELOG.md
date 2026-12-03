@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to Camiicode.dev are documented in this file.
+
+The format is based on [Keep a
+Changelog](https://keepachangelog.com/en/1.1.0/), and this project
+follows [Semantic Versioning](https://semver.org/).
+
+This changelog records changes included in approved releases. Work that
+has not reached a production release belongs under `Unreleased` and must
+not be presented as shipped.
+
+------------------------------------------------------------------------
+
+## \[Unreleased\]
+
+### Added
+
+-   Shared page shell and reusable page wrapper, so every public route renders
+    the same header, full-screen menu, footer, hairline grid and skip link.
+-   Global navigation driven by the shared route map: Inicio, Trabajo, LAB,
+    Sobre mí, CV, Blog and Contacto, with inline navigation for wide viewports
+    and the existing full-screen menu for every viewport.
+
+### Changed
+
+-   Navigation links now target real application routes instead of
+    homepage-only anchors, and the footer contact call to action points at
+    `/contact`.
+-   Active navigation entries are announced with `aria-current` and highlighted
+    for both exact and nested routes.
+
+### Fixed
+
+-   Reserved for bug fixes.
+
+### Removed
+
+-   Reserved for removed functionality or content.
+
+### Security
+
+-   Reserved for security-related changes and remediation.
+
+------------------------------------------------------------------------
+
+## \[0.1.0\] --- 2026-12-02
+
+### Added
+
+-   Initial public MVP of Camiicode.dev.
+-   Astro 7 application architecture with Vite and React Islands.
+-   Tailwind CSS v4 styling foundation and hairline grid system.
+-   Interactive 3D star-diamond hero experience.
+-   Scroll-driven 3D separation effect.
+-   Portrait with pointer-driven depth interaction.
+-   Custom magnetic cursor for supported fine-pointer devices.
+-   Magnetic button interactions.
+-   Dark and light theme foundation with pre-paint restoration.
+-   Bilingual CV download links for Spanish and English.
+-   Full-screen GSAP navigation menu.
+-   Baseline Vitest and Playwright test coverage.
+
+### Notes
+
+-   This release represents the initial public MVP, not the final
+    portfolio experience.
+-   The product roadmap remains open to owner-directed changes.
+-   The release date above is the documented baseline date; verify the
+    actual Git tag and publication timestamp in GitHub before treating
+    it as authoritative release metadata.
+
+------------------------------------------------------------------------
+
+## Changelog maintenance rules
+
+-   Add unreleased work under `Unreleased`.
+-   Do not list unfinished or merely planned work as released.
+-   Group changes under `Added`, `Changed`, `Deprecated`, `Removed`,
+    `Fixed`, `Security` where applicable.
+-   Keep entries concise and user-facing.
+-   Link issue or PR references when available.
+-   On release, move the relevant entries from `Unreleased` into a
+    versioned section.
+-   Include the release date in ISO format: `YYYY-MM-DD`.
+-   Do not invent release dates, tags, issue numbers or PR numbers.
+-   Update the changelog through a focused documentation commit.

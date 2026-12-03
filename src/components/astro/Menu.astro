@@ -1,18 +1,13 @@
 ---
+import { NAV_ITEMS, ariaCurrentValue } from '../../lib/routes';
 import SocialLinks from './SocialLinks.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
-const links = [
-  { label: 'Home', hash: '#top' },
-  { label: 'Featured', hash: '#projects' },
-  { label: 'All Projects', hash: '#all-projects' },
-  { label: 'About', hash: '#about' },
-  { label: 'Contact', hash: '#contact' },
-];
+const path = Astro.url.pathname;
 ---
 
 <div class="site-menu" id="site-menu" data-menu aria-hidden="true" inert>
-  <div class="grid-frame" aria-hidden="true">
+  <div class="grid-frame" aria-hidden="true" data-layout-grid>
     <span class="grid-frame__v" style="left: 33.333%"></span>
     <span class="grid-frame__v" style="left: 66.666%"></span>
     <span class="grid-frame__h" style="top: var(--header-h)"></span>
@@ -22,10 +17,16 @@ const links = [
   <div class="site-menu__body" data-menu-body>
     <nav class="site-menu__nav" aria-label="Menú principal">
       {
-        links.map((link, index) => (
-          <a class:list={['menu-link', { 'is-active': index === 0 }]} data-menu-link href={link.hash}>
+        NAV_ITEMS.map((item) => (
+          <a
+            class="menu-link"
+            href={item.href}
+            data-menu-link
+            data-nav-link={item.id}
+            aria-current={ariaCurrentValue(path, item.id)}
+          >
             <span class="menu-link__inner" data-menu-link-inner>
-              {link.label}
+              {item.label}
             </span>
           </a>
         ))

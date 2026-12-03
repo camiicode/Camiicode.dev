@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import HeroScene from '../react/HeroScene';
 import CvDownload from './CvDownload.astro';
 import SocialLinks from './SocialLinks.astro';
+import { ROUTES } from '../../lib/routes';
 
 /** The black-and-white portrait that floats in front of the 3D diamond. */
 const portraitFile = new URL('../../../public/images/main-hero.png', import.meta.url);
@@ -14,7 +15,7 @@ const crossColumns = [0, 33.333, 66.666, 100];
 ---
 
 <section id="top" class="hero" data-hero>
-  <div class="grid-frame" aria-hidden="true">
+  <div class="grid-frame" aria-hidden="true" data-layout-grid>
     <span class="grid-frame__v" style="left: 33.333%"></span>
     <span class="grid-frame__v" style="left: 66.666%"></span>
     <span class="grid-frame__h" style="top: var(--header-h)"></span>
@@ -50,7 +51,7 @@ const crossColumns = [0, 33.333, 66.666, 100];
       </p>
 
       <div class="hero__actions" data-hero-reveal>
-        <a class="hero-btn hero-btn--ghost" href="#contact" data-magnetic>
+        <a class="hero-btn hero-btn--ghost" href={ROUTES.contact} data-magnetic>
           Let's talk <span aria-hidden="true">→</span>
         </a>
         <a class="hero-btn hero-btn--solid" href="#projects" data-magnetic>Featured Work</a>

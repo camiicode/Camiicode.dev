@@ -1,30 +1,20 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentLayout from '../layouts/ContentLayout.astro';
 import CvDownload from '../components/astro/CvDownload.astro';
 import { ROUTES } from '../lib/routes';
 ---
 
-<BaseLayout
+<ContentLayout
   title="CV — Camiicode"
   description="Currículum de Camila Torres disponible en español e inglés."
+  eyebrow="Resume"
+  heading="Currículum."
+  lead="Descarga la versión que necesites. Ambas hojas de vida se mantienen actualizadas al mismo tiempo."
+  variant="plain"
+  links={[
+    { href: ROUTES.about, label: 'Sobre mí →' },
+    { href: ROUTES.contact, label: 'Contacto →' },
+  ]}
 >
-  <section class="section">
-    <div class="section-shell">
-      <div class="section-heading">
-        <p class="eyebrow">Resume</p>
-        <h1 class="section-title" data-split>Currículum.</h1>
-        <p class="max-w-2xl text-sm leading-relaxed text-muted">
-          Descarga la versión que necesites. Ambas hojas de vida se mantienen actualizadas al mismo
-          tiempo.
-        </p>
-      </div>
-
-      <CvDownload variant="hero" class="justify-start" />
-
-      <p class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-        <a class="social-link" href={ROUTES.about}>Sobre mí →</a>
-        <a class="social-link" href={ROUTES.contact}>Contacto →</a>
-      </p>
-    </div>
-  </section>
-</BaseLayout>
+  <CvDownload variant="hero" class="justify-start" />
+</ContentLayout>
