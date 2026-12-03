@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+
 import '../styles/global.css';
 import Header from '../components/astro/Header.astro';
 import Menu from '../components/astro/Menu.astro';
@@ -25,6 +27,8 @@ const {
     <meta name="theme-color" content="#191028" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <ClientRouter />
 
     <!-- Apply the stored theme before paint so the page never flashes the wrong palette. -->
     <script is:inline>
@@ -53,11 +57,7 @@ const {
     <Footer />
 
     <script>
-      import '../scripts/scroll';
-      import '../scripts/magnetic';
-      import '../scripts/tilt';
-      import '../scripts/cv';
-      import '../scripts/menu';
+      import '../scripts/app';
     </script>
   </body>
 </html>

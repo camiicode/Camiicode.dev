@@ -1390,6 +1390,26 @@ html.lenis body {
   }
 }
 
+/* View transitions --------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The outgoing page leaves faster than the incoming one arrives, so the swap
+   reads as one editorial beat instead of a flat cross-fade. */
+::view-transition-old(root) {
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Shared-element morphs (project card to case-study heading) take the longer
+   beat, which is what makes the card feel like it becomes the heading. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1397,6 +1417,14 @@ html.lenis body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  /* View transition pseudo-elements are not matched by the `*` selector. */
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
   }
 
   .cursor {

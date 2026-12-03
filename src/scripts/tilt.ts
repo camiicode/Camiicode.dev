@@ -1,11 +1,14 @@
+import { mediaMatches } from '../lib/media';
+
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 const MAX_TILT = 7;
 
 /** Pointer-driven 3D tilt with a radial highlight that tracks the cursor. */
-export function initCardTilt(): void {
-  if (!window.matchMedia(FINE_POINTER).matches) return;
-  if (window.matchMedia(REDUCED_MOTION).matches) return;
+export function initTilt(): () => void {
+  if (!mediaMatches(FINE_POINTER) || mediaMatches(REDUCED_MOTION)) return () => {};
+
+  const cleanups: Array<() => void> = [];
 
   document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
     const handleMove = (event: PointerEvent): void => {
@@ -30,7 +33,14 @@ export function initCardTilt(): void {
     card.addEventListener('pointermove', handleMove);
     card.addEventListener('pointerleave', reset);
     card.addEventListener('focusout', reset);
-  });
-}
 
-initCardTilt();
+    cleanups.push(() => {
+      card.removeEventListener('pointermove', handleMove);
+      card.removeEventListener('pointerleave', reset);
+      card.removeEventListener('focusout', reset);
+      card.style.transform = '';
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}
