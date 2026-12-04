@@ -25,6 +25,11 @@ async function documentStamp(page: Page): Promise<string | undefined> {
 async function openMenu(page: Page): Promise<void> {
   await page.locator('[data-menu-toggle]').click();
   await expect(page.locator('[data-menu]')).toHaveAttribute('aria-hidden', 'false');
+
+  // The overlay hands focus to its first entry once the intro animation ends.
+  // Waiting for that handoff keeps it from stealing focus from a control the
+  // test focuses next, which otherwise races on slower runners.
+  await expect(page.locator('[data-menu] .menu-link').first()).toBeFocused();
 }
 
 async function chooseLanguage(page: Page, language: 'es' | 'en'): Promise<void> {
