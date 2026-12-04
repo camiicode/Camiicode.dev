@@ -7,7 +7,7 @@ const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 const STRENGTH = 0.3;
 const MAX_OFFSET = 16;
-const SELECTOR = '[data-magnetic], .btn, .social-icon, .social-link, .theme-toggle, .cv-lang';
+const SELECTOR = '[data-magnetic], .btn, .social-icon, .social-link, .cv-lang';
 
 /**
  * Magnetic pull for primary buttons and social links.
