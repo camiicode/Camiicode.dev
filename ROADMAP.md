@@ -143,7 +143,9 @@ master
         |
         ├── milestone-0.1.10_english-copy-consistency
         |
-        └── milestone-0.1.11_system-theme-preference
+        ├── milestone-0.1.11_system-theme-preference
+        |
+        └── milestone-0.1.12_github-labels-taxonomy
 ```
 
 This example represents the development cycle for release `v0.2.0`.
@@ -802,6 +804,60 @@ Scope:
 - Stored `light` / `dark` values keep working; unknown values fall back to System.
 - The control is keyboard operable and exposes its selected state.
 - No duplicate media query listeners accumulate.
+- Full quality gate passes.
+
+**Release target:** `v0.2.0`
+
+### milestone-0.1.12 — GitHub Labels Taxonomy & Repository Hygiene
+
+**Branch:** `milestone-0.1.12_github-labels-taxonomy`
+
+**Description:**
+
+Replace the ad-hoc label set inherited from GitHub's defaults with one documented taxonomy that every future Issue and Pull Request uses, so the repository backlog stays filterable as it grows past the `v0.2.0` milestones.
+
+The repository currently mixes unfiltered GitHub default labels (`bug`, `duplicate`, `good first issue`, `help wanted`, `invalid`, `question`, `wontfix`), bot labels (`dependencies`, `javascript`) and three handwritten ones (`accessibility`, `documentation`, `enhancement`). The open milestone Issues are classified only as `bug` or `enhancement`, which does not distinguish their area, priority or release, and `ROADMAP.md` §7 `GitHub Issue Management` still describes a flat label list.
+
+Scope:
+
+- Audit of the existing labels through `gh label list`.
+- Removal or renaming of obsolete, redundant and unused default labels.
+- A structured, colour-coded taxonomy with `type:*`, `area:*`, `priority:*`, `status:*` and `release:*` prefixes.
+- Label creation and edits through `gh label create` and `gh label edit`.
+- Application of the taxonomy to the open Issues and to future Pull Requests.
+- Label usage conventions documented in `AGENTS.md` §7.
+- The `ROADMAP.md` §7 label list aligned with the taxonomy.
+
+Initial taxonomy, subject to owner approval before implementation:
+
+| Prefix      | Allowed values                                                                                    | Purpose                      |
+| ----------- | ------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `type:`     | `feature`, `bug`, `refactor`, `docs`, `test`, `ci`, `security`, `performance`, `a11y`, `chore`     | Nature of the work           |
+| `area:`     | `routing`, `navigation`, `animation`, `theme`, `i18n`, `content`, `seo`, `ci-cd`, `build`, `repo`  | Module or subsystem touched |
+| `priority:` | `critical`, `high`, `medium`, `low`                                                               | Ordering against the roadmap |
+| `status:`   | `blocked`, `in-progress`, `in-review`, `awaiting-owner`                                           | Current workflow state       |
+| `release:`  | `v0.2.0`, `v0.3.0`, and every later release target                                                | Release a task belongs to    |
+
+**Affected stack:** GitHub CLI (`gh`), GitHub Issues and Pull Requests, `AGENTS.md`, `ROADMAP.md`, Vitest.
+
+**Test-first requirements:**
+
+- A test that fails while `AGENTS.md` still documents the flat label list.
+- A test asserting that `AGENTS.md` names the canonical `type:`, `area:`, `priority:`, `status:` and `release:` prefixes.
+- An offline validation of the expected taxonomy manifest against `gh label list --json name` where the CLI is available, and against the committed manifest otherwise.
+- A duplicate and uncategorized label check.
+- The existing unit, E2E and build suites green after the change.
+
+**Acceptance criteria:**
+
+- The label taxonomy is defined, documented and applied.
+- `AGENTS.md` §7 documents the prefixes, their allowed values and the rule that every Issue carries one `type:` and one `area:` label.
+- `ROADMAP.md` §7 no longer contradicts the taxonomy.
+- Every open Issue carries at least one `type:`, one `area:`, one `priority:` and one `release:` label.
+- A validation test fails when a label outside the taxonomy or a duplicate label is introduced.
+- Obsolete default labels are removed or explicitly justified as retained.
+- No repository permission, branch protection rule, ruleset or secret is modified.
+- No source code outside the documentation and label configuration is changed.
 - Full quality gate passes.
 
 **Release target:** `v0.2.0`
