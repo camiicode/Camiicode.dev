@@ -1,5 +1,16 @@
 /**
- * Cursor target resolution and magnetic pull decisions.
+ * Cursor target resolution, the interactive selector contract and magnetic pull
+ * decisions.
+ *
+ * `INTERACTIVE_SELECTOR` is the single authoritative list of elements that run
+ * under the custom cursor. The same list is mirrored in `src/styles/global.css`
+ * (the `cursor: none` reset and the native-pointer fallback) and
+ * `tests/unit/cursor-selectors.test.ts` fails if the two ever diverge, so a new
+ * interactive component cannot silently miss either rule.
+ *
+ * `TEXT_ENTRY_SELECTOR` is the explicit exclusion: text fields keep their native
+ * caret while the ring is active, because hiding the I-beam over an input makes
+ * typing harder, not more consistent.
  *
  * `data-cursor-no-pull` opts an element and its descendants out of magnetic
  * behaviour: the ring tracks the pointer exactly instead of being pulled towards
@@ -30,6 +41,9 @@ export interface TargetRect {
   height: number;
 }
 
+/** Root class that marks the custom cursor as active on `<html>`. */
+export const CUSTOM_CURSOR_CLASS = 'has-custom-cursor';
+
 /** Attribute (and selector) that disables the magnetic pull for a subtree. */
 export const CURSOR_NO_PULL_ATTRIBUTE = 'data-cursor-no-pull';
 export const CURSOR_NO_PULL_SELECTOR = `[${CURSOR_NO_PULL_ATTRIBUTE}]`;
@@ -37,8 +51,41 @@ export const CURSOR_NO_PULL_SELECTOR = `[${CURSOR_NO_PULL_ATTRIBUTE}]`;
 /** How much of the distance to an element centre the ring covers when magnetised. */
 export const MAGNET_PULL = 0.55;
 
-/** Interactive elements the cursor reacts to. */
-export const INTERACTIVE_SELECTOR = 'a[href], button, [data-magnetic]';
+/**
+ * Native text entry: these controls keep the browser caret instead of a cursor
+ * state. Button-like and toggle inputs are excluded from the `:not()` chain
+ * because they are interactive surfaces, not text fields.
+ */
+export const TEXT_ENTRY_SELECTOR = [
+  'textarea',
+  'select',
+  "[contenteditable='true']",
+  "input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file'])",
+].join(', ');
+
+/**
+ * Interactive elements the cursor reacts to. Mirrored verbatim in the
+ * stylesheet contract; keep the order stable so both lists stay comparable.
+ */
+export const INTERACTIVE_SELECTOR = [
+  'a[href]',
+  'button',
+  'summary',
+  "[role='button']",
+  'label[for]',
+  "input[type='button']",
+  "input[type='submit']",
+  "input[type='reset']",
+  "input[type='checkbox']",
+  "input[type='radio']",
+  "input[type='range']",
+  "input[type='color']",
+  "input[type='file']",
+  '[data-magnetic]',
+  '[data-cursor]',
+  '[data-tilt]',
+  '[data-cursor-interactive]',
+].join(', ');
 
 /**
  * Ring diameter per state. `precise` keeps the link-sized ring of `magnet` so a
@@ -59,16 +106,25 @@ export function isInsideNoPullRegion(element: Element): boolean {
   return element.closest(CURSOR_NO_PULL_SELECTOR) !== null;
 }
 
+/** Whether the element is a text field that must keep the native caret. */
+export function isTextEntry(element: Element): boolean {
+  return element.closest(TEXT_ENTRY_SELECTOR) !== null;
+}
+
 /**
  * Resolves the cursor state for the element currently under the pointer.
  *
- * An explicit cursor label (`data-cursor="view"` / `"expand"`) always wins, so a
- * labelled surface inside an opted-out region keeps its label. Beyond that, an
- * interactive element resolves to `precise` when it is inside an opted-out
- * region and to `magnet` otherwise.
+ * Text entry resolves to `default` first, so an ancestor label can never take
+ * the caret away from a field. Beyond that, an explicit cursor label
+ * (`data-cursor="view"` / `"expand"`) always wins, so a labelled surface inside
+ * an opted-out region keeps its label. Any other interactive element resolves
+ * to `precise` when it is inside an opted-out region and to `magnet` otherwise.
  */
 export function resolveCursorTarget(node: EventTarget | null): CursorTarget {
   if (!(node instanceof Element)) return EMPTY_CURSOR_TARGET;
+
+  // The native caret wins over every custom state, even inside a labelled card.
+  if (isTextEntry(node)) return EMPTY_CURSOR_TARGET;
 
   const view = node.closest<HTMLElement>('[data-cursor="view"]');
   if (view) return { state: 'view', element: view };

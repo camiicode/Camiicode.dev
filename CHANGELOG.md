@@ -68,6 +68,13 @@ not be presented as shipped.
 
 ### Fixed
 
+-   The custom cursor is now consistent across the interface: the interactive
+    selector list is declared once and mirrored by the stylesheet, so links,
+    buttons, `role="button"` surfaces, summaries, labels, button-like inputs,
+    magnetic controls and tilted cards all run under the ring without leaking
+    the native pointer. Every scattered `cursor: pointer` declaration is folded
+    into one fallback rule, text fields keep their native caret, and touch or
+    reduced-motion visitors keep the native pointer everywhere.
 -   Smooth scrolling, the custom cursor and magnetic effects no longer outlive
     the page they belong to, and turning reduced motion on releases the smooth
     scroller instead of waiting for a reload.
