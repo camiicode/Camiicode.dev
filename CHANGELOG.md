@@ -40,6 +40,12 @@ not be presented as shipped.
 
 ### Changed
 
+-   The public interface is now English-only until `v0.8.0` reintroduces
+    bilingual rendering: navigation, menu, footer, page headings, leads, empty
+    states, the 404 page, accessible names, `alt` text and every page title and
+    description are translated, while `<html lang>` declares `en` by default.
+    The CV selector still offers the Spanish and English PDFs, and the
+    translation adds, removes and strengthens no factual claim.
 -   Navigation links now target real application routes instead of
     homepage-only anchors, and the footer contact call to action points at
     `/contact`.
