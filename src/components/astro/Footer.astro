@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer" data-site-footer>
   <div class="section-shell">
-    <nav class="site-footer__nav" aria-label="Navegación del sitio" data-footer-nav>
+    <nav class="site-footer__nav" aria-label="Site navigation" data-footer-nav>
       {
         NAV_ITEMS.map((item) => (
           <a class="social-link" href={item.href} aria-current={ariaCurrentValue(path, item.id)}>
@@ -28,19 +28,19 @@ const year = new Date().getFullYear();
     <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
       <div class="max-w-xl">
         <p class="eyebrow">Contact</p>
-        <h2 class="section-title mt-4" data-split>¿Construimos algo?</h2>
+        <h2 class="section-title mt-4" data-split>Shall we build something?</h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          Disponible para proyectos de producto, AI y experiencias 3D en la web.
+          Available for product, applied AI and 3D web projects.
         </p>
 
         <div class="site-footer__actions">
           <a class="btn" href="mailto:hola@camiicode.dev" data-magnetic>hola@camiicode.dev</a>
-          <a class="social-link" href={ROUTES.contact}>Página de contacto →</a>
+          <a class="social-link" href={ROUTES.contact}>Contact page →</a>
           <CvDownload variant="footer" />
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Redes sociales">
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Social links">
         {
           links.map((link) => (
             <a
@@ -61,7 +61,7 @@ const year = new Date().getFullYear();
     <div
       class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between"
     >
-      <p>© {year} Camiicode. Todos los derechos reservados.</p>
+      <p>© {year} Camiicode. All rights reserved.</p>
       <p>Astro · React Islands · Three.js · GSAP · Lenis</p>
     </div>
   </div>

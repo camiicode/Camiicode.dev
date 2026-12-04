@@ -25,6 +25,11 @@ async function documentStamp(page: Page): Promise<string | undefined> {
 async function openMenu(page: Page): Promise<void> {
   await page.locator('[data-menu-toggle]').click();
   await expect(page.locator('[data-menu]')).toHaveAttribute('aria-hidden', 'false');
+
+  // The overlay hands focus to its first entry once the intro animation ends.
+  // Waiting for that handoff keeps it from stealing focus from a control the
+  // test focuses next, which otherwise races on slower runners.
+  await expect(page.locator('[data-menu] .menu-link').first()).toBeFocused();
 }
 
 async function chooseLanguage(page: Page, language: 'es' | 'en'): Promise<void> {
@@ -72,7 +77,7 @@ test('the menu selector drives the document, the CV and the stored preference', 
     'true',
   );
   await expect(page.locator('#top [data-cv-link]')).toHaveAttribute('href', CV_PDFS.es);
-  await expect(page.locator('#top [data-cv-label]')).toHaveText('Descargar CV');
+  await expect(page.locator('#top [data-cv-label]')).toHaveText('Download CV');
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('cc-lang')))
     .toBe('es');

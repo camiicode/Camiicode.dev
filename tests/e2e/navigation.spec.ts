@@ -1,13 +1,13 @@
 import { expect, type Page, test } from '@playwright/test';
 
 const PRIMARY_ROUTES = [
-  { path: '/', label: 'Inicio', id: 'home' },
-  { path: '/work', label: 'Trabajo', id: 'work' },
+  { path: '/', label: 'Home', id: 'home' },
+  { path: '/work', label: 'Work', id: 'work' },
   { path: '/lab', label: 'LAB', id: 'lab' },
-  { path: '/about', label: 'Sobre mí', id: 'about' },
+  { path: '/about', label: 'About', id: 'about' },
   { path: '/resume', label: 'CV', id: 'resume' },
   { path: '/blog', label: 'Blog', id: 'blog' },
-  { path: '/contact', label: 'Contacto', id: 'contact' },
+  { path: '/contact', label: 'Contact', id: 'contact' },
 ];
 
 const PRIMARY_PATHS = PRIMARY_ROUTES.map((route) => route.path);
@@ -100,7 +100,7 @@ test('the menu is fully keyboard operable and restores focus', async ({ page }) 
 
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(menu).toHaveAttribute('aria-hidden', 'false');
-  await expect(menu.getByRole('link', { name: 'Inicio' })).toBeFocused();
+  await expect(menu.getByRole('link', { name: 'Home' })).toBeFocused();
 
   expect(await page.locator('main').evaluate((element) => (element as HTMLElement).inert)).toBe(
     true,

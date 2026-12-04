@@ -41,13 +41,13 @@ describe('information architecture', () => {
 
   it('labels every entry in the interface language', () => {
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
-      'Inicio',
-      'Trabajo',
+      'Home',
+      'Work',
       'LAB',
-      'Sobre mí',
+      'About',
       'CV',
       'Blog',
-      'Contacto',
+      'Contact',
     ]);
   });
 

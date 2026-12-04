@@ -7,12 +7,12 @@ import { projectViewTransitionName } from '../../lib/transitions';
 
 <ContentLayout
   title="Lab — Camiicode"
-  description="Experimentos en desarrollo continuo: producto, AI y sistemas interactivos."
+  description="Continuous experiments in product, AI and interactive systems."
   eyebrow="Lab"
-  heading="En desarrollo continuo."
-  lead="Proyectos experimentales que evolucionan en público y no siguen una fecha de entrega."
+  heading="In continuous development."
+  lead="Experimental projects that evolve in public and follow no delivery date."
   variant="lab"
-  links={[{ href: ROUTES.home, label: '← Volver al inicio' }]}
+  links={[{ href: ROUTES.home, label: '← Back to home' }]}
 >
   <ul class="grid list-none gap-5 p-0 sm:grid-cols-2">
     {
@@ -25,7 +25,7 @@ import { projectViewTransitionName } from '../../lib/transitions';
           >
             <span class="card__index">{project.meta}</span>
             <h2 class="card__title">{project.name}</h2>
-            <p class="card__meta">Notas de desarrollo</p>
+            <p class="card__meta">Development notes</p>
           </a>
         </li>
       ))

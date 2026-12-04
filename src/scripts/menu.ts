@@ -47,7 +47,7 @@ export function initMenu(): () => void {
     menu.style.pointerEvents = 'none';
     menu.setAttribute('aria-hidden', 'true');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Abrir menú');
+    toggle.setAttribute('aria-label', 'Open menu');
   };
 
   if (!menu || !toggle) {
@@ -96,7 +96,7 @@ export function initMenu(): () => void {
     menu.style.pointerEvents = 'auto';
     menu.setAttribute('aria-hidden', 'false');
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Cerrar menú');
+    toggle.setAttribute('aria-label', 'Close menu');
     document.documentElement.classList.add('menu-open');
     setBackgroundInert(true);
 

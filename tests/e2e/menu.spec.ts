@@ -13,13 +13,13 @@ test('full-screen menu opens, navigates to a route and closes', async ({ page })
 
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(menu).toHaveAttribute('aria-hidden', 'false');
-  await expect(menu.getByRole('link', { name: 'Inicio', exact: true })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'Trabajo', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
 
-  await menu.getByRole('link', { name: 'Trabajo', exact: true }).click();
+  await menu.getByRole('link', { name: 'Work', exact: true }).click();
 
   await page.waitForURL('**/work');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Productos en producción');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Products in production');
 });
 
 test('menu closes with the Escape key', async ({ page }) => {

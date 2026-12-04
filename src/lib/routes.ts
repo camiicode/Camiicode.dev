@@ -41,13 +41,13 @@ export interface NavItem {
 }
 
 const NAV_LABELS: Record<RouteId, string> = {
-  home: 'Inicio',
-  work: 'Trabajo',
+  home: 'Home',
+  work: 'Work',
   lab: 'LAB',
-  about: 'Sobre mí',
+  about: 'About',
   resume: 'CV',
   blog: 'Blog',
-  contact: 'Contacto',
+  contact: 'Contact',
 };
 
 export const NAV_ITEMS: readonly NavItem[] = ROUTE_IDS.map((id) => ({
