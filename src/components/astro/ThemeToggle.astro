@@ -2,7 +2,7 @@
   type="button"
   class="theme-toggle"
   data-theme-toggle
-  aria-label="Activar modo claro"
+  aria-label="Switch to light mode"
   aria-pressed="false"
 >
   <svg
@@ -45,11 +45,11 @@
 
   function syncToggle(): void {
     const theme = getTheme();
-    const nextTheme = theme === 'light' ? 'oscuro' : 'claro';
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
 
     document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
       button.setAttribute('aria-pressed', String(theme === 'light'));
-      button.setAttribute('aria-label', `Activar modo ${nextTheme}`);
+      button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
     });
 
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');

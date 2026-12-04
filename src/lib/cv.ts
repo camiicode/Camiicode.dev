@@ -16,8 +16,8 @@ export interface CvVariant {
 export const CV_VARIANTS: Record<CvLanguage, CvVariant> = {
   es: {
     file: '/cv/Hoja%20de%20Vida%20-%20Camila%20Torres.pdf',
-    label: 'Descargar CV',
-    ariaLabel: 'Descargar hoja de vida en español (PDF)',
+    label: 'Download CV',
+    ariaLabel: 'Download resume in Spanish (PDF)',
     filename: 'Hoja de Vida - Camila Torres.pdf',
   },
   en: {

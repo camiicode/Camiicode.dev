@@ -21,14 +21,14 @@ const { project } = Astro.props;
 
 <ContentLayout
   title={`${project.name} — Lab — Camiicode`}
-  description={`Experimento ${project.name} (${project.meta}) en desarrollo continuo.`}
+  description={`Experiment ${project.name} (${project.meta}) in continuous development.`}
   eyebrow={project.meta}
   heading={project.name}
-  lead="Devlog en preparación. Las notas de desarrollo, capturas y decisiones técnicas se publican con la colección del LAB."
+  lead="Devlog in progress. Development notes, screenshots and technical decisions ship with the LAB collection."
   headingTransitionName={projectViewTransitionName('lab', project.slug)}
   variant="lab"
   links={[
-    { href: ROUTES.lab, label: '← Todo el LAB' },
-    { href: ROUTES.work, label: 'Proyectos' },
+    { href: ROUTES.lab, label: '← All LAB' },
+    { href: ROUTES.work, label: 'Projects' },
   ]}
 />
