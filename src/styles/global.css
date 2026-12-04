@@ -346,6 +346,13 @@ html.lenis body {
     background: color-mix(in oklab, var(--cc-cursor-active) 78%, transparent);
   }
 
+  /* Precise cursor: link-sized and outlined, but never pulled off the pointer.
+     Used by full-screen menu rows and the overlay chrome (`data-cursor-no-pull`). */
+  .cursor[data-state='precise'] .cursor__ring {
+    border-color: var(--cc-cursor-active);
+    background: transparent;
+  }
+
   .cursor[data-state='expand'] .cursor__ring {
     border-color: #ffffff;
     background: rgba(255, 255, 255, 0.06);

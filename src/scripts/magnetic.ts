@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 
+import { shouldMagnetise } from '../lib/cursorTarget';
 import { mediaMatches } from '../lib/media';
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
@@ -18,6 +19,10 @@ export function initMagnetic(): () => void {
   const cleanups: Array<() => void> = [];
 
   document.querySelectorAll<HTMLElement>(SELECTOR).forEach((element) => {
+    // Controls inside a `data-cursor-no-pull` subtree stay still under the
+    // pointer, matching the precise cursor state they resolve to.
+    if (!shouldMagnetise(element)) return;
+
     const moveX = gsap.quickTo(element, 'x', { duration: 0.5, ease: 'power3.out' });
     const moveY = gsap.quickTo(element, 'y', { duration: 0.5, ease: 'power3.out' });
 
