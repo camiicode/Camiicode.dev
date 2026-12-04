@@ -77,7 +77,15 @@ not be presented as shipped.
 
 ### Security
 
--   Reserved for security-related changes and remediation.
+-   Every advisory in the dependency tree is now closed: a documented audit of
+    `pnpm audit` and `pnpm audit --prod` recorded 40 findings (0 critical, 15
+    high, 18 moderate, 7 low) reaching the build through `astro` and its
+    transitive subtree, and a non-breaking refresh resolved all of them without
+    an override or an advisory suppression. `docs/SECURITY_AUDIT.md` records each
+    finding, its dependency path and its decision.
+-   A regression suite fails if a resolved version of `astro`, `devalue`,
+    `sharp`, `smol-toml`, `source-map-js`, `undici`, `vite` or `zod` falls below
+    the version that fixes its advisories.
 
 ------------------------------------------------------------------------
 
