@@ -19,7 +19,7 @@ const INTERACTIVE_SAMPLES = [
   '.menu-toggle',
   '[data-menu] .menu-link',
   '[data-menu] .lang-option',
-  '[data-menu] .theme-toggle',
+  '[data-menu] .theme-switch__input',
   '[data-menu] .social-icon',
   '.cv-lang',
   'footer .btn',
@@ -108,7 +108,7 @@ test('the full-screen menu and the footer keep the custom cursor', async ({ page
   const cursors = await computedCursors(page, [
     '[data-menu] .menu-link',
     '[data-menu] .lang-option',
-    '[data-menu] .theme-toggle',
+    '[data-menu] .theme-switch__input',
     '[data-menu] .social-icon',
     'footer .btn',
     'footer .social-link',
@@ -215,7 +215,7 @@ test('a coarse pointer keeps every native cursor', async ({ page }) => {
     'header.site-header a[href]',
     '.menu-toggle',
     '[data-menu] .lang-option',
-    '[data-menu] .theme-toggle',
+    '[data-menu] .theme-switch__input',
     '[data-menu] .social-icon',
     '.cv-lang',
     'footer .btn',
@@ -238,7 +238,7 @@ test.describe('reduced motion', () => {
     const cursors = await computedCursors(page, [
       'header.site-header a[href]',
       '.menu-toggle',
-      '.theme-toggle',
+      '.theme-switch__input',
       '.cv-lang',
       'footer .social-link',
     ]);
