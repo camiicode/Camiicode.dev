@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { animationAudit } from '../lib/animationAudit';
 import {
   CURSOR_RING_SIZES,
+  CUSTOM_CURSOR_CLASS,
   EMPTY_CURSOR_TARGET,
   cursorPullOffset,
   resolveCursorTarget,
@@ -132,14 +133,14 @@ export function initCursor(): () => void {
 
   if (!mediaMatches(FINE_POINTER) || mediaMatches(REDUCED_MOTION)) {
     unbindListeners?.();
-    document.documentElement.classList.remove('has-custom-cursor');
+    document.documentElement.classList.remove(CUSTOM_CURSOR_CLASS);
 
     return () => {};
   }
 
   bindListeners();
 
-  document.documentElement.classList.add('has-custom-cursor');
+  document.documentElement.classList.add(CUSTOM_CURSOR_CLASS);
   root.dataset.visible = 'false';
   root.dataset.state = 'default';
 
@@ -165,6 +166,6 @@ export function initCursor(): () => void {
 
     refs = null;
     target = EMPTY_CURSOR_TARGET;
-    document.documentElement.classList.remove('has-custom-cursor');
+    document.documentElement.classList.remove(CUSTOM_CURSOR_CLASS);
   };
 }
