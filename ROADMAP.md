@@ -145,7 +145,9 @@ master
         |
         ├── milestone-0.1.11_system-theme-preference
         |
-        └── milestone-0.1.12_github-labels-taxonomy
+        ├── milestone-0.1.12_github-labels-taxonomy
+        |
+        └── milestone-0.1.13_minimalist-header-menu-exclusivity
 ```
 
 This example represents the development cycle for release `v0.2.0`.
@@ -858,6 +860,46 @@ Initial taxonomy, subject to owner approval before implementation:
 - Obsolete default labels are removed or explicitly justified as retained.
 - No repository permission, branch protection rule, ruleset or secret is modified.
 - No source code outside the documentation and label configuration is changed.
+- Full quality gate passes.
+
+**Release target:** `v0.2.0`
+
+### milestone-0.1.13 — Minimalist Header & Full-Screen Menu Exclusivity
+
+**Branch:** `milestone-0.1.13_minimalist-header-menu-exclusivity`
+
+**Description:**
+
+Remove the inline desktop navigation list added to `Header.astro` during `milestone-0.1.2` so primary navigation links appear exclusively in two places: the Full-Screen Navigation Menu (`Menu.astro`, triggered through the header menu button) and the Footer (`Footer.astro`).
+
+`Header.astro` currently renders three children inside `.site-header__inner`: the brand link, a `<nav class="site-nav" data-primary-nav>` listing all seven `NAV_ITEMS` with `aria-current` links, and the `data-menu-toggle` button. Because `Menu.astro` repeats the same seven entries, opening the overlay shows two copies of every navigation label, and the header list competes with the overlay instead of leaving the minimalist editorial bar the site is built around. This task restores that bar — brand wordmark on the left, menu trigger on the right — across mobile, tablet and desktop.
+
+**Scope:**
+
+- Remove the inline `<nav>` link list from `Header.astro` across all breakpoints (mobile, tablet and desktop).
+- Keep primary site navigation exclusively inside `Menu.astro` (full-screen overlay) and `Footer.astro`.
+- Preserve the accessible skip-to-content link, landmark structure, active route indicators (`aria-current="page"`), keyboard navigation, and focus restoration between the header menu trigger and the full-screen overlay.
+- Remove header-only styling that becomes dead once the inline list and its breakpoint visibility rules are gone.
+
+**Affected stack:** Astro, TypeScript, Vanilla JS, SCSS, Tailwind CSS v4, Vitest, Playwright.
+
+**Test-first requirements:**
+
+- Unit and E2E assertions verifying that `Header` renders only the brand link and the menu toggle button, with zero inline primary route links at `390x844`, `768x1024` and `1440x900`.
+- E2E assertions verifying that all seven canonical routes remain reachable through both `Menu` and `Footer`, with accurate `aria-current="page"` active states and full keyboard operability.
+- Regression of the existing navigation, menu and route suites.
+
+**Acceptance criteria:**
+
+- `Header.astro` renders no inline primary navigation list at any breakpoint.
+- Every canonical route remains reachable from `Menu.astro` and `Footer.astro`.
+- Opening the full-screen overlay never shows two copies of the navigation labels.
+- Skip link, landmark structure, keyboard navigation and focus restoration keep working.
+- `aria-current="page"` stays accurate on the active route in both the menu and the footer.
+- No horizontal overflow or layout shift at `390x844`, `768x1024` or `1440x900`.
+- New CSS is mobile-first (`min-width` breakpoints only; no `max-width` breakpoints).
+- The prohibited brand string "Mixxy Studio" is not introduced.
+- No route is added, removed or renamed, and no copy or factual claim changes.
 - Full quality gate passes.
 
 **Release target:** `v0.2.0`
