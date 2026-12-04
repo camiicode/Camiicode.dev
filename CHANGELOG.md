@@ -29,6 +29,11 @@ not be presented as shipped.
 -   A persisted language preference shared by the whole document: the stored
     choice is restored before the first paint, reapplied after every view
     transition, and mirrored on `<html lang>` and `data-lang`.
+-   A three-way theme preference — Light, Dark and System — stored under
+    `cc-theme`. System resolves through `prefers-color-scheme` before the first
+    paint and follows live operating system changes, the previous `light` and
+    `dark` values keep working, and the control is a keyboard-operable radio
+    group that exposes the selected mode.
 -   A GitHub Actions quality gate that runs `pnpm astro check`,
     `pnpm test:unit`, `pnpm test:e2e` and `pnpm build` on every pull request into
     `DEV` or `master` and every push to either branch, uploading the Playwright

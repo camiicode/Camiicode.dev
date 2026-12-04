@@ -687,17 +687,22 @@ html.lenis body {
     gap: 1rem;
   }
 
-  .site-menu .theme-toggle {
-    width: 2.15rem;
-    height: 2.15rem;
+  .site-menu .theme-switch {
     border-color: rgba(255, 255, 255, 0.22);
-    color: var(--cc-accent-light);
     background: transparent;
   }
 
-  .site-menu .theme-toggle:hover {
-    border-color: var(--cc-primary-light);
+  .site-menu .theme-switch__option {
+    color: rgba(236, 229, 240, 0.7);
+  }
+
+  .site-menu .theme-switch__option:hover {
     color: var(--cc-primary-light);
+  }
+
+  .site-menu .theme-switch__option:has(input:checked) {
+    color: var(--cc-primary-dark);
+    background: var(--cc-accent-light);
   }
 
   .site-menu .social-icon {
@@ -1075,42 +1080,67 @@ html.lenis body {
     color: var(--cc-text);
   }
 
-  .theme-toggle {
-    display: inline-grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+  /* Three-way theme control: native radios keep the group keyboard operable
+     and expose the selected mode without a custom ARIA state. */
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.15rem;
     border-radius: 999px;
     border: 1px solid var(--cc-line);
     background: color-mix(in oklab, var(--cc-surface-raised) 55%, transparent);
-    color: var(--cc-text);
+  }
+
+  .theme-switch__option {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    color: var(--cc-text-muted);
     transition:
-      border-color 0.3s ease,
       color 0.3s ease,
-      transform 0.3s ease;
+      background-color 0.3s ease;
   }
 
-  .theme-toggle:hover {
-    border-color: color-mix(in oklab, var(--cc-accent) 60%, transparent);
-    color: var(--cc-accent);
-    transform: translateY(-1px);
+  .theme-switch__option:hover {
+    color: var(--cc-text);
   }
 
-  .theme-toggle__icon {
+  .theme-switch__option:has(input:checked) {
+    color: var(--cc-ink);
+    background: var(--cc-cta-bg);
+  }
+
+  .theme-switch__option:has(input:focus-visible) {
+    outline: 2px solid var(--cc-accent);
+    outline-offset: 2px;
+  }
+
+  .theme-switch__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    appearance: none;
+  }
+
+  .theme-switch__icon {
     width: 1.05rem;
     height: 1.05rem;
   }
 
-  .theme-toggle__icon--moon {
-    display: none;
-  }
-
-  :root[data-theme='light'] .theme-toggle__icon--sun {
-    display: none;
-  }
-
-  :root[data-theme='light'] .theme-toggle__icon--moon {
-    display: block;
+  .theme-switch__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   /* Sections ----------------------------------------------------- */
