@@ -31,7 +31,8 @@ test('CV language selector swaps the hero download and persists the choice', asy
   await heroCv.locator('[data-cv-lang="es"]').click();
 
   await expect(link).toHaveAttribute('href', CV_PDFS.es);
-  await expect(label).toHaveText('Descargar CV');
+  await expect(label).toHaveText('Download CV');
+  await expect(link).toHaveAttribute('aria-label', 'Download resume in Spanish (PDF)');
   await expect(heroCv.locator('[data-cv-lang="es"]')).toHaveAttribute('aria-pressed', 'true');
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('cc-lang')))

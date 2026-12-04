@@ -62,7 +62,7 @@ test('unknown routes and unknown slugs render the custom 404 page', async ({ pag
 
     expect(response?.status(), `${route} should return 404`).toBe(404);
     await expect(notFound).toBeVisible();
-    await expect(notFound.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute(
+    await expect(notFound.getByRole('link', { name: 'Back to home' })).toHaveAttribute(
       'href',
       '/',
     );

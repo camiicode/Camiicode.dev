@@ -72,7 +72,7 @@ test('the menu selector drives the document, the CV and the stored preference', 
     'true',
   );
   await expect(page.locator('#top [data-cv-link]')).toHaveAttribute('href', CV_PDFS.es);
-  await expect(page.locator('#top [data-cv-label]')).toHaveText('Descargar CV');
+  await expect(page.locator('#top [data-cv-label]')).toHaveText('Download CV');
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('cc-lang')))
     .toBe('es');

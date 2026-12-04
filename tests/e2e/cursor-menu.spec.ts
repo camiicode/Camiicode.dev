@@ -133,7 +133,7 @@ test('menu keyboard navigation and active route states are unaffected', async ({
 
   const active = page.locator('[data-menu] .menu-link[aria-current="page"]');
   await expect(active).toHaveCount(1);
-  await expect(active).toHaveText(/Trabajo/i);
+  await expect(active).toHaveText(/Work/i);
 
   await page.waitForTimeout(700);
   await page.keyboard.press('Tab');

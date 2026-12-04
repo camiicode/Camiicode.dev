@@ -26,7 +26,7 @@ describe('resolveCursorTarget', () => {
       <div data-menu>
         <nav class="site-menu__nav">
           <a class="menu-link" href="/work" data-menu-link data-cursor-no-pull>
-            <span class="menu-link__inner">Trabajo</span>
+            <span class="menu-link__inner">Work</span>
           </a>
         </nav>
       </div>
@@ -41,7 +41,7 @@ describe('resolveCursorTarget', () => {
   });
 
   it('keeps the magnetic state for a compact control outside the opt-out region', () => {
-    document.body.innerHTML = '<a class="btn" href="/contact">Contacto</a>';
+    document.body.innerHTML = '<a class="btn" href="/contact">Contact</a>';
 
     const button = document.querySelector<HTMLElement>('.btn')!;
 
@@ -107,7 +107,7 @@ describe('cursorPullOffset', () => {
 describe('shouldMagnetise', () => {
   it('translates a standalone control but not one inside an opt-out region', () => {
     document.body.innerHTML = `
-      <footer><a class="social-link" href="/contact">Contacto</a></footer>
+      <footer><a class="social-link" href="/contact">Contact</a></footer>
       <div data-cursor-no-pull><button class="theme-toggle" type="button">Theme</button></div>
     `;
 

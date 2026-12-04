@@ -28,7 +28,7 @@ test('navigates primary and nested routes without reloading the document', async
   await page.locator('[data-primary-nav] a[href="/work"]').click();
 
   await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('h1')).toContainText('Productos en producción');
+  await expect(page.locator('h1')).toContainText('Products in production');
   expect(await documentStamp(page)).toBe(stamp);
 
   await page.locator('a[href="/work/tomanote"]').first().click();
@@ -162,7 +162,7 @@ test.describe('reduced motion', () => {
     await page.locator('[data-primary-nav] a[href="/contact"]').click();
 
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.locator('h1')).toContainText('¿Construimos algo?');
+    await expect(page.locator('h1')).toContainText('Shall we build something?');
     expect(await documentStamp(page)).toBe(stamp);
   });
 });
