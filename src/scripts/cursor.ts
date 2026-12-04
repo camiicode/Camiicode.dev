@@ -1,17 +1,18 @@
 import gsap from 'gsap';
 
 import { animationAudit } from '../lib/animationAudit';
+import {
+  CURSOR_RING_SIZES,
+  EMPTY_CURSOR_TARGET,
+  cursorPullOffset,
+  resolveCursorTarget,
+  type CursorState,
+  type CursorTarget,
+} from '../lib/cursorTarget';
 import { mediaMatches } from '../lib/media';
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
-
-type CursorState = 'default' | 'magnet' | 'view' | 'expand';
-
-interface CursorTarget {
-  state: CursorState;
-  element: HTMLElement | null;
-}
 
 interface CursorRefs {
   root: HTMLElement;
@@ -23,31 +24,13 @@ interface CursorRefs {
   dotY: (value: number) => void;
 }
 
-const EMPTY_TARGET: CursorTarget = { state: 'default', element: null };
-
 /**
  * The cursor root is replaced on every navigation, so the bindings live in a
  * mutable record while the document-level listeners are bound exactly once.
  */
 let refs: CursorRefs | null = null;
-let target: CursorTarget = EMPTY_TARGET;
+let target: CursorTarget = EMPTY_CURSOR_TARGET;
 let unbindListeners: (() => void) | null = null;
-
-/** Resolves the cursor state for the element currently under the pointer. */
-function resolveTarget(node: EventTarget | null): CursorTarget {
-  if (!(node instanceof Element)) return EMPTY_TARGET;
-
-  const view = node.closest<HTMLElement>('[data-cursor="view"]');
-  if (view) return { state: 'view', element: view };
-
-  const expand = node.closest<HTMLElement>('[data-cursor="expand"]');
-  if (expand) return { state: 'expand', element: expand };
-
-  const actionable = node.closest<HTMLElement>('a[href], button, [data-magnetic]');
-  if (actionable) return { state: 'magnet', element: actionable };
-
-  return EMPTY_TARGET;
-}
 
 function applyState(state: CursorState): void {
   const current = refs;
@@ -56,7 +39,7 @@ function applyState(state: CursorState): void {
 
   current.root.dataset.state = state;
 
-  const size = state === 'view' ? 92 : state === 'expand' ? 120 : state === 'magnet' ? 46 : 30;
+  const size = CURSOR_RING_SIZES[state];
 
   // Size is transitioned in CSS; only the target value is written here.
   current.ring.style.width = `${size}px`;
@@ -78,15 +61,12 @@ function handlePointerMove(event: PointerEvent): void {
 
   if (current.root.dataset.visible !== 'true') current.root.dataset.visible = 'true';
 
-  // Magnetised targets pull the ring towards their centre.
-  let x = pointer.x;
-  let y = pointer.y;
-
-  if (target.state === 'magnet' && target.element) {
-    const rect = target.element.getBoundingClientRect();
-    x += (rect.left + rect.width / 2 - pointer.x) * 0.55;
-    y += (rect.top + rect.height / 2 - pointer.y) * 0.55;
-  }
+  // Only magnetised targets pull the ring towards their centre; an opted-out
+  // subtree (`data-cursor-no-pull`) keeps the ring exactly on the pointer.
+  const rect = target.element ? target.element.getBoundingClientRect() : null;
+  const pull = cursorPullOffset(target.state, pointer, rect);
+  const x = pointer.x + pull.x;
+  const y = pointer.y + pull.y;
 
   current.ringX(x);
   current.ringY(y);
@@ -107,7 +87,7 @@ function bindListeners(): void {
   const onPointerOver = (event: Event): void => {
     if (!refs) return;
 
-    target = resolveTarget(event.target);
+    target = resolveCursorTarget(event.target);
     applyState(target.state);
   };
 
@@ -175,7 +155,7 @@ export function initCursor(): () => void {
     dotX: gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power2.out' }),
     dotY: gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power2.out' }),
   };
-  target = EMPTY_TARGET;
+  target = EMPTY_CURSOR_TARGET;
   applyState('default');
 
   return () => {
@@ -184,7 +164,7 @@ export function initCursor(): () => void {
     unbindListeners?.();
 
     refs = null;
-    target = EMPTY_TARGET;
+    target = EMPTY_CURSOR_TARGET;
     document.documentElement.classList.remove('has-custom-cursor');
   };
 }

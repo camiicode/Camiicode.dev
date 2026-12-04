@@ -15,6 +15,7 @@ const path = Astro.url.pathname;
   </div>
 
   <div class="site-menu__body" data-menu-body>
+    <!-- Rows span the overlay width, so they opt out of the magnetic pull. -->
     <nav class="site-menu__nav" aria-label="Menú principal">
       {
         NAV_ITEMS.map((item) => (
@@ -23,6 +24,7 @@ const path = Astro.url.pathname;
             href={item.href}
             data-menu-link
             data-nav-link={item.id}
+            data-cursor-no-pull
             aria-current={ariaCurrentValue(path, item.id)}
           >
             <span class="menu-link__inner" data-menu-link-inner>
@@ -35,7 +37,8 @@ const path = Astro.url.pathname;
   </div>
 
   <div class="site-menu__footer" data-menu-footer>
-    <div class="site-menu__footer-inner">
+    <!-- The overlay chrome stays still under the cursor: no pull, no translation. -->
+    <div class="site-menu__footer-inner" data-cursor-no-pull>
       <div class="lang-switch">
         <svg
           class="lang-switch__icon"
