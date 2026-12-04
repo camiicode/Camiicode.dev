@@ -59,6 +59,12 @@ not be presented as shipped.
     every client script re-initializes per page while releasing its listeners,
     GSAP tweens and ScrollTriggers before the document is swapped. The
     choreography is disabled under `prefers-reduced-motion`.
+-   Full-screen menu rows keep the custom cursor on the pointer: menu entries
+    resolve to a precise cursor state and the ring no longer jumps towards the
+    row centre, while compact controls outside the overlay keep their magnetic
+    pull. `data-cursor-no-pull` opts any subtree out of both the ring pull and
+    the magnetic translation, and the overlay chrome uses it so nothing moves
+    under the cursor inside the overlay.
 
 ### Fixed
 
