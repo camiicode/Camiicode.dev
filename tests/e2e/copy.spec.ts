@@ -144,10 +144,8 @@ test('the shared shell exposes English labels and accessible names', async ({ pa
   await expect(page.locator('[data-menu]')).toHaveAttribute('aria-hidden', 'false');
   await expect(toggle).toHaveAttribute('aria-label', 'Close menu');
 
-  await expect(page.locator('[data-menu] .theme-toggle').first()).toHaveAttribute(
-    'aria-label',
-    'Switch to light mode',
-  );
+  await expect(page.locator('[data-menu] .theme-switch')).toHaveAttribute('aria-label', 'Theme');
+  await expect(page.locator('[data-menu] [data-theme-option="system"]')).toBeChecked();
   await expect(page.locator('[data-menu] .social-row')).toHaveAttribute(
     'aria-label',
     'Social links',

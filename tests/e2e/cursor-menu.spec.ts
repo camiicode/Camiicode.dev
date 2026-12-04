@@ -80,7 +80,7 @@ test('the overlay chrome opts out of the magnetic pull and translation', async (
   await page.goto('/');
   await openMenu(page);
 
-  const toggle = page.locator('[data-menu] .theme-toggle').first();
+  const toggle = page.locator('[data-menu] [data-theme-option="system"]');
   const box = (await toggle.boundingBox())!;
   const pointer = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 

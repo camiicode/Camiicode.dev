@@ -68,7 +68,7 @@ test('history navigation keeps the theme and the language', async ({ page }) => 
     .toBe('es');
 
   await page.locator('[data-menu-toggle]').click();
-  await page.locator('[data-menu] [data-theme-toggle]').first().click();
+  await page.locator('[data-menu] [data-theme-option="light"]').check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.keyboard.press('Escape');
 
@@ -202,10 +202,10 @@ test('repeated navigation leaves no duplicate document state or console errors',
   await expect(page.locator('a.skip-link')).toHaveCount(1);
 
   await page.locator('[data-menu-toggle]').click();
-  await page.locator('[data-menu] [data-theme-toggle]').first().click();
+  await page.locator('[data-menu] [data-theme-option="light"]').check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  await page.locator('[data-menu] [data-theme-toggle]').first().click();
+  await page.locator('[data-menu] [data-theme-option="dark"]').check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await page.keyboard.press('Escape');
