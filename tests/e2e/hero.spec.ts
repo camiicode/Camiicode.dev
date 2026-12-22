@@ -11,9 +11,8 @@ test.describe('hero positioning headline', () => {
       await page.setViewportSize(viewport);
       await page.goto('/', { waitUntil: 'load' });
 
-      await expect(page.getByRole('heading', { level: 1 })).toContainText(
-        'AI Engineer & Full Stack Developer',
-      );
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('AI ENGINEER & FULLSTACK');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('DEVELOPER');
 
       const hasHorizontalOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1,

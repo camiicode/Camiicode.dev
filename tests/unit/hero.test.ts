@@ -21,8 +21,8 @@ describe('Hero positioning headline', () => {
   const hero = read('src/components/astro/Hero.astro');
 
   it('uses the updated positioning headline', () => {
-    expect(hero).toContain('AI Engineer &');
-    expect(hero).toContain('Full Stack Developer');
+    expect(hero).toContain('AI ENGINEER & FULLSTACK');
+    expect(hero).toContain('DEVELOPER');
   });
 
   it('retires the old headline', () => {
