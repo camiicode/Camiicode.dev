@@ -1,0 +1,60 @@
+{
+  "title": "KAJJA",
+  "slug": "kajja",
+  "index": "05",
+  "summary": "A free, browser-based, offline-first POS PWA for entrepreneurs and micro-businesses.",
+  "category": "Product",
+  "year": 2025,
+  "role": "Product Builder & Full-Stack Developer",
+  "responsibilities": [
+    "Designed the POS workflow for small businesses",
+    "Implemented offline-first storage with IndexedDB",
+    "Built JSON backup and restore",
+    "Shipped the product as a browser-based PWA"
+  ],
+  "technologies": ["TypeScript", "PWA", "IndexedDB"],
+  "overview": "KAJJA is a free, browser-based, offline-first point-of-sale PWA for entrepreneurs and micro-businesses. It stores data locally in IndexedDB, supports JSON backup and restore, and requires no account or credit card to start.",
+  "challenge": [
+    "Keeping the POS usable without a network connection",
+    "Providing data safety through local storage and backups",
+    "Removing account and payment friction for new users"
+  ],
+  "approach": {
+    "discover": "Identified the needs of entrepreneurs and micro-businesses for a simple, accessible POS.",
+    "define": "Defined an offline-first model with local IndexedDB storage and JSON backup/restore.",
+    "deliver": "Shipped KAJJA as a free browser-based PWA with zero account or credit-card friction."
+  },
+  "results": [
+    "A free POS PWA available at https://kajja.online",
+    "Offline-first operation with local data and backup/restore"
+  ],
+  "impactHighlights": [
+    "Offline-first POS",
+    "JSON backup and restore",
+    "No account or credit card required"
+  ],
+  "coverMedia": {
+    "src": "/work/kajja/cover.svg",
+    "alt": "KAJJA cover placeholder"
+  },
+  "showcaseMedia": {
+    "src": "/work/kajja/showcase.svg",
+    "alt": "KAJJA showcase placeholder"
+  },
+  "gallery": [
+    {
+      "src": "/work/kajja/gallery-01.svg",
+      "alt": "KAJJA gallery placeholder"
+    }
+  ],
+  "featured": true,
+  "featuredOrder": 5,
+  "duration": "Ongoing",
+  "liveUrl": "https://kajja.online",
+  "seo": {
+    "title": "KAJJA — Case Study",
+    "description": "Case study of KAJJA: a free, offline-first POS PWA for entrepreneurs and micro-businesses."
+  },
+  "published": true,
+  "languageVariants": ["en"]
+}

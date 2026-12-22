@@ -14,6 +14,33 @@ not be presented as shipped.
 
 ## [Unreleased]
 
+### Added
+
+-   A typed `work` content collection (`src/content.config.ts`) backed by Astro's
+    Content Layer API and a Zod schema (`src/lib/work.ts`) covering title, slug,
+    index, summary, category, year, role, responsibilities, technologies,
+    overview, challenge (discover/define/deliver approach phases), results,
+    cover/showcase/gallery media with mandatory alt text, featured status and
+    ordering, SEO metadata, publication flag, plus optional impact highlights,
+    duration, client, links, and language variants.
+-   Deterministic query helpers: `getAllWorkProjects`, `getPublishedWorkProjects`,
+    `getFeaturedWorkProjects`, `getWorkProjectBySlug`, `getAdjacentWorkProjects`
+    and `validateWorkCollection`, with unit tests in
+    `tests/unit/workCollection.test.ts`.
+-   Five initial project entries under `src/content/work/`: TomaNote,
+    AV Seguros Real, VERA, Joyería Londres and KAJJA (replacing Spring Step in
+    the initial Work selection). KAJJA links to https://kajja.online and uses
+    only verified facts.
+-   Placeholder media under `public/work/<slug>/` and a drop-in guide at
+    `public/work/README.md` showing exact paths and dimensions for final videos,
+    GIFs and screenshots.
+
+### Changed
+
+-   `ROADMAP.md` §1.3 and §10 and `AGENTS.md` §8 now list KAJJA (instead of
+    Spring Step) among the initial professional portfolio candidates; KAJJA
+    remains a LAB candidate and may appear in both contexts.
+
 ------------------------------------------------------------------------
 
 ## - 2026-12-22

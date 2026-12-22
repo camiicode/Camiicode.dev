@@ -484,18 +484,20 @@ Engineering, AI-Augmented Development and UX/UI.
 
 The initial professional project candidates are:
 
--   TomaNote.
--   AV Seguros Real.
--   VERA.
--   Joyería Londres.
--   Spring Step.
+- TomaNote.
+- AV Seguros Real.
+- VERA.
+- Joyería Londres.
+- KAJJA.
 
 The initial LAB candidates are:
 
--   TomaNote.
--   KAJJA.
--   Microcosm.
--   Ormma.
+- TomaNote.
+- KAJJA.
+- Microcosm.
+- Ormma.
+
+Projects may appear in both Work and LAB when their presentation serves different purposes, but their underlying content must remain consistent. KAJJA appears in both contexts.
 
 Final selection and claims must be verified with Camila.
 

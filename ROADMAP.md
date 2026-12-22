@@ -53,7 +53,9 @@ The following projects are the initial candidates for the professional portfolio
 - AV Seguros Real
 - VERA
 - Joyería Londres
-- Spring Step
+- KAJJA
+
+Note (2026-12-22): Spring Step was replaced by KAJJA in the initial Work selection. KAJJA also remains a LAB candidate; projects may appear in both contexts with consistent underlying facts.
 
 The final selection and order may change after individual project reviews.
 
@@ -2273,7 +2275,7 @@ Camiicode.dev
 │   ├── AV Seguros Real
 │   ├── VERA
 │   ├── Joyería Londres
-│   ├── Spring Step
+│   ├── KAJJA
 │   └── Additional approved projects
 │
 ├── LAB

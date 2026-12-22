@@ -4,10 +4,10 @@ const STATIC_ROUTES = ['/', '/work', '/lab', '/about', '/resume', '/blog', '/con
 
 const DETAIL_ROUTES = [
   '/work/tomanote',
-  '/work/av-seguros',
+  '/work/av-seguros-real',
   '/work/vera',
   '/work/joyeria-londres',
-  '/work/spring-step',
+  '/work/kajja',
   '/lab/kajja',
   '/lab/microcosm',
   '/lab/ormma',

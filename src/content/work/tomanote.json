@@ -1,0 +1,56 @@
+{
+  "title": "TomaNote",
+  "slug": "tomanote",
+  "index": "01",
+  "summary": "A note-taking product focused on fast capture and structured thinking.",
+  "category": "Product",
+  "year": 2025,
+  "role": "Product Builder & Full-Stack Developer",
+  "responsibilities": [
+    "Designed the product architecture and user experience",
+    "Implemented the web application and data layer",
+    "Iterated on features based on real usage"
+  ],
+  "technologies": ["TypeScript", "Astro", "React"],
+  "overview": "TomaNote is a note-taking product built to make capture fast and organisation simple. It is part of the professional portfolio and the LAB.",
+  "challenge": [
+    "Keeping capture friction low while preserving structure",
+    "Balancing simplicity with enough power for daily use"
+  ],
+  "approach": {
+    "discover": "Mapped common note-taking pain points and daily capture habits.",
+    "define": "Defined a minimal data model and a fast, keyboard-friendly interface.",
+    "deliver": "Shipped an iterative web build with continuous refinement."
+  },
+  "results": [
+    "A working note-taking product in production",
+    "A reusable foundation for future product iterations"
+  ],
+  "impactHighlights": [
+    "Fast capture workflow",
+    "Structured organisation"
+  ],
+  "coverMedia": {
+    "src": "/work/tomanote/cover.svg",
+    "alt": "TomaNote cover placeholder"
+  },
+  "showcaseMedia": {
+    "src": "/work/tomanote/showcase.svg",
+    "alt": "TomaNote showcase placeholder"
+  },
+  "gallery": [
+    {
+      "src": "/work/tomanote/gallery-01.svg",
+      "alt": "TomaNote gallery placeholder"
+    }
+  ],
+  "featured": true,
+  "featuredOrder": 1,
+  "duration": "Ongoing",
+  "seo": {
+    "title": "TomaNote — Case Study",
+    "description": "Case study of TomaNote: a note-taking product focused on fast capture."
+  },
+  "published": true,
+  "languageVariants": ["en"]
+}

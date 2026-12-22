@@ -1,0 +1,52 @@
+{
+  "title": "Joyería Londres",
+  "slug": "joyeria-londres",
+  "index": "04",
+  "summary": "An e-commerce experience for a jewellery retailer.",
+  "category": "E-commerce",
+  "year": 2025,
+  "role": "Full-Stack Developer",
+  "responsibilities": [
+    "Built the storefront and product catalogue",
+    "Implemented cart and checkout flows",
+    "Maintained the store and its content"
+  ],
+  "technologies": ["TypeScript", "Astro", "React"],
+  "overview": "Joyería Londres is an e-commerce experience built for a jewellery retailer, covering product presentation and purchase flows.",
+  "challenge": [
+    "Presenting products clearly and attractively",
+    "Keeping the purchase flow simple and reliable"
+  ],
+  "approach": {
+    "discover": "Reviewed the catalogue, brand and purchase journey.",
+    "define": "Defined the storefront structure, product model and checkout flow.",
+    "deliver": "Delivered the store and iterated on usability and content."
+  },
+  "results": [
+    "A live e-commerce storefront",
+    "A maintainable product catalogue"
+  ],
+  "coverMedia": {
+    "src": "/work/joyeria-londres/cover.svg",
+    "alt": "Joyería Londres cover placeholder"
+  },
+  "showcaseMedia": {
+    "src": "/work/joyeria-londres/showcase.svg",
+    "alt": "Joyería Londres showcase placeholder"
+  },
+  "gallery": [
+    {
+      "src": "/work/joyeria-londres/gallery-01.svg",
+      "alt": "Joyería Londres gallery placeholder"
+    }
+  ],
+  "featured": true,
+  "featuredOrder": 4,
+  "duration": "Ongoing",
+  "seo": {
+    "title": "Joyería Londres — Case Study",
+    "description": "Case study of Joyería Londres: an e-commerce experience for a jewellery retailer."
+  },
+  "published": true,
+  "languageVariants": ["en"]
+}

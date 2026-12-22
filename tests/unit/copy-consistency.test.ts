@@ -153,7 +153,7 @@ describe('English copy baseline', () => {
       'Platform · Full-Stack',
       'La voz de la verdad · Media',
       'E-commerce · Retail',
-      'E-commerce · Retail',
+      'POS · PWA',
     ]);
   });
 
