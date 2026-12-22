@@ -147,7 +147,9 @@ master
         |
         ├── milestone-0.1.12_github-labels-taxonomy
         |
-        └── milestone-0.1.13_minimalist-header-menu-exclusivity
+        ├── milestone-0.1.13_minimalist-header-menu-exclusivity
+        |
+        └── milestone-0.1.14_hero-positioning-headline
 ```
 
 This example represents the development cycle for release `v0.2.0`.
@@ -902,6 +904,37 @@ Remove the inline desktop navigation list added to `Header.astro` during `milest
 - New CSS is mobile-first (`min-width` breakpoints only; no `max-width` breakpoints).
 - The prohibited brand string "Mixxy Studio" is not introduced.
 - No route is added, removed or renamed, and no copy or factual claim changes.
+- Full quality gate passes.
+
+**Release target:** `v0.2.0`
+
+### milestone-0.1.14 — Hero Positioning Headline Update
+
+**Branch:** `milestone-0.1.14_hero-positioning-headline`
+
+**Description:**
+
+Update the Hero primary role/positioning headline from "Creative Web Developer" to "AI Engineer & Full Stack Developer" so the first impression matches the professional positioning.
+
+**Scope:**
+
+- Replace the Hero headline copy in `src/components/astro/Hero.astro`.
+- Keep responsive typography, accessibility, and mobile-first CSS intact.
+- No other copy or metadata changes.
+
+**Affected stack:** Astro, Vitest, Playwright.
+
+**Test-first requirements:**
+
+- Unit and E2E assertions verifying the new headline.
+- Zero occurrences of the retired headline.
+- Regression of homepage and prohibited brand string tests.
+
+**Acceptance criteria:**
+
+- Hero primary role/positioning copy displays "AI Engineer & Full Stack Developer".
+- Zero occurrences of "Creative Web Developer" in rendered public pages or source UI copy.
+- Existing metadata, accessibility landmarks, responsive layout at `390x844` and `1440x900`, and prohibited brand string exclusions remain intact.
 - Full quality gate passes.
 
 **Release target:** `v0.2.0`
