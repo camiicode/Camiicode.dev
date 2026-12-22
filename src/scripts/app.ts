@@ -9,6 +9,7 @@ import { initMenu } from './menu';
 import { initScroll, scrollTriggerCount } from './scroll';
 import { initTheme } from './theme';
 import { initTilt } from './tilt';
+import { initWorkFilter } from './workFilter';
 
 /**
  * Page-scoped initializers, in the order they need the document to be ready.
@@ -25,6 +26,7 @@ const INITIALIZERS: readonly LifecycleInitializer[] = [
   { id: 'cursor', init: initCursor },
   { id: 'magnetic', init: initMagnetic },
   { id: 'tilt', init: initTilt },
+  { id: 'workFilter', init: initWorkFilter },
 ];
 
 const lifecycle = new AnimationLifecycle(INITIALIZERS);

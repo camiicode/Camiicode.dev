@@ -1,8 +1,12 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import { FEATURED_PROJECTS } from '../../lib/content';
-import { ROUTES, detailPath } from '../../lib/routes';
-import { projectViewTransitionName } from '../../lib/transitions';
+import WorkCard from '../../components/astro/WorkCard.astro';
+import WorkFilter from '../../components/astro/WorkFilter.astro';
+import { getPublishedWorkProjects, getWorkCategories } from '../../lib/work';
+import { ROUTES } from '../../lib/routes';
+
+const projects = getPublishedWorkProjects();
+const categories = getWorkCategories();
 ---
 
 <ContentLayout
@@ -14,19 +18,13 @@ import { projectViewTransitionName } from '../../lib/transitions';
   variant="projects"
   links={[{ href: ROUTES.home, label: '← Back to home' }]}
 >
-  <ul class="grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+  <WorkFilter categories={categories} total={projects.length} />
+
+  <ul class="work-list grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
     {
-      FEATURED_PROJECTS.map((project, index) => (
-        <li class="card-wrap">
-          <a
-            class="card"
-            href={detailPath('work', project.slug)}
-            transition:name={projectViewTransitionName('work', project.slug)}
-          >
-            <span class="card__index">{String(index + 1).padStart(2, '0')}</span>
-            <h2 class="card__title">{project.name}</h2>
-            <p class="card__meta">{project.meta}</p>
-          </a>
+      projects.map((project) => (
+        <li class="work-list__item">
+          <WorkCard project={project} />
         </li>
       ))
     }
