@@ -12,7 +12,9 @@ test('homepage renders cleanly with the hero portrait and 3D scene', async ({ pa
   expect(response?.status()).toBe(200);
 
   await expect(page).toHaveTitle(/Camiicode/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Creative Web');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'AI Engineer & Full Stack Developer',
+  );
   await expect(page.locator('[data-hero]')).toBeVisible();
   await expect(page.locator('[data-hero] canvas')).toBeVisible();
 
