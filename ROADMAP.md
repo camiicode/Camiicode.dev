@@ -439,6 +439,8 @@ Language-specific routes will be established through the internationalization ar
 
 Create reusable layouts and global navigation components.
 
+Note (2026-12-22): the inline header navigation introduced here was superseded by `milestone-0.1.13 — Minimalist Header & Full-Screen Menu Exclusivity`; primary navigation now lives exclusively in `Menu.astro` and `Footer.astro`.
+
 Scope:
 
 - Main application layout.

@@ -49,6 +49,11 @@ not be presented as shipped.
 
 ### Changed
 
+-   The header is now a minimalist bar: `Header.astro` renders only the brand
+    wordmark and the menu toggle button, and the inline primary navigation list
+    was removed. Primary navigation lives exclusively in the full-screen menu
+    (`Menu.astro`) and the footer (`Footer.astro`), eliminating the duplicate
+    labels that appeared when the overlay opened.
 -   The public interface is now English-only until `v0.8.0` reintroduces
     bilingual rendering: navigation, menu, footer, page headings, leads, empty
     states, the 404 page, accessible names, `alt` text and every page title and

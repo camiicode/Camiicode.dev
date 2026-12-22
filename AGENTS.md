@@ -426,6 +426,12 @@ Rules:
 New dependencies require justification, alternatives considered,
 compatibility review, maintenance impact and bundle/performance impact.
 
+### Navigation placement
+
+Primary site navigation lives exclusively in the full-screen menu (`Menu.astro`)
+and the footer (`Footer.astro`). `Header.astro` renders only the brand wordmark
+and the menu toggle button. Do not re-add an inline header link list.
+
 ### GitHub label taxonomy
 
 Every Issue and Pull Request uses labels from the canonical taxonomy

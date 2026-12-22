@@ -522,45 +522,6 @@ html.lenis body {
     color: var(--cc-primary-light);
   }
 
-  /* Inline navigation — hidden until the viewport has room for it. */
-  .site-nav {
-    display: none;
-  }
-
-  .site-nav__list {
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 1.6vw, 1.9rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .site-nav__link {
-    display: inline-block;
-    padding-block: 0.35rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: color-mix(in oklab, var(--cc-header-fg) 74%, transparent);
-    transition: color 0.25s ease;
-  }
-
-  .site-nav__link:hover,
-  .site-nav__link[aria-current] {
-    color: var(--cc-primary-light);
-  }
-
-  .site-nav__link[aria-current]::after {
-    content: '';
-    display: block;
-    height: 1px;
-    margin-top: 0.3rem;
-    background: currentColor;
-  }
-
-  .site-nav__link:focus-visible,
   .menu-link:focus-visible,
   .social-link:focus-visible {
     outline: 2px solid var(--cc-primary-light);
@@ -1396,10 +1357,6 @@ html.lenis body {
 }
 
 @media (min-width: 1024px) {
-  .site-nav {
-    display: block;
-  }
-
   .hero__inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
