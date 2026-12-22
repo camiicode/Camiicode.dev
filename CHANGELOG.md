@@ -12,7 +12,11 @@ not be presented as shipped.
 
 ------------------------------------------------------------------------
 
-## \[Unreleased\]
+## [Unreleased]
+
+------------------------------------------------------------------------
+
+## - 2026-12-22
 
 ### Added
 
@@ -106,10 +110,6 @@ not be presented as shipped.
 -   The hero scene now releases its WebGL context when it is disposed, so
     navigating back and forth cannot exhaust the browser's context limit.
 
-### Removed
-
--   Reserved for removed functionality or content.
-
 ### Security
 
 -   Every advisory in the dependency tree is now closed: a documented audit of
@@ -121,6 +121,12 @@ not be presented as shipped.
 -   A regression suite fails if a resolved version of `astro`, `devalue`,
     `sharp`, `smol-toml`, `source-map-js`, `undici`, `vite` or `zod` falls below
     the version that fixes its advisories.
+
+### Documentation
+
+-   Release and repository documentation updated for `v0.2.0`: navigation
+    placement rule in `AGENTS.md`, milestone status and header metadata in
+    `ROADMAP.md`, and the GitHub label taxonomy references.
 
 ------------------------------------------------------------------------
 
