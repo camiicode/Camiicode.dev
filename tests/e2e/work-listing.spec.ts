@@ -99,7 +99,7 @@ test('homepage featured work renders collection entries with links', async ({ pa
     await expect(page.locator(`[data-work-card] a[href="/work/${slug}"]`).first()).toBeVisible();
   }
 
-  await expect(page.locator('a[href="/work"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/work"][data-cursor="view"]')).toBeVisible();
 
   expect(errors).toEqual([]);
 });
