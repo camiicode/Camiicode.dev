@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "repository": "camiicode/Camiicode.dev",
+  "categories": [
+    "type",
+    "area",
+    "priority",
+    "status",
+    "release"
+  ],
+  "dependabotLabels": [
+    "dependencies",
+    "javascript"
+  ],
+  "labels": [
+    { "name": "type:feature", "color": "#1d76db", "description": "New user-facing functionality.", "category": "type" },
+    { "name": "type:bug", "color": "#d73a4a", "description": "Something is not working.", "category": "type" },
+    { "name": "type:enhancement", "color": "#a2eeef", "description": "Improvement to existing functionality.", "category": "type" },
+    { "name": "type:documentation", "color": "#0075ca", "description": "Documentation changes.", "category": "type" },
+    { "name": "type:testing", "color": "#bfd4f2", "description": "Tests and test infrastructure.", "category": "type" },
+    { "name": "type:ci-cd", "color": "#5319e7", "description": "CI/CD and automation.", "category": "type" },
+    { "name": "type:security", "color": "#b60205", "description": "Security-related work.", "category": "type" },
+    { "name": "type:dependencies", "color": "#0366d6", "description": "Dependency updates.", "category": "type" },
+    { "name": "type:chore", "color": "#fef2c0", "description": "Maintenance and housekeeping.", "category": "type" },
+
+    { "name": "area:ui-ux", "color": "#f143ab", "description": "User interface and experience.", "category": "area" },
+    { "name": "area:motion-3d", "color": "#c5def5", "description": "Motion, animation and 3D.", "category": "area" },
+    { "name": "area:routing", "color": "#1d76db", "description": "Routing and navigation structure.", "category": "area" },
+    { "name": "area:i18n", "color": "#0e8a16", "description": "Internationalization and localization.", "category": "area" },
+    { "name": "area:a11y", "color": "#fbca04", "description": "Accessibility.", "category": "area" },
+    { "name": "area:seo", "color": "#006b75", "description": "Search engine optimization.", "category": "area" },
+    { "name": "area:content", "color": "#d4c5f9", "description": "Content and copy.", "category": "area" },
+    { "name": "area:architecture", "color": "#5319e7", "description": "Application architecture.", "category": "area" },
+
+    { "name": "priority:critical", "color": "#b60205", "description": "Critical priority.", "category": "priority" },
+    { "name": "priority:high", "color": "#d93f0b", "description": "High priority.", "category": "priority" },
+    { "name": "priority:medium", "color": "#fbca04", "description": "Medium priority.", "category": "priority" },
+    { "name": "priority:low", "color": "#0e8a16", "description": "Low priority.", "category": "priority" },
+
+    { "name": "status:ready", "color": "#0e8a16", "description": "Ready to start.", "category": "status" },
+    { "name": "status:in-progress", "color": "#1d76db", "description": "Work in progress.", "category": "status" },
+    { "name": "status:needs-review", "color": "#fbca04", "description": "Awaiting review.", "category": "status" },
+    { "name": "status:blocked", "color": "#b60205", "description": "Blocked.", "category": "status" },
+
+    { "name": "release:v0.2.0", "color": "#c5def5", "description": "Target release v0.2.0.", "category": "release" },
+    { "name": "release:v0.3.0", "color": "#c5def5", "description": "Target release v0.3.0.", "category": "release" },
+    { "name": "release:v0.4.0", "color": "#c5def5", "description": "Target release v0.4.0.", "category": "release" },
+    { "name": "release:v0.5.0", "color": "#c5def5", "description": "Target release v0.5.0.", "category": "release" },
+    { "name": "release:v0.6.0", "color": "#c5def5", "description": "Target release v0.6.0.", "category": "release" },
+    { "name": "release:v0.7.0", "color": "#c5def5", "description": "Target release v0.7.0.", "category": "release" },
+    { "name": "release:v0.8.0", "color": "#c5def5", "description": "Target release v0.8.0.", "category": "release" },
+    { "name": "release:v0.9.0", "color": "#c5def5", "description": "Target release v0.9.0.", "category": "release" },
+    { "name": "release:v1.0.0", "color": "#c5def5", "description": "Target release v1.0.0.", "category": "release" }
+  ]
+}
