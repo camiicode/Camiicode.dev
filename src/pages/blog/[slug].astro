@@ -1,0 +1,21 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+
+/**
+ * The article route exists in the public architecture, but no posts are
+ * published yet: the blog content collection arrives with the v0.6.0 milestone.
+ * Until then this returns no paths, so every unknown slug resolves to the
+ * custom 404 page.
+ */
+export function getStaticPaths() {
+  return [];
+}
+---
+
+<ContentLayout
+  title="Article — Camiicode"
+  description="Article from the Camiicode blog."
+  eyebrow="Blog"
+  heading="Article"
+  variant="projects"
+/>

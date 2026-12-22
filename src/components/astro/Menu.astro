@@ -1,18 +1,13 @@
 ---
+import { NAV_ITEMS, ariaCurrentValue } from '../../lib/routes';
 import SocialLinks from './SocialLinks.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
-const links = [
-  { label: 'Home', hash: '#top' },
-  { label: 'Featured', hash: '#projects' },
-  { label: 'All Projects', hash: '#all-projects' },
-  { label: 'About', hash: '#about' },
-  { label: 'Contact', hash: '#contact' },
-];
+const path = Astro.url.pathname;
 ---
 
 <div class="site-menu" id="site-menu" data-menu aria-hidden="true" inert>
-  <div class="grid-frame" aria-hidden="true">
+  <div class="grid-frame" aria-hidden="true" data-layout-grid>
     <span class="grid-frame__v" style="left: 33.333%"></span>
     <span class="grid-frame__v" style="left: 66.666%"></span>
     <span class="grid-frame__h" style="top: var(--header-h)"></span>
@@ -20,12 +15,20 @@ const links = [
   </div>
 
   <div class="site-menu__body" data-menu-body>
-    <nav class="site-menu__nav" aria-label="Menú principal">
+    <!-- Rows span the overlay width, so they opt out of the magnetic pull. -->
+    <nav class="site-menu__nav" aria-label="Main menu">
       {
-        links.map((link, index) => (
-          <a class:list={['menu-link', { 'is-active': index === 0 }]} data-menu-link href={link.hash}>
+        NAV_ITEMS.map((item) => (
+          <a
+            class="menu-link"
+            href={item.href}
+            data-menu-link
+            data-nav-link={item.id}
+            data-cursor-no-pull
+            aria-current={ariaCurrentValue(path, item.id)}
+          >
             <span class="menu-link__inner" data-menu-link-inner>
-              {link.label}
+              {item.label}
             </span>
           </a>
         ))
@@ -34,7 +37,8 @@ const links = [
   </div>
 
   <div class="site-menu__footer" data-menu-footer>
-    <div class="site-menu__footer-inner">
+    <!-- The overlay chrome stays still under the cursor: no pull, no translation. -->
+    <div class="site-menu__footer-inner" data-cursor-no-pull>
       <div class="lang-switch">
         <svg
           class="lang-switch__icon"
@@ -50,11 +54,18 @@ const links = [
         </svg>
         <span>Language</span>
         <div class="lang-switch__options" role="group" aria-label="Language">
-          <button type="button" class="lang-option is-active" data-lang-option="es" aria-pressed="true">
+          <button type="button" class="lang-option" data-lang-option="es" aria-pressed="false">
             ES
           </button>
           <span aria-hidden="true">/</span>
-          <button type="button" class="lang-option" data-lang-option="en" aria-pressed="false">EN</button>
+          <button
+            type="button"
+            class="lang-option is-active"
+            data-lang-option="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
         </div>
       </div>
 

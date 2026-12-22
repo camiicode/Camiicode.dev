@@ -1,0 +1,34 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import type { Project } from '../../lib/content';
+import { FEATURED_PROJECTS } from '../../lib/content';
+import { ROUTES } from '../../lib/routes';
+import { projectViewTransitionName } from '../../lib/transitions';
+
+export function getStaticPaths() {
+  return FEATURED_PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<ContentLayout
+  title={`${project.name} — Work — Camiicode`}
+  description={`Case study of ${project.name}: ${project.meta}.`}
+  eyebrow={project.meta}
+  heading={project.name}
+  lead="Case study in progress. The full content for this project ships with the project collection."
+  headingTransitionName={projectViewTransitionName('work', project.slug)}
+  variant="projects"
+  links={[
+    { href: ROUTES.work, label: '← All projects' },
+    { href: ROUTES.contact, label: "Let's talk" },
+  ]}
+/>

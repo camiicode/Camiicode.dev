@@ -1,9 +1,10 @@
 ---
+import { ROUTES } from '../../lib/routes';
 ---
 
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
-    <a class="site-header__brand" href="#top" aria-label="Camiicode — inicio">CAMIICODE</a>
+    <a class="site-header__brand" href={ROUTES.home} aria-label="Camiicode — home">CAMIICODE</a>
 
     <button
       class="menu-toggle"
@@ -11,7 +12,7 @@
       data-menu-toggle
       aria-expanded="false"
       aria-controls="site-menu"
-      aria-label="Abrir menú"
+      aria-label="Open menu"
     >
       <span class="menu-toggle__line" data-menu-line></span>
       <span class="menu-toggle__line" data-menu-line></span>

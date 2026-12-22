@@ -1,58 +1,24 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import {
-  CV_STORAGE_KEY,
-  CV_VARIANTS,
-  DEFAULT_CV_LANGUAGE,
-  readStoredCvLanguage,
-  resolveCvLanguage,
-  saveCvLanguage,
-} from '../../src/lib/cv';
+import { CV_VARIANTS, resolveCvLanguage } from '../../src/lib/cv';
+import { DEFAULT_LANGUAGE } from '../../src/lib/language';
 
-/** Storage double whose methods always throw, as in blocked/private contexts. */
-const blockedStorage = {
-  getItem: () => {
-    throw new Error('storage blocked');
-  },
-  setItem: () => {
-    throw new Error('storage blocked');
-  },
-} as unknown as Storage;
-
-describe('CV language selector', () => {
-  beforeEach(() => {
-    localStorage.clear();
+describe('CV language resolution', () => {
+  it('follows the single site-wide default', () => {
+    expect(DEFAULT_LANGUAGE).toBe('en');
+    expect(resolveCvLanguage(null)).toBe('en');
+    expect(resolveCvLanguage(undefined)).toBe('en');
   });
 
-  it('defaults to Spanish', () => {
-    expect(DEFAULT_CV_LANGUAGE).toBe('es');
-    expect(readStoredCvLanguage()).toBe('es');
+  it('accepts both supported languages', () => {
+    expect(resolveCvLanguage('es')).toBe('es');
+    expect(resolveCvLanguage('en')).toBe('en');
   });
 
-  it('restores a persisted English selection', () => {
-    localStorage.setItem(CV_STORAGE_KEY, 'en');
-
-    expect(readStoredCvLanguage()).toBe('en');
-  });
-
-  it('normalizes invalid stored values to Spanish', () => {
-    localStorage.setItem(CV_STORAGE_KEY, 'fr');
-
-    expect(readStoredCvLanguage()).toBe('es');
-    expect(resolveCvLanguage(null)).toBe('es');
-    expect(resolveCvLanguage(undefined)).toBe('es');
-    expect(resolveCvLanguage('EN')).toBe('es');
-  });
-
-  it('persists the selected language under cc-cv-lang', () => {
-    saveCvLanguage('en');
-
-    expect(localStorage.getItem(CV_STORAGE_KEY)).toBe('en');
-  });
-
-  it('survives a blocked storage implementation', () => {
-    expect(readStoredCvLanguage(blockedStorage)).toBe('es');
-    expect(() => saveCvLanguage('en', blockedStorage)).not.toThrow();
+  it('normalizes anything else to the default', () => {
+    ['fr', 'EN', ' es', ''].forEach((value) => {
+      expect(resolveCvLanguage(value)).toBe(DEFAULT_LANGUAGE);
+    });
   });
 });
 

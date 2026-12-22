@@ -1,0 +1,20 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import CvDownload from '../components/astro/CvDownload.astro';
+import { ROUTES } from '../lib/routes';
+---
+
+<ContentLayout
+  title="CV — Camiicode"
+  description="Camila Torres' CV, available in Spanish and English."
+  eyebrow="CV"
+  heading="CV."
+  lead="Download the version you need. Both CVs are kept up to date at the same time."
+  variant="plain"
+  links={[
+    { href: ROUTES.about, label: 'About →' },
+    { href: ROUTES.contact, label: 'Contact →' },
+  ]}
+>
+  <CvDownload variant="hero" class="justify-start" />
+</ContentLayout>

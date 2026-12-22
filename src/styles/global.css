@@ -193,13 +193,6 @@
   html.menu-open body {
     overflow: hidden;
   }
-
-  /* The custom cursor replaces the native one on fine pointers. */
-  html.has-custom-cursor,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button {
-    cursor: none;
-  }
 }
 
 /* Lenis smooth scroll */
@@ -344,6 +337,13 @@ html.lenis body {
   .cursor[data-state='magnet'] .cursor__ring {
     border-color: var(--cc-cursor-active);
     background: color-mix(in oklab, var(--cc-cursor-active) 78%, transparent);
+  }
+
+  /* Precise cursor: link-sized and outlined, but never pulled off the pointer.
+     Used by full-screen menu rows and the overlay chrome (`data-cursor-no-pull`). */
+  .cursor[data-state='precise'] .cursor__ring {
+    border-color: var(--cc-cursor-active);
+    background: transparent;
   }
 
   .cursor[data-state='expand'] .cursor__ring {
@@ -522,6 +522,12 @@ html.lenis body {
     color: var(--cc-primary-light);
   }
 
+  .menu-link:focus-visible,
+  .social-link:focus-visible {
+    outline: 2px solid var(--cc-primary-light);
+    outline-offset: 4px;
+  }
+
   /* The overlay is always dark, so the header chrome flips back to light. */
   html.menu-open .site-header {
     color: var(--cc-accent-light);
@@ -539,7 +545,6 @@ html.lenis body {
     border: 0;
     background: transparent;
     color: currentColor;
-    cursor: pointer;
   }
 
   .menu-toggle__line {
@@ -610,8 +615,17 @@ html.lenis body {
   }
 
   .menu-link:hover,
-  .menu-link.is-active {
+  .menu-link[aria-current] {
     color: var(--cc-primary-light);
+  }
+
+  .menu-link[aria-current] .menu-link__inner::after {
+    content: '';
+    display: block;
+    width: 0.75em;
+    height: 0.055em;
+    margin-top: 0.08em;
+    background: currentColor;
   }
 
   .site-menu__footer {
@@ -634,17 +648,22 @@ html.lenis body {
     gap: 1rem;
   }
 
-  .site-menu .theme-toggle {
-    width: 2.15rem;
-    height: 2.15rem;
+  .site-menu .theme-switch {
     border-color: rgba(255, 255, 255, 0.22);
-    color: var(--cc-accent-light);
     background: transparent;
   }
 
-  .site-menu .theme-toggle:hover {
-    border-color: var(--cc-primary-light);
+  .site-menu .theme-switch__option {
+    color: rgba(236, 229, 240, 0.7);
+  }
+
+  .site-menu .theme-switch__option:hover {
     color: var(--cc-primary-light);
+  }
+
+  .site-menu .theme-switch__option:has(input:checked) {
+    color: var(--cc-primary-dark);
+    background: var(--cc-accent-light);
   }
 
   .site-menu .social-icon {
@@ -684,7 +703,6 @@ html.lenis body {
     font-weight: 600;
     letter-spacing: inherit;
     color: rgba(236, 229, 240, 0.55);
-    cursor: pointer;
     transition: color 0.25s ease;
   }
 
@@ -755,7 +773,7 @@ html.lenis body {
   }
 
   .hero-title__kicker {
-    font-size: clamp(1.55rem, 2.9vw, 2.5rem);
+    font-size: clamp(1.05rem, 1.9vw, 1.6rem);
     line-height: 1.04;
     letter-spacing: -0.015em;
   }
@@ -930,7 +948,6 @@ html.lenis body {
     font-weight: 600;
     letter-spacing: 0.12em;
     color: color-mix(in oklab, currentColor 72%, transparent);
-    cursor: pointer;
     transition:
       color 0.3s ease,
       background-color 0.3s ease;
@@ -1024,43 +1041,67 @@ html.lenis body {
     color: var(--cc-text);
   }
 
-  .theme-toggle {
-    display: inline-grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+  /* Three-way theme control: native radios keep the group keyboard operable
+     and expose the selected mode without a custom ARIA state. */
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.15rem;
     border-radius: 999px;
     border: 1px solid var(--cc-line);
     background: color-mix(in oklab, var(--cc-surface-raised) 55%, transparent);
-    color: var(--cc-text);
-    cursor: pointer;
+  }
+
+  .theme-switch__option {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    color: var(--cc-text-muted);
     transition:
-      border-color 0.3s ease,
       color 0.3s ease,
-      transform 0.3s ease;
+      background-color 0.3s ease;
   }
 
-  .theme-toggle:hover {
-    border-color: color-mix(in oklab, var(--cc-accent) 60%, transparent);
-    color: var(--cc-accent);
-    transform: translateY(-1px);
+  .theme-switch__option:hover {
+    color: var(--cc-text);
   }
 
-  .theme-toggle__icon {
+  .theme-switch__option:has(input:checked) {
+    color: var(--cc-ink);
+    background: var(--cc-cta-bg);
+  }
+
+  .theme-switch__option:has(input:focus-visible) {
+    outline: 2px solid var(--cc-accent);
+    outline-offset: 2px;
+  }
+
+  .theme-switch__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    appearance: none;
+  }
+
+  .theme-switch__icon {
     width: 1.05rem;
     height: 1.05rem;
   }
 
-  .theme-toggle__icon--moon {
-    display: none;
-  }
-
-  :root[data-theme='light'] .theme-toggle__icon--sun {
-    display: none;
-  }
-
-  :root[data-theme='light'] .theme-toggle__icon--moon {
-    display: block;
+  .theme-switch__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   /* Sections ----------------------------------------------------- */
@@ -1094,6 +1135,30 @@ html.lenis body {
     flex-direction: column;
     gap: 1rem;
     margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  /* Shared page wrapper ------------------------------------------ */
+  .page-lead {
+    max-width: 44rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--cc-text-muted);
+  }
+
+  .page-prose {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--cc-text-muted);
+  }
+
+  .page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.75rem;
   }
 
   /* Split text reveal -------------------------------------------- */
@@ -1243,6 +1308,30 @@ html.lenis body {
   .social-link:hover {
     color: var(--cc-accent);
   }
+
+  /* Footer navigation -------------------------------------------- */
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem clamp(1rem, 2vw, 2rem);
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .site-footer__nav a {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cc-text-muted);
+    transition: color 0.25s ease;
+  }
+
+  .site-footer__nav a:hover,
+  .site-footer__nav a[aria-current] {
+    color: var(--cc-primary-light);
+  }
 }
 
 @keyframes cc-pulse {
@@ -1284,6 +1373,26 @@ html.lenis body {
   }
 }
 
+/* View transitions --------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The outgoing page leaves faster than the incoming one arrives, so the swap
+   reads as one editorial beat instead of a flat cross-fade. */
+::view-transition-old(root) {
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Shared-element morphs (project card to case-study heading) take the longer
+   beat, which is what makes the card feel like it becomes the heading. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1293,7 +1402,77 @@ html.lenis body {
     transition-duration: 0.001ms !important;
   }
 
+  /* View transition pseudo-elements are not matched by the `*` selector. */
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+  }
+
   .cursor {
     display: none !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Custom cursor contract
+   Mirrors `INTERACTIVE_SELECTOR` in `src/lib/cursorTarget.ts`. Both rules
+   are unlayered so they outrank the layered component styles, and
+   `tests/unit/cursor-selectors.test.ts` fails if the lists diverge.
+   ------------------------------------------------------------------ */
+
+/* Custom cursor reset: every interactive surface runs under the ring. */
+html.has-custom-cursor,
+html.has-custom-cursor a[href],
+html.has-custom-cursor button,
+html.has-custom-cursor summary,
+html.has-custom-cursor [role='button'],
+html.has-custom-cursor label[for],
+html.has-custom-cursor input[type='button'],
+html.has-custom-cursor input[type='submit'],
+html.has-custom-cursor input[type='reset'],
+html.has-custom-cursor input[type='checkbox'],
+html.has-custom-cursor input[type='radio'],
+html.has-custom-cursor input[type='range'],
+html.has-custom-cursor input[type='color'],
+html.has-custom-cursor input[type='file'],
+html.has-custom-cursor [data-magnetic],
+html.has-custom-cursor [data-cursor],
+html.has-custom-cursor [data-tilt],
+html.has-custom-cursor [data-cursor-interactive] {
+  cursor: none;
+}
+
+/* Text entry keeps the native caret while the ring is visible. */
+html.has-custom-cursor textarea,
+html.has-custom-cursor [contenteditable='true'],
+html.has-custom-cursor input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']) {
+  cursor: text;
+}
+
+html.has-custom-cursor select {
+  cursor: default;
+}
+
+/* Native pointer fallback: without the ring (touch, reduced motion) every
+   control keeps the pointer it had before the reset existed. */
+html:not(.has-custom-cursor) a[href],
+html:not(.has-custom-cursor) button,
+html:not(.has-custom-cursor) summary,
+html:not(.has-custom-cursor) [role='button'],
+html:not(.has-custom-cursor) label[for],
+html:not(.has-custom-cursor) input[type='button'],
+html:not(.has-custom-cursor) input[type='submit'],
+html:not(.has-custom-cursor) input[type='reset'],
+html:not(.has-custom-cursor) input[type='checkbox'],
+html:not(.has-custom-cursor) input[type='radio'],
+html:not(.has-custom-cursor) input[type='range'],
+html:not(.has-custom-cursor) input[type='color'],
+html:not(.has-custom-cursor) input[type='file'],
+html:not(.has-custom-cursor) [data-magnetic],
+html:not(.has-custom-cursor) [data-cursor],
+html:not(.has-custom-cursor) [data-tilt],
+html:not(.has-custom-cursor) [data-cursor-interactive] {
+  cursor: pointer;
 }

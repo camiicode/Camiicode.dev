@@ -1,0 +1,30 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { ROUTES } from '../lib/routes';
+---
+
+<ContentLayout
+  title="About — Camiicode"
+  description="Camila Torres: AI Engineer, full-stack web development and game development."
+  eyebrow="About"
+  heading="Self-taught since fourteen."
+  variant="about"
+  links={[
+    { href: ROUTES.work, label: 'View projects →' },
+    { href: ROUTES.resume, label: 'CV →' },
+  ]}
+>
+  <div class="page-prose">
+    <p>
+      I started writing interfaces out of curiosity and ended up designing complete systems:
+      product, architecture, applied AI and visual direction.
+    </p>
+    <p>
+      I work where code and design share the same coordinate system, with a focus on performance,
+      accessibility and detail.
+    </p>
+    <p>
+      The full narrative and professional timeline ship with the content milestones.
+    </p>
+  </div>
+</ContentLayout>

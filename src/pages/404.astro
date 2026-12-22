@@ -1,0 +1,18 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { ROUTES } from '../lib/routes';
+---
+
+<ContentLayout
+  title="404 — Page not found — Camiicode"
+  description="The page you are looking for does not exist."
+  eyebrow="Error 404"
+  heading="Page not found."
+  lead="The route you are looking for does not exist or has moved. From here you can go back home or jump straight to the projects."
+  variant="about"
+  notFound
+  links={[
+    { href: ROUTES.home, label: 'Back to home' },
+    { href: ROUTES.work, label: 'View projects →' },
+  ]}
+/>

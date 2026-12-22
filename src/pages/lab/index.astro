@@ -1,0 +1,34 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { STUDIO_PROJECTS } from '../../lib/content';
+import { ROUTES, detailPath } from '../../lib/routes';
+import { projectViewTransitionName } from '../../lib/transitions';
+---
+
+<ContentLayout
+  title="Lab — Camiicode"
+  description="Continuous experiments in product, AI and interactive systems."
+  eyebrow="Lab"
+  heading="In continuous development."
+  lead="Experimental projects that evolve in public and follow no delivery date."
+  variant="lab"
+  links={[{ href: ROUTES.home, label: '← Back to home' }]}
+>
+  <ul class="grid list-none gap-5 p-0 sm:grid-cols-2">
+    {
+      STUDIO_PROJECTS.map((project) => (
+        <li class="card-wrap">
+          <a
+            class="card"
+            href={detailPath('lab', project.slug)}
+            transition:name={projectViewTransitionName('lab', project.slug)}
+          >
+            <span class="card__index">{project.meta}</span>
+            <h2 class="card__title">{project.name}</h2>
+            <p class="card__meta">Development notes</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</ContentLayout>

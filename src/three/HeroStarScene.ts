@@ -15,6 +15,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+import { animationAudit } from '../lib/animationAudit';
 import { getHeroScroll } from '../lib/heroScroll';
 import { getTheme, THEME_EVENT, type Theme, type ThemeChangeDetail } from '../lib/theme';
 import { createStarGeometry, type StarGeometryQuality } from './starShape';
@@ -154,6 +155,8 @@ export class HeroStarScene {
     this.renderer.toneMappingExposure = 1.05;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
+    animationAudit.threeCreated += 1;
+
     this.pmrem = new PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
     this.environmentTarget = this.pmrem.fromScene(room, 0.04);
@@ -228,6 +231,11 @@ export class HeroStarScene {
     this.environmentTarget.dispose();
     this.pmrem.dispose();
     this.renderer.dispose();
+    // `dispose()` frees Three.js resources but keeps the WebGL context alive;
+    // losing it explicitly is what keeps a navigation from exhausting contexts.
+    this.renderer.forceContextLoss();
+
+    animationAudit.threeDisposed += 1;
   }
 
   private createMaterial(palette: Palette, color: number): MeshPhysicalMaterial {

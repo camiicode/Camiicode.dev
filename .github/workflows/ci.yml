@@ -1,0 +1,73 @@
+name: CI
+
+# AGENTS.md §5D: every change must pass the full quality gate before it can be
+# integrated. This workflow is the enforcing copy of that gate; Cloudflare Pages
+# remains the only builder that publishes the site.
+on:
+  pull_request:
+    branches:
+      - DEV
+      - master
+  push:
+    branches:
+      - DEV
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the Playwright Chromium browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Type and template diagnostics
+        run: pnpm astro check
+
+      - name: Unit tests
+        run: pnpm test:unit
+
+      # The Playwright suite builds the site and serves it on 127.0.0.1:4322,
+      # exactly as it does locally.
+      - name: End-to-end tests
+        run: pnpm test:e2e
+
+      - name: Production build
+        run: pnpm build
+
+      # A failed run must leave enough evidence to reproduce it. The report holds
+      # the traces retained on failure; no secret is part of it.
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

@@ -1,31 +1,63 @@
 import gsap from 'gsap';
 
+import { mediaMatches } from '../lib/media';
+
 const MENU_OPEN_EVENT = 'cc:menu-open';
 const MENU_CLOSE_EVENT = 'cc:menu-close';
-const MENU_NAVIGATE_EVENT = 'cc:menu-navigate';
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
-interface MenuNavigateDetail {
-  hash: string;
-}
+/**
+ * Binds the overlay to the current document and returns its teardown.
+ *
+ * The overlay markup is replaced on every client-side navigation, so the
+ * teardown must leave the shared `<html>` element in a clean state: no
+ * `menu-open` class, no `inert` background, no GSAP timeline left running.
+ */
+export function initMenu(): () => void {
+  const reducedMotion = mediaMatches(REDUCED_MOTION);
 
-const menu = document.querySelector<HTMLElement>('[data-menu]');
-const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-const header = document.querySelector<HTMLElement>('[data-site-header]');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cleanups: Array<() => void> = [];
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
 
-/** Header chrome: solid backdrop once the hero starts scrolling away. */
-if (header) {
-  const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-  window.addEventListener('scroll', syncHeader, { passive: true });
-  syncHeader();
-}
+  if (header) {
+    const syncHeader = (): void => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
 
-if (menu && toggle) {
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    cleanups.push(() => window.removeEventListener('scroll', syncHeader));
+    syncHeader();
+  }
+
+  const setBackgroundInert = (inert: boolean): void => {
+    document.querySelectorAll<HTMLElement>('main, .site-footer').forEach((node) => {
+      node.inert = inert;
+    });
+  };
+
+  const resetOverlay = (): void => {
+    document.documentElement.classList.remove('menu-open');
+    setBackgroundInert(false);
+
+    if (!menu || !toggle) return;
+
+    menu.inert = true;
+    menu.style.pointerEvents = 'none';
+    menu.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  };
+
+  if (!menu || !toggle) {
+    return () => cleanups.forEach((fn) => fn());
+  }
+
   const lines = Array.from(toggle.querySelectorAll<HTMLElement>('[data-menu-line]'));
   const links = Array.from(menu.querySelectorAll<HTMLElement>('[data-menu-link]'));
   const linkInners = Array.from(menu.querySelectorAll<HTMLElement>('[data-menu-link-inner]'));
   const footer = menu.querySelector<HTMLElement>('[data-menu-footer]');
-  const backgroundNodes = Array.from(document.querySelectorAll<HTMLElement>('main, .site-footer'));
 
   gsap.set(menu, { autoAlpha: 0 });
   gsap.set(linkInners, { yPercent: 115 });
@@ -56,12 +88,6 @@ if (menu && toggle) {
 
   let isOpen = false;
 
-  const setBackgroundInert = (inert: boolean): void => {
-    backgroundNodes.forEach((node) => {
-      node.inert = inert;
-    });
-  };
-
   const openMenu = (): void => {
     if (isOpen) return;
     isOpen = true;
@@ -70,7 +96,7 @@ if (menu && toggle) {
     menu.style.pointerEvents = 'auto';
     menu.setAttribute('aria-hidden', 'false');
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Cerrar menú');
+    toggle.setAttribute('aria-label', 'Close menu');
     document.documentElement.classList.add('menu-open');
     setBackgroundInert(true);
 
@@ -91,74 +117,45 @@ if (menu && toggle) {
       toggle.focus({ preventScroll: true });
     }
 
-    menu.inert = true;
-    menu.style.pointerEvents = 'none';
-    menu.setAttribute('aria-hidden', 'true');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Abrir menú');
-    document.documentElement.classList.remove('menu-open');
-    setBackgroundInert(false);
+    resetOverlay();
 
     timeline.timeScale(1.2).reverse();
     window.dispatchEvent(new Event(MENU_CLOSE_EVENT));
   };
 
-  toggle.addEventListener('click', () => {
+  const onToggle = (): void => {
     if (isOpen) closeMenu();
     else openMenu();
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isOpen) closeMenu();
-  });
-
-  links.forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-
-      const hash = link.getAttribute('href') ?? '';
-      links.forEach((item) => item.classList.toggle('is-active', item === link));
-
-      closeMenu(false);
-      window.dispatchEvent(
-        new CustomEvent<MenuNavigateDetail>(MENU_NAVIGATE_EVENT, { detail: { hash } }),
-      );
-    });
-  });
-}
-
-/* Language selector -------------------------------------------------- */
-const langButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lang-option]'));
-
-if (langButtons.length > 0) {
-  const applyLanguage = (lang: 'es' | 'en'): void => {
-    document.documentElement.lang = lang;
-
-    langButtons.forEach((button) => {
-      const isActive = button.dataset.langOption === lang;
-      button.classList.toggle('is-active', isActive);
-      button.setAttribute('aria-pressed', String(isActive));
-    });
-
-    try {
-      localStorage.setItem('cc-lang', lang);
-    } catch {
-      /* Storage may be unavailable in private mode. */
-    }
   };
 
-  let storedLanguage: string | null = null;
-  try {
-    storedLanguage = localStorage.getItem('cc-lang');
-  } catch {
-    storedLanguage = null;
-  }
+  const onKeydown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && isOpen) closeMenu();
+  };
 
-  applyLanguage(storedLanguage === 'en' ? 'en' : 'es');
+  toggle.addEventListener('click', onToggle);
+  cleanups.push(() => toggle.removeEventListener('click', onToggle));
 
-  langButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      applyLanguage(button.dataset.langOption === 'en' ? 'en' : 'es');
-    });
+  document.addEventListener('keydown', onKeydown);
+  cleanups.push(() => document.removeEventListener('keydown', onKeydown));
+
+  /**
+   * Menu entries are real routes, so the browser follows them. The overlay only
+   * closes first; navigation is never intercepted.
+   */
+  links.forEach((link) => {
+    const onClick = (): void => closeMenu(false);
+
+    link.addEventListener('click', onClick);
+    cleanups.push(() => link.removeEventListener('click', onClick));
   });
+
+  return () => {
+    cleanups.forEach((fn) => fn());
+
+    timeline.kill();
+    gsap.killTweensOf(
+      [menu, footer, ...lines, ...linkInners].filter((node): node is HTMLElement => Boolean(node)),
+    );
+    resetOverlay();
+  };
 }
