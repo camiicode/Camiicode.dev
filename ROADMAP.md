@@ -2095,17 +2095,13 @@ The Issue must contain:
 - Dependencies.
 - Risks.
 
-Labels should distinguish:
-
-- `feature`
-- `enhancement`
-- `bug`
-- `refactor`
-- `documentation`
-- `testing`
-- `security`
-- `performance`
-- `accessibility`
+Labels must follow the canonical taxonomy defined in `AGENTS.md` §7 and stored in
+`scripts/github-labels.json` (validated by `scripts/sync-github-labels.mjs`).
+The prefixed vocabularies are `type:`, `area:`, `priority:`, `status:` and
+`release:`; the Dependabot-owned `dependencies` and `javascript` labels are
+retained without a prefix. Every Issue carries one `type:`, at least one
+`area:`, one `priority:` and one `release:` label. This section does not
+reproduce the label set; `AGENTS.md` §7 is the single source of truth.
 
 ---
 
