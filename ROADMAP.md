@@ -2,8 +2,8 @@
 
 **Document:** `ROADMAP.md`  
 **Project:** Camiicode.dev  
-**Current release:** `v0.1.0`  
-**Current baseline:** `milestone-0.1.0`  
+**Current release:** `v0.2.0`  
+**Current baseline:** `milestone-0.2.0`  
 **Primary branch:** `master`  
 **Development branch:** `DEV`  
 **Deployment:** Cloudflare Pages  
@@ -387,7 +387,7 @@ The milestone is the starting baseline and must not be unnecessarily rebuilt.
 
 **Objective:** Establish the definitive application architecture before introducing the remaining sections.
 
-**Status:** Planned.
+**Status:** Shipped.
 
 ### milestone-0.1.1 — Final Route Architecture
 
@@ -2314,7 +2314,7 @@ Every public section must have a defined purpose and consistent navigation.
 | Release | Scope                             | Status  |
 | ------- | --------------------------------- | ------- |
 | 0.1.0   | Foundation & Hero                 | Shipped |
-| 0.2.0   | Product Architecture & Navigation | Planned |
+| 0.2.0   | Product Architecture & Navigation | Shipped |
 | 0.3.0   | Work & Case Studies               | Planned |
 | 0.4.0   | About & Professional Journey      | Planned |
 | 0.5.0   | LAB & Experiments                 | Planned |
