@@ -142,7 +142,7 @@ describe('ariaCurrentValue', () => {
 });
 
 describe('navigation components', () => {
-  const components = ['Menu.astro', 'Header.astro', 'Footer.astro'].map((name) =>
+  const components = ['Menu.astro', 'Footer.astro'].map((name) =>
     read(`src/components/astro/${name}`),
   );
 

@@ -25,7 +25,7 @@ test('navigates primary and nested routes without reloading the document', async
   await page.goto('/', { waitUntil: 'load' });
   const stamp = await stampDocument(page);
 
-  await page.locator('[data-primary-nav] a[href="/work"]').click();
+  await page.locator('[data-footer-nav] a[href="/work"]').click();
 
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('h1')).toContainText('Products in production');
@@ -42,7 +42,7 @@ test('updates the active navigation state after a client-side navigation', async
   await page.goto('/', { waitUntil: 'load' });
   const stamp = await stampDocument(page);
 
-  await page.locator('[data-primary-nav] a[href="/lab"]').click();
+  await page.locator('[data-footer-nav] a[href="/lab"]').click();
 
   await expect(page).toHaveURL(/\/lab$/);
   expect(await documentStamp(page)).toBe(stamp);
@@ -51,7 +51,7 @@ test('updates the active navigation state after a client-side navigation', async
     'aria-current',
     'page',
   );
-  await expect(page.locator('[data-primary-nav] [data-nav-link="lab"]')).toHaveAttribute(
+  await expect(page.locator('[data-footer-nav] a[href="/lab"]')).toHaveAttribute(
     'aria-current',
     'page',
   );
@@ -72,7 +72,7 @@ test('history navigation keeps the theme and the language', async ({ page }) => 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.keyboard.press('Escape');
 
-  await page.locator('[data-primary-nav] a[href="/about"]').click();
+  await page.locator('[data-footer-nav] a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
@@ -100,7 +100,7 @@ test('restores the scroll position when navigating back', async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, 700));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(400);
 
-  await page.locator('[data-primary-nav] a[href="/about"]').click();
+  await page.locator('[data-footer-nav] a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
 
@@ -159,7 +159,7 @@ test.describe('reduced motion', () => {
     await page.goto('/', { waitUntil: 'load' });
     const stamp = await stampDocument(page);
 
-    await page.locator('[data-primary-nav] a[href="/contact"]').click();
+    await page.locator('[data-footer-nav] a[href="/contact"]').click();
 
     await expect(page).toHaveURL(/\/contact$/);
     await expect(page.locator('h1')).toContainText('Shall we build something?');
@@ -191,7 +191,7 @@ test('repeated navigation leaves no duplicate document state or console errors',
   ] as const;
 
   for (const [href, url] of route) {
-    await page.locator(`[data-primary-nav] a[href="${href}"]`).click();
+    await page.locator(`[data-footer-nav] a[href="${href}"]`).click();
     await expect(page).toHaveURL(url);
   }
 

@@ -121,10 +121,6 @@ test('the shared shell exposes English labels and accessible names', async ({ pa
   await page.goto('/');
 
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeVisible();
-  await expect(page.locator('[data-primary-nav]')).toHaveAttribute(
-    'aria-label',
-    'Primary navigation',
-  );
   await expect(page.locator('[data-menu] .site-menu__nav')).toHaveAttribute(
     'aria-label',
     'Main menu',

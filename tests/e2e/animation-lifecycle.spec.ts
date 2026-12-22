@@ -28,7 +28,7 @@ async function snapshot(page: Page): Promise<Snapshot> {
 }
 
 async function navigateTo(page: Page, route: string): Promise<void> {
-  await page.locator(`[data-primary-nav] a[href="${route}"]`).click();
+  await page.locator(`[data-footer-nav] a[href="${route}"]`).click();
   await page.waitForURL((url) => url.pathname === route);
 }
 

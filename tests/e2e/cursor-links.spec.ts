@@ -15,7 +15,6 @@ const PUBLIC_ROUTES = [
 /** Interactive surfaces every page shell renders, including the overlay and the footer. */
 const INTERACTIVE_SAMPLES = [
   'header.site-header a[href]',
-  '.site-nav__link',
   '.menu-toggle',
   '[data-menu] .menu-link',
   '[data-menu] .lang-option',

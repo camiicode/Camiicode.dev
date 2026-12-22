@@ -132,24 +132,31 @@ test('the skip link is the first focusable control and targets the main region',
   await expect(page.locator('main#main')).toHaveCount(1);
 });
 
-test('desktop layout shows the inline navigation with active state', async ({ page }) => {
+test('desktop layout keeps the header minimalist with active state in the menu and footer', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/about', { waitUntil: 'load' });
 
-  const nav = page.locator('[data-primary-nav]');
-  await expect(nav).toBeVisible();
-  await expect(nav.locator('a')).toHaveCount(PRIMARY_ROUTES.length);
-  await expect(nav.locator('[data-nav-link="about"]')).toHaveAttribute('aria-current', 'page');
+  const header = page.locator('header[data-site-header]');
+  await expect(header.locator('nav')).toHaveCount(0);
+  await expect(header.locator('a')).toHaveCount(1);
   await expect(page.locator('[data-menu-toggle]')).toBeVisible();
+
+  await expect(page.locator('[data-menu] [data-nav-link="about"]')).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(page.locator('[data-footer-nav] a').nth(3)).toHaveAttribute('aria-current', 'page');
 });
 
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('keeps the full-screen menu and hides the inline navigation', async ({ page }) => {
+  test('keeps the full-screen menu and a nav-free header', async ({ page }) => {
     await page.goto('/contact', { waitUntil: 'load' });
 
-    await expect(page.locator('[data-primary-nav]')).toBeHidden();
+    await expect(page.locator('header[data-site-header] nav')).toHaveCount(0);
     await expect(page.locator('[data-menu-toggle]')).toBeVisible();
     await expect
       .poll(() =>

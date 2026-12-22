@@ -121,7 +121,7 @@ test('a client-side navigation keeps the language without reloading the document
   await chooseLanguage(page, 'es');
   const stamp = await stampDocument(page);
 
-  await page.locator('[data-primary-nav] a[href="/work"]').click();
+  await page.locator('[data-footer-nav] a[href="/work"]').click();
 
   await expect(page).toHaveURL(/\/work$/);
   expect(await documentStamp(page)).toBe(stamp);
@@ -138,7 +138,7 @@ test('history navigation keeps the language', async ({ page }) => {
   const stamp = await stampDocument(page);
 
   await chooseLanguage(page, 'es');
-  await page.locator('[data-primary-nav] a[href="/lab"]').click();
+  await page.locator('[data-footer-nav] a[href="/lab"]').click();
   await expect(page).toHaveURL(/\/lab$/);
 
   await page.goBack();
@@ -206,7 +206,7 @@ test('no language control leaves a console error or the prohibited string', asyn
   await page.goto('/');
   await chooseLanguage(page, 'es');
   await page.locator('#top [data-cv-lang="en"]').click();
-  await page.locator('[data-primary-nav] a[href="/about"]').click();
+  await page.locator('[data-footer-nav] a[href="/about"]').click();
 
   await expect(page).toHaveURL(/\/about$/);
   expect(errors, errors.join('\n')).toEqual([]);
