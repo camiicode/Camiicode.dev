@@ -426,6 +426,45 @@ Rules:
 New dependencies require justification, alternatives considered,
 compatibility review, maintenance impact and bundle/performance impact.
 
+### GitHub label taxonomy
+
+Every Issue and Pull Request uses labels from the canonical taxonomy
+stored in `scripts/github-labels.json` and validated by
+`scripts/sync-github-labels.mjs`. The taxonomy has five prefixed
+vocabularies plus two Dependabot-owned labels retained without a prefix.
+
+| Prefix      | Allowed values                                                                                                     | Purpose                      | Rule                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------- | --------------------------------------- |
+| `type:`     | `feature`, `bug`, `enhancement`, `documentation`, `testing`, `ci-cd`, `security`, `dependencies`, `chore`           | Nature of the work           | Exactly one per Issue or Pull Request     |
+| `area:`     | `ui-ux`, `motion-3d`, `routing`, `i18n`, `a11y`, `seo`, `content`, `architecture`                                 | Module or subsystem touched  | At least one per Issue or Pull Request    |
+| `priority:` | `critical`, `high`, `medium`, `low`                                                                                | Ordering against the roadmap | Exactly one per Issue or Pull Request     |
+| `status:`   | `ready`, `in-progress`, `needs-review`, `blocked`                                                                  | Current workflow state       | Optional, at most one                    |
+| `release:`  | `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, `v0.8.0`, `v0.9.0`, `v1.0.0`                        | Release a task belongs to    | Exactly one per Issue or Pull Request     |
+
+Retained without a prefix (Dependabot-owned, never renamed):
+
+-   `dependencies` — Pull requests that update a dependency file.
+-   `javascript` — Pull requests that update JavaScript code.
+
+Colour convention: every prefixed label carries a six-digit hexadecimal
+colour recorded in `scripts/github-labels.json`. Label names are
+lowercase. No label outside the taxonomy or the two Dependabot labels may
+be created; the sync script validates uniqueness, casing and colour
+format and compares the manifest against the repository when `gh` is
+available.
+
+Usage rules:
+
+-   Every Issue carries exactly one `type:`, at least one `area:`,
+    exactly one `priority:` and exactly one `release:` label.
+-   `status:` is optional and at most one.
+-   Pull Requests carry the same taxonomy as the Issue they close.
+-   Obsolete default labels (`bug`, `duplicate`, `good first issue`,
+    `help wanted`, `invalid`, `question`, `wontfix`) and the handwritten
+    labels (`accessibility`, `documentation`, `enhancement`) are removed
+    once their references are migrated; `bug` and `enhancement` are
+    superseded by `type:bug` and `type:enhancement`.
+
 ------------------------------------------------------------------------
 
 ## 8. Content, privacy and professional positioning

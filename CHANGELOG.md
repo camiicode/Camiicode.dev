@@ -34,6 +34,10 @@ not be presented as shipped.
     paint and follows live operating system changes, the previous `light` and
     `dark` values keep working, and the control is a keyboard-operable radio
     group that exposes the selected mode.
+-   A canonical GitHub label taxonomy (`type:`, `area:`, `priority:`,
+    `status:`, `release:`) with a committed manifest (`scripts/github-labels.json`)
+    and a sync/audit script (`scripts/sync-github-labels.mjs`) that validates
+    and applies it, documented in `AGENTS.md` §7 and `ROADMAP.md` §7.
 -   A GitHub Actions quality gate that runs `pnpm astro check`,
     `pnpm test:unit`, `pnpm test:e2e` and `pnpm build` on every pull request into
     `DEV` or `master` and every push to either branch, uploading the Playwright
