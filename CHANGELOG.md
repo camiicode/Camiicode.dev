@@ -49,6 +49,8 @@ not be presented as shipped.
 
 ### Changed
 
+-   The Hero primary role/positioning headline now reads "AI ENGINEER & FULLSTACK"
+    (small) and "DEVELOPER" (large) instead of "Creative Web Developer".
 -   The header is now a minimalist bar: `Header.astro` renders only the brand
     wordmark and the menu toggle button, and the inline primary navigation list
     was removed. Primary navigation lives exclusively in the full-screen menu
