@@ -17,7 +17,7 @@ export const STATS: Stat[] = [
 
 export const FEATURED_PROJECTS: Project[] = [
   { name: 'Tomanote.app', slug: 'tomanote', meta: 'Product · AI · Web' },
-  { name: 'AV Seguros', slug: 'av-seguros', meta: 'Platform · Full-Stack' },
+  { name: 'AV Seguros Real', slug: 'av-seguros-real', meta: 'Platform · Full-Stack' },
   { name: 'Vera', slug: 'vera', meta: 'La voz de la verdad · Media' },
   { name: 'Joyería Londres', slug: 'joyeria-londres', meta: 'E-commerce · Retail' },
   { name: 'Kajja', slug: 'kajja', meta: 'POS · PWA' },
