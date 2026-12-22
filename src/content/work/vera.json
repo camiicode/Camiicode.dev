@@ -1,0 +1,52 @@
+{
+  "title": "VERA",
+  "slug": "vera",
+  "index": "03",
+  "summary": "A media project centred on voice and truth.",
+  "category": "Media",
+  "year": 2025,
+  "role": "Creator & Developer",
+  "responsibilities": [
+    "Shaped the concept and narrative direction",
+    "Built the web experience",
+    "Managed content and presentation"
+  ],
+  "technologies": ["TypeScript", "Astro"],
+  "overview": "VERA is a media project exploring voice and truth, delivered as a web experience.",
+  "challenge": [
+    "Translating a media concept into a coherent web experience",
+    "Keeping the presentation focused and editorial"
+  ],
+  "approach": {
+    "discover": "Explored the themes and reference material behind the project.",
+    "define": "Defined the structure and visual direction of the experience.",
+    "deliver": "Built and published the project as a web experience."
+  },
+  "results": [
+    "A published media experience",
+    "A clear editorial presentation"
+  ],
+  "coverMedia": {
+    "src": "/work/vera/cover.svg",
+    "alt": "VERA cover placeholder"
+  },
+  "showcaseMedia": {
+    "src": "/work/vera/showcase.svg",
+    "alt": "VERA showcase placeholder"
+  },
+  "gallery": [
+    {
+      "src": "/work/vera/gallery-01.svg",
+      "alt": "VERA gallery placeholder"
+    }
+  ],
+  "featured": true,
+  "featuredOrder": 3,
+  "duration": "Ongoing",
+  "seo": {
+    "title": "VERA — Case Study",
+    "description": "Case study of VERA: a media project centred on voice and truth."
+  },
+  "published": true,
+  "languageVariants": ["en"]
+}

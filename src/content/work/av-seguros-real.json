@@ -1,0 +1,52 @@
+{
+  "title": "AV Seguros Real",
+  "slug": "av-seguros-real",
+  "index": "02",
+  "summary": "A full-stack platform for an insurance business.",
+  "category": "Platform",
+  "year": 2025,
+  "role": "Full-Stack Developer",
+  "responsibilities": [
+    "Built the web platform and its supporting services",
+    "Implemented data models and business workflows",
+    "Maintained and improved the platform over time"
+  ],
+  "technologies": ["TypeScript", "Astro", "React"],
+  "overview": "AV Seguros Real is a full-stack platform delivered for an insurance business, covering public presentation and internal workflows.",
+  "challenge": [
+    "Modelling insurance workflows in a maintainable way",
+    "Balancing public-facing content with internal tooling"
+  ],
+  "approach": {
+    "discover": "Reviewed the business processes and information needs of the insurance practice.",
+    "define": "Defined the data model, routes and component structure.",
+    "deliver": "Delivered and iterated the platform with ongoing maintenance."
+  },
+  "results": [
+    "A live platform serving the business",
+    "A maintainable codebase for future changes"
+  ],
+  "coverMedia": {
+    "src": "/work/av-seguros-real/cover.svg",
+    "alt": "AV Seguros Real cover placeholder"
+  },
+  "showcaseMedia": {
+    "src": "/work/av-seguros-real/showcase.svg",
+    "alt": "AV Seguros Real showcase placeholder"
+  },
+  "gallery": [
+    {
+      "src": "/work/av-seguros-real/gallery-01.svg",
+      "alt": "AV Seguros Real gallery placeholder"
+    }
+  ],
+  "featured": true,
+  "featuredOrder": 2,
+  "duration": "Ongoing",
+  "seo": {
+    "title": "AV Seguros Real — Case Study",
+    "description": "Case study of AV Seguros Real: a full-stack insurance platform."
+  },
+  "published": true,
+  "languageVariants": ["en"]
+}
