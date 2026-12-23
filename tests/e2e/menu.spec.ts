@@ -19,7 +19,7 @@ test('full-screen menu opens, navigates to a route and closes', async ({ page })
   await menu.getByRole('link', { name: 'Work', exact: true }).click();
 
   await page.waitForURL('**/work');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Products in production');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Selected Work.');
 });
 
 test('menu closes with the Escape key', async ({ page }) => {

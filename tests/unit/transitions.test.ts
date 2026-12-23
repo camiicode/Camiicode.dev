@@ -144,11 +144,11 @@ describe('shared elements', () => {
 
   it('names the work and lab cards', () => {
     ['src/pages/work/index.astro', 'src/pages/lab/index.astro'].forEach((path) => {
-      // The work listing delegates card markup to WorkCard.astro, which carries
+      // The work listing delegates card markup to WorkReel.astro, which carries
       // the shared transition name; the lab listing keeps it inline.
       const source =
         path === 'src/pages/work/index.astro'
-          ? read('src/pages/work/index.astro') + read('src/components/astro/WorkCard.astro')
+          ? read('src/pages/work/index.astro') + read('src/components/astro/WorkReel.astro')
           : read(path);
       expect(source, path).toContain('transition:name');
       expect(source, path).toContain('projectViewTransitionName');

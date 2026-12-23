@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -50,12 +50,16 @@ describe('work listing page source', () => {
     expect(page).toContain('getPublishedWorkProjects');
   });
 
-  it('uses the WorkCard component', () => {
-    expect(page).toContain('WorkCard');
-  });
-
   it('uses the WorkFilter component', () => {
     expect(page).toContain('WorkFilter');
+  });
+
+  it('uses the WorkReel component', () => {
+    expect(page).toContain('WorkReel');
+  });
+
+  it('uses the WorkList component', () => {
+    expect(page).toContain('WorkList');
   });
 
   it('contains no prohibited brand string', () => {
@@ -95,19 +99,57 @@ describe('work filter script', () => {
   });
 });
 
-describe('work card component source', () => {
-  const card = read('src/components/astro/WorkCard.astro');
+describe('work reel script', () => {
+  const script = read('src/scripts/workReel.ts');
+
+  it('exports an initializer', () => {
+    expect(script).toContain('export function initWorkReel');
+  });
+
+  it('removes its listeners on teardown', () => {
+    expect(script).toContain('removeEventListener');
+  });
+
+  it('synchronizes the index indicator', () => {
+    expect(script).toContain('data-reel-index');
+  });
+});
+
+describe('work reel component source', () => {
+  const reel = read('src/components/astro/WorkReel.astro');
+
+  it('renders 16:9 media frames', () => {
+    expect(reel).toContain('aspect-ratio: 16 / 9');
+  });
+
+  it('renders prev and next controls', () => {
+    expect(reel).toContain('data-reel-prev');
+    expect(reel).toContain('data-reel-next');
+  });
+
+  it('renders the index indicator', () => {
+    expect(reel).toContain('data-reel-index');
+  });
+
+  it('wires the custom cursor view hook on media', () => {
+    expect(reel).toContain('transition:name');
+  });
+});
+
+describe('work list component source', () => {
+  const list = read('src/components/astro/WorkList.astro');
 
   it('renders the case study CTA', () => {
-    expect(card).toContain('View case study');
+    expect(list).toContain('View case study');
   });
 
   it('wires the custom cursor view hook', () => {
-    expect(card).toContain('data-cursor="view"');
+    expect(list).toContain('data-cursor="view"');
   });
 
-  it('renders cover media with alt text', () => {
-    expect(card).toContain('coverMedia.alt');
+  it('renders cover media alt text via reel', () => {
+    const reel = read('src/components/astro/WorkReel.astro');
+    expect(reel).toContain('coverMedia.alt');
   });
 });
 
@@ -116,5 +158,11 @@ describe('mobile-first styling', () => {
 
   it('uses no max-width media queries', () => {
     expect(css).not.toMatch(/@media[^{]*max-width/);
+  });
+});
+
+describe('temporary file hygiene', () => {
+  it('does not keep temp.html in the repository root', () => {
+    expect(existsSync(join(ROOT, 'temp.html'))).toBe(false);
   });
 });
