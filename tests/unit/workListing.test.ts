@@ -50,16 +50,36 @@ describe('work listing page source', () => {
     expect(page).toContain('getPublishedWorkProjects');
   });
 
-  it('uses the WorkFilter component', () => {
-    expect(page).toContain('WorkFilter');
+  it('renders the fullscreen carousel section', () => {
+    expect(page).toContain('class="carousel"');
   });
 
-  it('uses the WorkReel component', () => {
-    expect(page).toContain('WorkReel');
+  it('limits the mosaic grid to five projects', () => {
+    expect(page).toContain('slice(0, 5)');
   });
 
-  it('uses the WorkList component', () => {
-    expect(page).toContain('WorkList');
+  it('uses asymmetric mosaic row ratios', () => {
+    expect(page).toContain('grid-column: span 4');
+    expect(page).toContain('grid-column: span 6');
+    expect(page).toContain('grid-column: span 7');
+    expect(page).toContain('grid-column: span 3');
+    expect(page).toContain('grid-column: span 10');
+  });
+
+  it('uses native color tokens instead of hardcoded dark blue', () => {
+    expect(page).not.toContain('#0a0b0c');
+  });
+
+  it('uses min-width media queries only', () => {
+    expect(page).not.toMatch(/@media[^{]*max-width/);
+  });
+
+  it('renders the project search box', () => {
+    expect(page).toContain('projectSearch');
+  });
+
+  it('posts the contact form to Formspree', () => {
+    expect(page).toContain('https://formspree.io/f/xqaeebjq');
   });
 
   it('contains no prohibited brand string', () => {

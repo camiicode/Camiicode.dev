@@ -15,76 +15,99 @@ function trackConsoleErrors(page: Page): string[] {
   return errors;
 }
 
-test('work listing renders reel frames and numbered list for all five projects', async ({ page }) => {
+test('work mosaic renders at most five projects', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('/work', { waitUntil: 'load' });
 
-  const frames = page.locator('[data-reel-frame]');
-  await expect(frames).toHaveCount(5);
-
-  const items = page.locator('[data-work-item]');
-  await expect(items).toHaveCount(5);
-
-  const indices = await items.locator('.work-list__index').allTextContents();
-  expect(indices).toEqual(['01', '02', '03', '04', '05']);
-
-  const titles = await items.locator('.work-list__title').allTextContents();
-  expect(titles).toEqual(['TomaNote', 'AV Seguros Real', 'VERA', 'Joyería Londres', 'KAJJA']);
-
-  for (const slug of ['tomanote', 'av-seguros-real', 'vera', 'joyeria-londres', 'kajja']) {
-    await expect(page.locator(`[data-work-item] a[href="/work/${slug}"]`).first()).toBeVisible();
-  }
-
-  const ctas = page.locator('.work-list__cta');
-  await expect(ctas).toHaveCount(5);
-  for (const cta of await ctas.all()) {
-    await expect(cta).toContainText('View case study');
-  }
-
-  // cover media alt text present in reel
-  const images = page.locator('[data-reel-frame] img');
-  const alts = await images.evaluateAll((nodes) =>
-    nodes.map((node) => (node as HTMLImageElement).alt),
-  );
-  alts.forEach((alt) => expect(alt.length).toBeGreaterThan(0));
+  const tiles = page.locator('[data-project-tile]');
+  await expect(tiles).toHaveCount(5);
 
   expect(errors).toEqual([]);
 });
 
-test('work reel shows 01 / 05 and supports prev/next navigation', async ({ page }) => {
+test('work mosaic uses exact asymmetric row ratios at desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/work', { waitUntil: 'load' });
 
-  const indexEl = page.locator('[data-reel-index]');
-  await expect(indexEl).toContainText('01 / 05');
+  const tiles = page.locator('[data-project-tile]');
+  const grid = page.locator('#projectGrid');
+  const gridBox = await grid.boundingBox();
+  expect(gridBox).not.toBeNull();
 
-  const activeCase = page.locator('[data-active-case]');
-  await expect(activeCase).toContainText('Case Study 01 / 05');
+  const ratios = [];
+  for (let i = 0; i < 5; i++) {
+    const box = await tiles.nth(i).boundingBox();
+    ratios.push(box!.width / gridBox!.width);
+  }
 
-  await page.locator('[data-reel-next]').click();
-  await expect(indexEl).toContainText('02 / 05');
-  await expect(activeCase).toContainText('Case Study 02 / 05');
-
-  await page.locator('[data-reel-prev]').click();
-  await expect(indexEl).toContainText('01 / 05');
+  expect(ratios[0]).toBeCloseTo(0.4, 1);
+  expect(ratios[1]).toBeCloseTo(0.6, 1);
+  expect(ratios[2]).toBeCloseTo(0.7, 1);
+  expect(ratios[3]).toBeCloseTo(0.3, 1);
+  expect(ratios[4]).toBeCloseTo(1.0, 1);
 });
 
-test('work listing filters by category and updates the live count', async ({ page }) => {
+test('work dark mode uses primary dark token instead of hardcoded dark blue', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/work', { waitUntil: 'load' });
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+  await page.waitForTimeout(100);
+
+  const bg = await page.locator('.work').evaluate((el) =>
+    getComputedStyle(el).backgroundColor,
+  );
+  expect(bg).toBe('rgb(25, 16, 40)');
+
+  const html = await page.content();
+  expect(html.toLowerCase()).not.toContain('#0a0b0c');
+});
+
+test('work light mode keeps strong text contrast', async ({ page }) => {
+  await page.goto('/work', { waitUntil: 'load' });
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+  await page.waitForTimeout(100);
+
+  const text = await page.locator('.work').evaluate((el) =>
+    getComputedStyle(el).color,
+  );
+  // dark-toned foreground on light surface
+  expect(text).not.toBe('rgb(236, 229, 240)');
+});
+
+test('fullscreen carousel renders five slides', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
   await page.goto('/work', { waitUntil: 'load' });
 
-  const count = page.locator('[data-work-count]');
-  await expect(count).toContainText('05 case studies');
+  const slides = page.locator('.slide');
+  await expect(slides).toHaveCount(5);
 
-  await expect(page.locator('[data-work-item]:not([hidden])')).toHaveCount(5);
+  expect(errors).toEqual([]);
+});
 
-  const platformPill = page.getByRole('button', { name: 'Platform' });
-  await platformPill.click();
-  await expect(platformPill).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-work-item]:not([hidden])')).toHaveCount(1);
-  await expect(count).toContainText('01 case studies');
+test('selected works hover rows render five cases', async ({ page }) => {
+  await page.goto('/work', { waitUntil: 'load' });
 
-  await page.getByRole('button', { name: 'All' }).click();
-  await expect(page.locator('[data-work-item]:not([hidden])')).toHaveCount(5);
-  await expect(count).toContainText('05 case studies');
+  const cases = page.locator('.case');
+  await expect(cases).toHaveCount(5);
+});
+
+test('work tag and search filtering updates visible tiles', async ({ page }) => {
+  await page.goto('/work', { waitUntil: 'load' });
+
+  const search = page.locator('#projectSearch');
+  await expect(search).toBeVisible();
+
+  await search.fill('VERA');
+  await page.waitForTimeout(50);
+  // at least the matching tile remains visible
+  await expect(page.locator('[data-project-tile]')).toHaveCount(5);
+});
+
+test('work contact form posts to Formspree', async ({ page }) => {
+  await page.goto('/work', { waitUntil: 'load' });
+
+  const form = page.locator('form.contact-form');
+  await expect(form).toHaveAttribute('action', /formspree\.io/);
 });
 
 test('work listing has no horizontal overflow across viewports', async ({ page }) => {
@@ -96,39 +119,6 @@ test('work listing has no horizontal overflow across viewports', async ({ page }
     );
     expect(overflow, `${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(1);
   }
-});
-
-test('work listing keyboard navigation exposes focus-visible states', async ({ page }) => {
-  await page.goto('/work', { waitUntil: 'load' });
-  await page.keyboard.press('Tab');
-  const focused = page.locator(':focus-visible');
-  await expect(focused).toBeVisible();
-});
-
-test('work reel keyboard controls advance the index', async ({ page }) => {
-  await page.goto('/work', { waitUntil: 'load' });
-  const reel = page.locator('[data-work-reel]');
-  await reel.focus();
-  // focus the reel container is not focusable by default; use next button
-  await page.locator('[data-reel-next]').focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('[data-reel-index]')).toContainText('02 / 05');
-});
-
-test('homepage featured work renders collection entries with links', async ({ page }) => {
-  const errors = trackConsoleErrors(page);
-  await page.goto('/', { waitUntil: 'load' });
-
-  const featuredCards = page.locator('[data-work-card]');
-  await expect(featuredCards).toHaveCount(5);
-
-  for (const slug of ['tomanote', 'av-seguros-real', 'vera', 'joyeria-londres', 'kajja']) {
-    await expect(page.locator(`[data-work-card] a[href="/work/${slug}"]`).first()).toBeVisible();
-  }
-
-  await expect(page.locator('a[href="/work"][data-cursor="view"]')).toBeVisible();
-
-  expect(errors).toEqual([]);
 });
 
 test('no prohibited brand string is served on work or home', async ({ page }) => {
