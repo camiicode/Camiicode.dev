@@ -52,6 +52,9 @@ not be presented as shipped.
     remains a LAB candidate and may appear in both contexts.
 -   Work cards now carry the shared view-transition name so a card morphs into
     its case-study heading.
+-   `/work` mosaic grid now limits to five projects and uses asymmetric desktop
+    row ratios (40/60, 70/30, 100) with native theme color tokens instead of
+    a hardcoded dark-blue background.
 
 ------------------------------------------------------------------------
 
