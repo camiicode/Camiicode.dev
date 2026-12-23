@@ -1,0 +1,37 @@
+---
+import { isVideoSource } from '../../../lib/work';
+import type { WorkMedia } from '../../../lib/work';
+
+interface Props {
+  media: WorkMedia;
+  loading?: 'eager' | 'lazy';
+  className?: string;
+}
+
+const { media, loading = 'lazy', className = '' } = Astro.props;
+const isVideo = isVideoSource(media.src) || media.type === 'video';
+---
+
+{
+  isVideo ? (
+    <video
+      class={className}
+      src={media.src}
+      poster={media.poster}
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label={media.alt}
+      data-case-video
+    />
+  ) : (
+    <img
+      class={className}
+      src={media.src}
+      alt={media.alt}
+      loading={loading}
+      decoding="async"
+    />
+  )
+}

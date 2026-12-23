@@ -1,34 +1,836 @@
 ---
-import ContentLayout from '../../layouts/ContentLayout.astro';
-import type { Project } from '../../lib/content';
-import { FEATURED_PROJECTS } from '../../lib/content';
-import { ROUTES } from '../../lib/routes';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyMedia from '../../components/astro/work/CaseStudyMedia.astro';
+import {
+  getCaseStudyPaths,
+  getCaseStudyGallery,
+  getCaseStudyImpactItems,
+  getRelatedWorkProjects,
+} from '../../lib/work';
+import { detailPath } from '../../lib/routes';
 import { projectViewTransitionName } from '../../lib/transitions';
+import type { WorkProject } from '../../lib/work';
 
 export function getStaticPaths() {
-  return FEATURED_PROJECTS.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  return getCaseStudyPaths();
 }
 
 interface Props {
-  project: Project;
+  project: WorkProject;
 }
 
 const { project } = Astro.props;
+const gallery = getCaseStudyGallery(project, 5);
+const impactItems = getCaseStudyImpactItems(project, 4);
+const related = getRelatedWorkProjects(project.slug, 3);
+const counter = `Case Study ${project.index} / 05`;
 ---
 
-<ContentLayout
-  title={`${project.name} — Work — Camiicode`}
-  description={`Case study of ${project.name}: ${project.meta}.`}
-  eyebrow={project.meta}
-  heading={project.name}
-  lead="Case study in progress. The full content for this project ships with the project collection."
-  headingTransitionName={projectViewTransitionName('work', project.slug)}
-  variant="projects"
-  links={[
-    { href: ROUTES.work, label: '← All projects' },
-    { href: ROUTES.contact, label: "Let's talk" },
-  ]}
-/>
+<BaseLayout
+  title={`${project.seo.title} — Camiicode`}
+  description={project.seo.description}
+>
+  <article class="cs-page" data-case-study data-cursor-context="work">
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="cs-hero" data-case-hero aria-label={`${project.title} case study hero`}>
+      <div class="cs-hero__media" data-case-media>
+        <CaseStudyMedia media={project.showcaseMedia} loading="eager" className="cs-hero__media-asset" />
+        <div class="cs-hero__overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="cs-hero__inner">
+        <div class="cs-hero__kicker">
+          <span class="cs-mono">{project.category} · {project.year}</span>
+          <span class="cs-mono" data-case-counter>{counter}</span>
+        </div>
+
+        <h1 class="cs-display cs-hero__title" transition:name={projectViewTransitionName('work', project.slug)}>
+          {project.title}
+        </h1>
+
+        <p class="cs-hero__summary">{project.summary}</p>
+
+        <div class="cs-hero__links">
+          {
+            project.liveUrl && (
+              <a
+                class="cs-link"
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-case-live
+                data-cursor="view"
+              >
+                Visit live site ↗
+              </a>
+            )
+          }
+          {
+            project.repoUrl && (
+              <a class="cs-link cs-link--ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer" data-cursor="view">
+                View repository ↗
+              </a>
+            )
+          }
+        </div>
+
+        <dl class="cs-spec" data-case-spec>
+          <div class="cs-spec__row">
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div class="cs-spec__row">
+            <dt>Responsibilities</dt>
+            <dd>
+              <ul>
+                {project.responsibilities.map((item) => <li>{item}</li>)}
+              </ul>
+            </dd>
+          </div>
+          <div class="cs-spec__row">
+            <dt>Technologies</dt>
+            <dd>
+              <ul class="cs-spec__tags">
+                {project.technologies.map((tech) => <li>{tech}</li>)}
+              </ul>
+            </dd>
+          </div>
+          {
+            project.duration && (
+              <div class="cs-spec__row">
+                <dt>Duration</dt>
+                <dd>{project.duration}</dd>
+              </div>
+            )
+          }
+          {
+            project.client && (
+              <div class="cs-spec__row">
+                <dt>Client</dt>
+                <dd>{project.client}</dd>
+              </div>
+            )
+          }
+        </dl>
+
+        {
+          project.impactHighlights && project.impactHighlights.length > 0 && (
+            <ul class="cs-highlights" data-case-highlights aria-label="Impact highlights">
+              {project.impactHighlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- ============================================================
+         OVERVIEW
+         ============================================================ -->
+    <section class="cs-section" data-case-overview aria-labelledby="cs-overview-heading">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">Overview</p>
+        <h2 class="cs-display cs-section__heading" id="cs-overview-heading">Overview</h2>
+        <p class="cs-prose">{project.overview}</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHALLENGE
+         ============================================================ -->
+    <section class="cs-section" aria-labelledby="cs-challenge-heading">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">The challenge</p>
+        <h2 class="cs-display cs-section__heading" id="cs-challenge-heading">What we had to solve.</h2>
+        <div class="cs-challenges">
+          {project.challenge.map((item, index) => (
+            <div class="cs-challenge" data-case-challenge-item>
+              <span class="cs-mono">{String(index + 1).padStart(2, '0')}</span>
+              <p>{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         APPROACH
+         ============================================================ -->
+    <section class="cs-section" aria-labelledby="cs-approach-heading">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">How we worked</p>
+        <h2 class="cs-display cs-section__heading" id="cs-approach-heading">Our approach.</h2>
+        <div class="cs-approach" data-case-approach>
+          <article class="cs-approach__card" data-case-step>
+            <span class="cs-mono">01</span>
+            <h3 class="cs-display">Discover</h3>
+            <p>{project.approach.discover}</p>
+            <span class="cs-pill">Research</span>
+          </article>
+          <article class="cs-approach__card" data-case-step>
+            <span class="cs-mono">02</span>
+            <h3 class="cs-display">Define</h3>
+            <p>{project.approach.define}</p>
+            <span class="cs-pill">Strategy</span>
+          </article>
+          <article class="cs-approach__card" data-case-step>
+            <span class="cs-mono">03</span>
+            <h3 class="cs-display">Deliver</h3>
+            <p>{project.approach.deliver}</p>
+            <span class="cs-pill">Execution</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GALLERY / SYSTEM
+         ============================================================ -->
+    <section class="cs-section" aria-labelledby="cs-gallery-heading">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">The system</p>
+        <h2 class="cs-display cs-section__heading" id="cs-gallery-heading">Gallery.</h2>
+        <div class="cs-gallery" data-case-gallery>
+          {gallery.map((media, index) => (
+            <figure class={`cs-tile cs-tile--${['a', 'b', 'c', 'd', 'e'][index]}`} data-case-tile>
+              <CaseStudyMedia media={media} className="cs-tile__media" />
+              <figcaption>
+                <span class="cs-mono">{String(index + 1).padStart(2, '0')}</span>
+                <h4 class="cs-display">{media.alt}</h4>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         IMPACT / RESULTS
+         ============================================================ -->
+    <section class="cs-section" aria-labelledby="cs-impact-heading">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">Impact</p>
+        <h2 class="cs-display cs-section__heading" id="cs-impact-heading">Project results.</h2>
+        <div class="cs-bento" data-case-impact>
+          {impactItems.map((item, index) => (
+            <div
+              class={`cs-bento__card ${index === 0 ? 'cs-bento__card--big' : ''} ${index === impactItems.length - 1 ? 'cs-bento__card--wide' : ''}`}
+              data-case-impact-item
+            >
+              <div class="cs-bento__body">
+                <div class="cs-bento__value">{String(index + 1).padStart(2, '0')}</div>
+                <div class="cs-bento__label">{item}</div>
+              </div>
+              <span class="cs-mono">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RELATED / MORE WORK
+         ============================================================ -->
+    <section class="cs-section" aria-labelledby="cs-related-heading">
+      <div class="cs-shell">
+        <p class="cs-eyebrow">More work</p>
+        <h2 class="cs-display cs-section__heading" id="cs-related-heading">Related projects.</h2>
+        <div class="cs-related" data-case-related>
+          {related.map((item, index) => (
+            <a
+              class="cs-rel"
+              href={detailPath('work', item.slug)}
+              data-case-related-card
+              data-cursor="view"
+              transition:name={projectViewTransitionName('work', item.slug)}
+            >
+              <span class="cs-mono">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="cs-display">{item.title}</h3>
+              <span class="cs-rel__go">View →</span>
+            </a>
+          ))}
+        </div>
+        <div class="cs-back">
+          <a class="cs-link cs-link--ghost" href="/work" data-case-back data-cursor="view">← All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MARQUEE CTA
+         ============================================================ -->
+    <section class="cs-cta" aria-label="Contact call to action">
+      <div class="cs-marquee" data-case-marquee>
+        <div class="cs-marquee__track" data-case-marquee-track>
+          <span>
+            <a href="/contact" data-cursor="view">Have a project in mind?</a>
+            <span class="cs-star">✦</span>
+            <a href="/work" data-cursor="view">Explore more work</a>
+            <span class="cs-star">✦</span>
+          </span>
+          <span aria-hidden="true">
+            <a href="/contact" data-cursor="view" tabindex="-1">Have a project in mind?</a>
+            <span class="cs-star">✦</span>
+            <a href="/work" data-cursor="view" tabindex="-1">Explore more work</a>
+            <span class="cs-star">✦</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Native-token adaptation of the temp2.html case study layout */
+  .cs-page {
+    --cs-bg: var(--cc-primary-dark);
+    --cs-bg-soft: var(--cc-secondary-dark);
+    --cs-fg: var(--cc-accent-light);
+    --cs-dim: var(--cc-text-muted);
+    --cs-line: var(--cc-line);
+    --cs-accent: var(--cc-contrast-light);
+    --cs-radius: var(--cc-radius);
+    --cs-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    background: var(--cs-bg);
+    color: var(--cs-fg);
+    overflow-x: hidden;
+  }
+
+  :root[data-theme='light'] .cs-page {
+    --cs-bg: var(--cc-accent-light);
+    --cs-bg-soft: var(--cc-secondary-light);
+    --cs-fg: var(--cc-primary-dark);
+    --cs-dim: var(--cc-contrast-dark);
+    --cs-accent: var(--cc-primary-dark);
+  }
+
+  .cs-display {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .cs-mono {
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-dim);
+  }
+
+  .cs-shell {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Hero ---------- */
+  .cs-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--header-h) + 2rem) var(--frame-x) 3rem;
+    overflow: hidden;
+    background: var(--cs-bg-soft);
+  }
+
+  .cs-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .cs-hero__media-asset {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.4) brightness(0.6) contrast(1.05);
+    transform: scale(1.05);
+  }
+
+  video.cs-hero__media-asset {
+    display: block;
+  }
+
+  .cs-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.85) 100%);
+    pointer-events: none;
+  }
+
+  .cs-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 78rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .cs-hero__kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cs-hero__title {
+    font-size: clamp(3rem, 10vw, 10rem);
+    color: var(--cs-fg);
+  }
+
+  .cs-hero__summary {
+    max-width: 42ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--cs-dim);
+  }
+
+  .cs-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--cs-line);
+    border-radius: 999px;
+    color: var(--cs-fg);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.3s var(--cs-ease), border-color 0.3s var(--cs-ease), color 0.3s var(--cs-ease);
+  }
+
+  .cs-link:hover {
+    border-color: var(--cs-accent);
+    color: var(--cs-accent);
+  }
+
+  .cs-link--ghost {
+    background: transparent;
+  }
+
+  /* ---------- Spec rail ---------- */
+  .cs-spec {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cs-line);
+    max-width: 44rem;
+  }
+
+  .cs-spec__row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .cs-spec__row dt {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cs-dim);
+    font-weight: 600;
+  }
+
+  .cs-spec__row dd {
+    margin: 0;
+    color: var(--cs-fg);
+  }
+
+  .cs-spec__row ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .cs-spec__tags li {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--cs-line);
+    border-radius: 2px;
+    color: var(--cs-dim);
+  }
+
+  .cs-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cs-highlights li {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--cs-accent) 22%, transparent);
+    color: var(--cs-accent);
+  }
+
+  /* ---------- Sections ---------- */
+  .cs-section {
+    padding: 5rem var(--frame-x);
+    border-top: 1px solid var(--cs-line);
+    background: var(--cs-bg);
+  }
+
+  .cs-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--cs-accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .cs-section__heading {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    color: var(--cs-fg);
+    margin-bottom: 2rem;
+  }
+
+  .cs-prose {
+    max-width: 52ch;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--cs-dim);
+  }
+
+  /* ---------- Challenge ---------- */
+  .cs-challenges {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+  }
+
+  .cs-challenge {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--cs-line);
+  }
+
+  .cs-challenge:first-child {
+    border-top: 1px solid var(--cs-line);
+  }
+
+  .cs-challenge p {
+    font-size: clamp(1.1rem, 2vw, 1.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--cs-fg);
+  }
+
+  /* ---------- Approach ---------- */
+  .cs-approach {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .cs-approach__card {
+    border: 1px solid var(--cs-line);
+    border-radius: var(--cs-radius);
+    background: var(--cs-bg-soft);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cs-approach__card h3 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--cs-fg);
+  }
+
+  .cs-approach__card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--cs-dim);
+  }
+
+  .cs-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--cs-line);
+    border-radius: 999px;
+    color: var(--cs-fg);
+  }
+
+  /* ---------- Gallery ---------- */
+  .cs-gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(16rem, auto);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .cs-tile {
+    position: relative;
+    border-radius: var(--cs-radius);
+    overflow: hidden;
+    border: 1px solid var(--cs-line);
+    background: var(--cs-bg-soft);
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 16rem;
+  }
+
+  .cs-tile__media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  video.cs-tile__media {
+    display: block;
+  }
+
+  .cs-tile figcaption {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cs-tile figcaption h4 {
+    font-size: clamp(1rem, 1.6vw, 1.6rem);
+    color: var(--cs-fg);
+    letter-spacing: -0.03em;
+  }
+
+  .cs-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.78));
+    pointer-events: none;
+  }
+
+  /* ---------- Impact / Bento ---------- */
+  .cs-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(9rem, auto);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .cs-bento__card {
+    border: 1px solid var(--cs-line);
+    border-radius: var(--cs-radius);
+    background: var(--cs-bg-soft);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cs-bento__card--big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .cs-bento__card--wide {
+    grid-column: span 2;
+  }
+
+  .cs-bento__value {
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--cs-accent);
+    line-height: 0.9;
+  }
+
+  .cs-bento__label {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--cs-dim);
+  }
+
+  /* ---------- Related ---------- */
+  .cs-related {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+  }
+
+  .cs-rel {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--cs-line);
+    text-decoration: none;
+    color: inherit;
+    transition: padding 0.4s var(--cs-ease), background 0.4s var(--cs-ease);
+  }
+
+  .cs-rel:first-child {
+    border-top: 1px solid var(--cs-line);
+  }
+
+  .cs-rel:hover {
+    padding-left: 0.75rem;
+  }
+
+  .cs-rel h3 {
+    font-size: clamp(1.4rem, 3vw, 2.75rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--cs-fg);
+    transition: color 0.3s var(--cs-ease), transform 0.4s var(--cs-ease);
+  }
+
+  .cs-rel:hover h3 {
+    color: var(--cs-accent);
+    transform: translateX(0.5rem);
+  }
+
+  .cs-rel__go {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-dim);
+    transition: color 0.3s var(--cs-ease), gap 0.3s var(--cs-ease);
+  }
+
+  .cs-back {
+    margin-top: 2rem;
+  }
+
+  /* ---------- Marquee ---------- */
+  .cs-cta {
+    padding: 5rem 0;
+    border-top: 1px solid var(--cs-line);
+    overflow: hidden;
+    background: var(--cs-bg);
+  }
+
+  .cs-marquee {
+    overflow: hidden;
+  }
+
+  .cs-marquee__track {
+    display: flex;
+    gap: 2.5rem;
+    white-space: nowrap;
+    width: max-content;
+    animation: cs-marquee 24s linear infinite;
+  }
+
+  .cs-marquee__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    font-size: clamp(2rem, 6vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--cs-fg);
+  }
+
+  .cs-marquee__track a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cs-marquee__track a:hover {
+    color: var(--cs-accent);
+  }
+
+  .cs-star {
+    color: var(--cs-accent);
+  }
+
+  @keyframes cs-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-marquee__track {
+      animation: none;
+    }
+  }
+
+  /* ---------- Responsive: mobile first, min-width only ---------- */
+  @media (min-width: 768px) {
+    .cs-approach {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cs-spec__row {
+      grid-template-columns: 10rem 1fr;
+    }
+
+    .cs-gallery {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 130px;
+    }
+
+    .cs-tile {
+      min-height: 0;
+    }
+
+    .cs-tile--a { grid-column: span 7; grid-row: span 3; }
+    .cs-tile--b { grid-column: span 5; grid-row: span 2; }
+    .cs-tile--c { grid-column: span 5; grid-row: span 1; }
+    .cs-tile--d { grid-column: span 4; grid-row: span 2; }
+    .cs-tile--e { grid-column: span 8; grid-row: span 2; }
+  }
+
+  @media (min-width: 1024px) {
+    .cs-hero {
+      padding-bottom: 4rem;
+    }
+  }
+
+</style>
