@@ -9,7 +9,8 @@ export function initWorkFilter(): () => void {
   if (!root) return () => {};
 
   const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-work-card]'));
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-reel-frame]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-work-item]'));
   const count = document.querySelector<HTMLElement>('[data-work-count]');
 
   const handler = (event: Event): void => {
@@ -21,10 +22,19 @@ export function initWorkFilter(): () => void {
     });
 
     let visible = 0;
-    cards.forEach((card) => {
-      const category = card.dataset.category ?? '';
-      const show = filter === 'all' || category === filter;
-      card.hidden = !show;
+    const showFor = (element: HTMLElement): boolean => {
+      const category = element.dataset.category ?? '';
+      return filter === 'all' || category === filter;
+    };
+
+    frames.forEach((frame) => {
+      const show = showFor(frame);
+      frame.hidden = !show;
+    });
+
+    items.forEach((item) => {
+      const show = showFor(item);
+      item.hidden = !show;
       if (show) visible += 1;
     });
 

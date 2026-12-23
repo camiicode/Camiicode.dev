@@ -1,0 +1,203 @@
+---
+import { detailPath } from '../../lib/routes';
+import { projectViewTransitionName } from '../../lib/transitions';
+import type { WorkProject } from '../../lib/work';
+
+interface Props {
+  projects: WorkProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section class="work-reel" data-work-reel aria-label="Project preview reel">
+  <div class="work-reel__viewport">
+    <div class="work-reel__track" data-reel-track>
+      {
+        projects.map((project, index) => (
+          <article
+            class="work-reel__frame"
+            data-reel-frame
+            data-index={index}
+            data-category={project.category}
+          >
+            <a
+              class="work-reel__media"
+              href={detailPath('work', project.slug)}
+              aria-label={`${project.title} case study`}
+              transition:name={projectViewTransitionName('work', project.slug)}
+            >
+              <img
+                src={project.coverMedia.src}
+                alt={project.coverMedia.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+
+            <div class="work-reel__body">
+              <h3 class="work-reel__title">{project.title}</h3>
+              <span class="work-reel__year">{project.year}</span>
+              <ul class="work-reel__tags" aria-label="Technologies">
+                {project.technologies.map((technology) => <li>{technology}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="work-reel__controls">
+    <button type="button" class="work-reel__btn" data-reel-prev aria-label="Previous project">
+      ←
+    </button>
+    <span class="work-reel__index" data-reel-index>
+      {String(projects.length > 0 ? 1 : 0).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+    </span>
+    <button type="button" class="work-reel__btn" data-reel-next aria-label="Next project">
+      →
+    </button>
+  </div>
+</section>
+
+<style>
+  .work-reel {
+    margin-bottom: 2rem;
+  }
+
+  .work-reel__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-bottom: 0.5rem;
+  }
+
+  .work-reel__track {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .work-reel__frame {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+    border: 1px solid var(--cc-panel-edge);
+    border-radius: var(--cc-radius);
+    overflow: hidden;
+    background: color-mix(in oklab, var(--cc-panel) 88%, transparent);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .work-reel__frame.is-active {
+    border-color: var(--cc-line-strong);
+  }
+
+  .work-reel__media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--cc-surface-deep);
+  }
+
+  .work-reel__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .work-reel__frame:hover .work-reel__media img,
+  .work-reel__frame:focus-within .work-reel__media img {
+    transform: scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-reel__frame:hover .work-reel__media img,
+    .work-reel__frame:focus-within .work-reel__media img {
+      transform: none;
+    }
+  }
+
+  .work-reel__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.9rem;
+  }
+
+  .work-reel__title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--cc-text);
+  }
+
+  .work-reel__year {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cc-accent);
+  }
+
+  .work-reel__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work-reel__tags li {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--cc-line);
+    border-radius: 2px;
+    color: var(--cc-text-muted);
+  }
+
+  .work-reel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .work-reel__btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--cc-line);
+    background: transparent;
+    color: var(--cc-text);
+    font-size: 1rem;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .work-reel__btn:hover {
+    border-color: var(--cc-primary-light);
+    color: var(--cc-primary-light);
+  }
+
+  .work-reel__index {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cc-text-muted);
+  }
+
+  @media (min-width: 768px) {
+    .work-reel__frame {
+      flex: 0 0 45%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .work-reel__frame {
+      flex: 0 0 32%;
+    }
+  }
+</style>

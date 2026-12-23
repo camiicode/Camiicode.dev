@@ -1,7 +1,8 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import WorkCard from '../../components/astro/WorkCard.astro';
 import WorkFilter from '../../components/astro/WorkFilter.astro';
+import WorkReel from '../../components/astro/WorkReel.astro';
+import WorkList from '../../components/astro/WorkList.astro';
 import { getPublishedWorkProjects, getWorkCategories } from '../../lib/work';
 import { ROUTES } from '../../lib/routes';
 
@@ -13,20 +14,40 @@ const categories = getWorkCategories();
   title="Work — Camiicode"
   description="Product case studies: architecture, applied AI and visual direction."
   eyebrow="Work"
-  heading="Products in production."
+  heading="Selected Work."
   lead="Five projects where product, architecture and visual detail were designed as a single system."
   variant="projects"
   links={[{ href: ROUTES.home, label: '← Back to home' }]}
 >
-  <WorkFilter categories={categories} total={projects.length} />
+  <div class="work-page">
+    <div class="work-page__head">
+      <span class="work-page__case" data-active-case>Case Study 01 / {String(projects.length).padStart(2, '0')}</span>
+    </div>
 
-  <ul class="work-list grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      projects.map((project) => (
-        <li class="work-list__item">
-          <WorkCard project={project} />
-        </li>
-      ))
-    }
-  </ul>
+    <WorkFilter categories={categories} total={projects.length} />
+
+    <WorkReel projects={projects} />
+
+    <WorkList projects={projects} />
+  </div>
 </ContentLayout>
+
+<style>
+  .work-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .work-page__head {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .work-page__case {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cc-text-muted);
+  }
+</style>
