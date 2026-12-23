@@ -194,7 +194,11 @@ describe('shared layouts', () => {
 
       // /work uses full-width temp.html sections (like the homepage), so it
       // intentionally uses BaseLayout instead of the shared page wrapper.
-      if (path !== 'src/pages/work/index.astro') {
+      // /work/[slug] case study pages also use the full-bleed temp2.html layout.
+      if (
+        path !== 'src/pages/work/index.astro' &&
+        path !== 'src/pages/work/[slug].astro'
+      ) {
         expect(source, `${path} must reuse the shared page wrapper`).toContain('ContentLayout');
       }
       expect(source, `${path} must not repeat the section wrapper`).not.toContain('section-shell');

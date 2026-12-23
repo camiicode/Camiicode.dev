@@ -132,7 +132,7 @@ describe('shared elements', () => {
     const detail = read('src/pages/work/[slug].astro');
 
     expect(detail).toContain('projectViewTransitionName');
-    expect(detail).toContain('headingTransitionName');
+    expect(detail).toContain('transition:name');
   });
 
   it('lets the shared page wrapper forward a transition name to the heading', () => {
