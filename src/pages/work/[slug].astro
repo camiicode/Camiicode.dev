@@ -6,6 +6,8 @@ import {
   getCaseStudyGallery,
   getCaseStudyImpactItems,
   getRelatedWorkProjects,
+  getCaseStudyJsonLd,
+  getWorkCanonicalUrl,
 } from '../../lib/work';
 import { detailPath } from '../../lib/routes';
 import { projectViewTransitionName } from '../../lib/transitions';
@@ -29,6 +31,10 @@ const counter = `Case Study ${project.index} / 05`;
 <BaseLayout
   title={`${project.seo.title} — Camiicode`}
   description={project.seo.description}
+  canonical={project.seo.canonical ?? getWorkCanonicalUrl(`/work/${project.slug}`)}
+  ogImage={project.coverMedia.src}
+  ogType="article"
+  jsonLd={getCaseStudyJsonLd(project)}
 >
   <article class="cs-page" data-case-study data-cursor-context="work">
     <!-- ============================================================

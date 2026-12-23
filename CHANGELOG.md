@@ -45,6 +45,18 @@ not be presented as shipped.
 -   Homepage Featured Work section now reads from `getFeaturedWorkProjects()`
     instead of hardcoded placeholder cards, with a link to `/work`.
 -   Dynamic case study pages at `/work/[slug]` for all five published projects
+-   Rich SEO metadata for the Work area: unique titles, descriptions, canonical
+    URLs, Open Graph and Twitter card tags on `/work` and every published
+    `/work/[slug]`, plus Schema.org JSON-LD (`CreativeWork` /
+    `SoftwareApplication`) built only from verified collection fields (author
+    "Camila Fernanda", technologies as keywords, verified `url`/`sameAs` such as
+    `https://kajja.online`).
+-   `@astrojs/sitemap` integration and generated `dist/sitemap-0.xml` including
+    `/work` and all five `/work/<slug>` URLs.
+-   Editorial 404 experience (`src/pages/404.astro`) using native theme tokens,
+    a `404` indicator, recovery message, actions to `/work` and `/`, up to three
+    featured case study suggestions, `noindex` directive, keyboard operability,
+    custom cursor support and responsive layout.
     (`tomanote`, `av-seguros-real`, `vera`, `joyeria-londres`, `kajja`),
     generated from the typed `work` collection with unique titles and
     descriptions, a full-bleed hero media frame (video with poster and

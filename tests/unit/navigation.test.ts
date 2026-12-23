@@ -197,7 +197,8 @@ describe('shared layouts', () => {
       // /work/[slug] case study pages also use the full-bleed temp2.html layout.
       if (
         path !== 'src/pages/work/index.astro' &&
-        path !== 'src/pages/work/[slug].astro'
+        path !== 'src/pages/work/[slug].astro' &&
+        path !== 'src/pages/404.astro'
       ) {
         expect(source, `${path} must reuse the shared page wrapper`).toContain('ContentLayout');
       }

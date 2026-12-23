@@ -10,12 +10,29 @@ import CustomCursor from '../components/astro/CustomCursor.astro';
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  twitterCard?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = 'Camiicode — AI Engineer & Full-Stack Developer',
   description = "Camila Torres' portfolio: product engineering, applied AI and 3D experiences on the web.",
+  canonical,
+  ogImage,
+  ogType = 'website',
+  twitterCard = 'summary_large_image',
+  noindex = false,
+  jsonLd,
 } = Astro.props;
+
+const siteOrigin = 'https://camiicode.dev';
+const toAbsolute = (value: string | undefined): string | undefined =>
+  value ? (value.startsWith('http') ? value : `${siteOrigin}${value.startsWith('/') ? '' : '/'}${value}`) : undefined;
+const absoluteOgImage = toAbsolute(ogImage);
 ---
 
 <!doctype html>
@@ -25,8 +42,26 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#191028" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
 
     <ClientRouter />
 

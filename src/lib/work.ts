@@ -224,6 +224,42 @@ export function getRelatedWorkProjects(
   return related.slice(0, limit);
 }
 
+/**
+ * Builds an absolute canonical URL for a path on camiicode.dev.
+ */
+export function getWorkCanonicalUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `https://camiicode.dev${normalized}`;
+}
+
+/**
+ * Builds Schema.org JSON-LD for a case study from verified collection fields.
+ */
+export function getCaseStudyJsonLd(project: WorkProject): Record<string, unknown> {
+  const jsonLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': project.liveUrl ? 'SoftwareApplication' : 'CreativeWork',
+    name: project.title,
+    description: project.seo.description,
+    author: { '@type': 'Person', name: 'Camila Fernanda' },
+    keywords: project.technologies,
+    url: getWorkCanonicalUrl(`/work/${project.slug}`),
+  };
+  if (project.liveUrl) {
+    jsonLd.sameAs = [project.liveUrl];
+  }
+  return jsonLd;
+}
+
+/**
+ * Returns up to `limit` featured (or published) projects for the 404 page.
+ */
+export function get404Suggestions(limit = 3, entries?: WorkProject[]): WorkProject[] {
+  const featured = getFeaturedWorkProjects(entries);
+  const source = featured.length > 0 ? featured : getPublishedWorkProjects(entries);
+  return source.slice(0, limit);
+}
+
 export function validateWorkCollection(entries: WorkProject[]): void {
   const slugs = entries.map((entry) => entry.slug);
   const indexes = entries.map((entry) => entry.index);
