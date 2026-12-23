@@ -1,18 +1,214 @@
 ---
-import ContentLayout from '../layouts/ContentLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { get404Suggestions } from '../lib/work';
 import { ROUTES } from '../lib/routes';
+
+const suggestions = get404Suggestions(3);
 ---
 
-<ContentLayout
+<BaseLayout
   title="404 — Page not found — Camiicode"
-  description="The page you are looking for does not exist."
-  eyebrow="Error 404"
-  heading="Page not found."
-  lead="The route you are looking for does not exist or has moved. From here you can go back home or jump straight to the projects."
-  variant="about"
-  notFound
-  links={[
-    { href: ROUTES.home, label: 'Back to home' },
-    { href: ROUTES.work, label: 'View projects →' },
-  ]}
-/>
+  description="The page you are looking for does not exist or has moved."
+  noindex={true}
+>
+  <section class="nf-page" data-not-found data-cursor-context="default">
+    <div class="nf-shell">
+      <p class="nf-eyebrow">Error 404</p>
+      <p class="nf-display nf-code" aria-hidden="true">404</p>
+      <h1 class="nf-display nf-title">Page not found.</h1>
+      <p class="nf-lead">
+        The route you are looking for does not exist or has moved. From here you can
+        go back home or jump straight to the projects.
+      </p>
+
+      <div class="nf-actions">
+        <a class="nf-link" href={ROUTES.work} data-cursor="view">View projects →</a>
+        <a class="nf-link nf-link--ghost" href={ROUTES.home} data-cursor="view">Back to home</a>
+      </div>
+
+      {suggestions.length > 0 && (
+        <div class="nf-suggestions">
+          <p class="nf-eyebrow">Featured case studies</p>
+          <ul class="nf-suggestion-list">
+            {suggestions.map((project) => (
+              <li>
+                <a
+                  class="nf-suggestion"
+                  href={`/work/${project.slug}`}
+                  data-404-suggestion
+                  data-cursor="view"
+                >
+                  <span class="nf-suggestion__index">{project.index}</span>
+                  <span class="nf-suggestion__title">{project.title}</span>
+                  <span class="nf-suggestion__go">View →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf-page {
+    --nf-bg: var(--cc-primary-dark);
+    --nf-bg-soft: var(--cc-secondary-dark);
+    --nf-fg: var(--cc-accent-light);
+    --nf-dim: var(--cc-text-muted);
+    --nf-line: var(--cc-line);
+    --nf-accent: var(--cc-contrast-light);
+    --nf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    background: var(--nf-bg);
+    color: var(--nf-fg);
+    padding: 6rem var(--frame-x);
+    overflow-x: hidden;
+  }
+
+  :root[data-theme='light'] .nf-page {
+    --nf-bg: var(--cc-accent-light);
+    --nf-bg-soft: var(--cc-secondary-light);
+    --nf-fg: var(--cc-primary-dark);
+    --nf-dim: var(--cc-contrast-dark);
+    --nf-accent: var(--cc-primary-dark);
+  }
+
+  .nf-shell {
+    width: min(100%, 78rem);
+    margin-inline: auto;
+  }
+
+  .nf-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--nf-accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .nf-display {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .nf-code {
+    font-size: clamp(5rem, 22vw, 18rem);
+    color: var(--nf-fg);
+    margin-bottom: 1.5rem;
+  }
+
+  .nf-lead {
+    max-width: 52ch;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--nf-dim);
+    margin-bottom: 2rem;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+
+  .nf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--nf-line);
+    border-radius: 999px;
+    color: var(--nf-fg);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.3s var(--nf-ease), border-color 0.3s var(--nf-ease), color 0.3s var(--nf-ease);
+  }
+
+  .nf-link:hover {
+    border-color: var(--nf-accent);
+    color: var(--nf-accent);
+  }
+
+  .nf-link--ghost {
+    background: transparent;
+  }
+
+  .nf-suggestions {
+    border-top: 1px solid var(--nf-line);
+    padding-top: 2rem;
+  }
+
+  .nf-suggestion-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nf-suggestion {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--nf-line);
+    text-decoration: none;
+    color: inherit;
+    transition: padding 0.4s var(--nf-ease);
+  }
+
+  .nf-suggestion:first-child {
+    border-top: 1px solid var(--nf-line);
+  }
+
+  .nf-suggestion:hover {
+    padding-left: 0.75rem;
+  }
+
+  .nf-suggestion__index {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--nf-dim);
+  }
+
+  .nf-suggestion__title {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    letter-spacing: -0.03em;
+    color: var(--nf-fg);
+    transition: color 0.3s var(--nf-ease);
+  }
+
+  .nf-suggestion:hover .nf-suggestion__title {
+    color: var(--nf-accent);
+  }
+
+  .nf-suggestion__go {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nf-dim);
+  }
+
+  @media (min-width: 768px) {
+    .nf-actions {
+      gap: 1rem;
+    }
+
+    .nf-suggestion {
+      grid-template-columns: 4rem 1fr auto;
+    }
+  }
+</style>
