@@ -34,7 +34,7 @@ test('navigates primary and nested routes without reloading the document', async
   await page.locator('a[href="/work/tomanote"]').first().click();
 
   await expect(page).toHaveURL(/\/work\/tomanote$/);
-  await expect(page.locator('h1')).toContainText('Tomanote');
+  await expect(page.locator('h1')).toContainText('TomaNote');
   expect(await documentStamp(page)).toBe(stamp);
 });
 

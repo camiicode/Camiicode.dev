@@ -44,6 +44,15 @@ not be presented as shipped.
     (`05 case studies`) and graceful degradation without JavaScript.
 -   Homepage Featured Work section now reads from `getFeaturedWorkProjects()`
     instead of hardcoded placeholder cards, with a link to `/work`.
+-   Dynamic case study pages at `/work/[slug]` for all five published projects
+    (`tomanote`, `av-seguros-real`, `vera`, `joyeria-londres`, `kajja`),
+    generated from the typed `work` collection with unique titles and
+    descriptions, a full-bleed hero media frame (video with poster and
+    reduced-motion guard or image), metadata spec rail, overview, numbered
+    challenge list, 3-phase approach cards, asymmetric 5-panel gallery,
+    numbered impact grid, three related project cards, and a reduced-motion-safe
+    marquee CTA. Final videos/GIFs drop into `public/work/<slug>/` without
+    template edits.
 
 ### Changed
 

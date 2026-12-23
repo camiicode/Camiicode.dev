@@ -11,6 +11,7 @@ import { initTheme } from './theme';
 import { initTilt } from './tilt';
 import { initWorkFilter } from './workFilter';
 import { initWorkReel } from './workReel';
+import { initCaseStudy } from './caseStudy';
 
 /**
  * Page-scoped initializers, in the order they need the document to be ready.
@@ -29,6 +30,7 @@ const INITIALIZERS: readonly LifecycleInitializer[] = [
   { id: 'tilt', init: initTilt },
   { id: 'workFilter', init: initWorkFilter },
   { id: 'workReel', init: initWorkReel },
+  { id: 'caseStudy', init: initCaseStudy },
 ];
 
 const lifecycle = new AnimationLifecycle(INITIALIZERS);

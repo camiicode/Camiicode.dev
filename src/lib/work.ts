@@ -148,6 +148,82 @@ export function getWorkCategories(entries?: WorkProject[]): string[] {
  * Validates collection-level invariants (unique slug, index and featuredOrder).
  * Throws on the first violation.
  */
+/**
+ * Returns true when a media source points at a video file (.mp4 or .webm).
+ */
+export function isVideoSource(src: string): boolean {
+  return /\.(mp4|webm)(\?|$)/i.test(src);
+}
+
+/**
+ * Builds the static paths for the case study pages from published entries.
+ */
+export function getCaseStudyPaths(
+  entries?: WorkProject[],
+): { params: { slug: string }; props: { project: WorkProject } }[] {
+  return getPublishedWorkProjects(entries).map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+/**
+ * Builds a fixed-length gallery list for a case study by cycling the project's
+ * available media so Camila can drop final videos/GIFs without template edits.
+ */
+export function getCaseStudyGallery(project: WorkProject, count = 5): WorkMedia[] {
+  const pool: WorkMedia[] = [project.showcaseMedia, ...project.gallery, project.coverMedia];
+  if (pool.length === 0) return [];
+
+  const result: WorkMedia[] = [];
+  let index = 0;
+  while (result.length < count) {
+    result.push(pool[index % pool.length]);
+    index += 1;
+  }
+  return result;
+}
+
+/**
+ * Composes the numbered impact items from verified results and highlights.
+ */
+export function getCaseStudyImpactItems(project: WorkProject, limit = 4): string[] {
+  return [...project.results, ...(project.impactHighlights ?? [])].slice(0, limit);
+}
+
+/**
+ * Returns up to `limit` related published projects, prioritising the adjacent
+ * entries and filling the rest from the published list.
+ */
+export function getRelatedWorkProjects(
+  slug: string,
+  limit = 3,
+  entries?: WorkProject[],
+): WorkProject[] {
+  const ordered = getPublishedWorkProjects(entries);
+  const adjacent = getAdjacentWorkProjects(slug, entries);
+
+  const related: WorkProject[] = [];
+  const add = (project: WorkProject | null): void => {
+    if (!project || project.slug === slug || related.some((item) => item.slug === project.slug)) {
+      return;
+    }
+    related.push(project);
+  };
+
+  add(adjacent.previous);
+  add(adjacent.next);
+
+  for (const project of ordered) {
+    if (related.length >= limit) break;
+    if (project.slug !== slug && !related.some((item) => item.slug === project.slug)) {
+      related.push(project);
+    }
+  }
+
+  return related.slice(0, limit);
+}
+
 export function validateWorkCollection(entries: WorkProject[]): void {
   const slugs = entries.map((entry) => entry.slug);
   const indexes = entries.map((entry) => entry.index);
