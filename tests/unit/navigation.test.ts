@@ -192,7 +192,11 @@ describe('shared layouts', () => {
     SUBPAGES.forEach((path) => {
       const source = read(path);
 
-      expect(source, `${path} must reuse the shared page wrapper`).toContain('ContentLayout');
+      // /work uses full-width temp.html sections (like the homepage), so it
+      // intentionally uses BaseLayout instead of the shared page wrapper.
+      if (path !== 'src/pages/work/index.astro') {
+        expect(source, `${path} must reuse the shared page wrapper`).toContain('ContentLayout');
+      }
       expect(source, `${path} must not repeat the section wrapper`).not.toContain('section-shell');
       expect(source, `${path} must not repeat the section heading`).not.toContain('section-heading');
     });

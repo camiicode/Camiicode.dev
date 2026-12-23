@@ -164,7 +164,7 @@ test('the footer navigation and social links are English', async ({ page }) => {
 
 test('every page heading, eyebrow and lead reads in English', async ({ page }) => {
   const expected: Array<[string, string]> = [
-    ['/work', 'Products in production.'],
+    ['/work', 'Selected Work.'],
     ['/lab', 'In continuous development.'],
     ['/about', 'Self-taught since fourteen.'],
     ['/resume', 'CV.'],

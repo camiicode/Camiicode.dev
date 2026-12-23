@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/astro/Hero.astro';
 import SectionFX from '../components/astro/SectionFX.astro';
-import { FEATURED_PROJECTS, STATS, STUDIO_PROJECTS } from '../lib/content';
+import { STATS, STUDIO_PROJECTS } from '../lib/content';
+import { getFeaturedWorkProjects } from '../lib/work';
+import WorkCard from '../components/astro/WorkCard.astro';
+import { ROUTES } from '../lib/routes';
 ---
 
 <BaseLayout>
@@ -51,18 +54,16 @@ import { FEATURED_PROJECTS, STATS, STUDIO_PROJECTS } from '../lib/content';
 
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-parallax-grid>
         {
-          FEATURED_PROJECTS.map((project, index) => (
-            <article class="card-wrap" data-parallax-card data-cursor="view">
-              <div class="card-reveal" data-card-reveal>
-                <div class="card" data-tilt>
-                  <span class="card__index">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 class="card__title">{project.name}</h3>
-                  <p class="card__meta">{project.meta}</p>
-                </div>
-              </div>
-            </article>
+          getFeaturedWorkProjects().map((project) => (
+            <div data-parallax-card>
+              <WorkCard project={project} />
+            </div>
           ))
         }
+      </div>
+
+      <div class="mt-8">
+        <a class="social-link" href={ROUTES.work} data-cursor="view">View all work →</a>
       </div>
     </div>
   </section>

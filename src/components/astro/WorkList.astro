@@ -1,0 +1,180 @@
+---
+import { detailPath } from '../../lib/routes';
+import type { WorkProject } from '../../lib/work';
+
+interface Props {
+  projects: WorkProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ol class="work-list" data-work-list aria-label="Case studies">
+  {
+    projects.map((project, index) => (
+      <li
+        class="work-list__item"
+        data-work-item
+        data-index={index}
+        data-category={project.category}
+      >
+        <div class="work-list__row">
+          <span class="work-list__index">{project.index}</span>
+          <h3 class="work-list__title">{project.title}</h3>
+          <div class="work-list__meta">
+            <span>{project.category}</span>
+            <span>{project.year}</span>
+            {project.technologies.slice(0, 3).map((technology) => (
+              <span class="work-list__tag">{technology}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="work-list__panel">
+          <p class="work-list__summary">{project.summary}</p>
+          {project.impactHighlights && project.impactHighlights.length > 0 && (
+            <span class="work-list__pill">{project.impactHighlights[0]}</span>
+          )}
+          <a class="work-list__cta" href={detailPath('work', project.slug)} data-cursor="view">
+            View case study →
+          </a>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--cc-line);
+  }
+
+  .work-list__item {
+    border-bottom: 1px solid var(--cc-line);
+    padding: 1.25rem 0;
+    transition: background-color 0.3s ease, padding 0.3s ease;
+  }
+
+  .work-list__item.is-active {
+    background: color-mix(in oklab, var(--cc-primary-light) 8%, transparent);
+  }
+
+  .work-list__row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .work-list__index {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cc-accent);
+    font-weight: 700;
+  }
+
+  .work-list__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--cc-text);
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .work-list__item:hover .work-list__title,
+  .work-list__item.is-active .work-list__title {
+    color: var(--cc-primary-light);
+    transform: translateX(0.25rem);
+  }
+
+  .work-list__meta {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin-top: 0.4rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cc-text-muted);
+  }
+
+  .work-list__tag {
+    border: 1px solid var(--cc-line);
+    border-radius: 2px;
+    padding: 0.15rem 0.4rem;
+  }
+
+  .work-list__panel {
+    grid-column: 2;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 52ch;
+  }
+
+  .work-list__summary {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--cc-text-muted);
+  }
+
+  .work-list__pill {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--cc-primary-light) 22%, transparent);
+    color: var(--cc-primary-light);
+  }
+
+  .work-list__cta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--cc-primary-light);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .work-list__cta:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 768px) {
+    .work-list__row {
+      grid-template-columns: 3rem 1fr auto;
+      align-items: center;
+    }
+
+    .work-list__meta {
+      grid-column: 3;
+      justify-content: flex-end;
+      margin-top: 0;
+    }
+
+    .work-list__panel {
+      grid-column: 2 / 4;
+    }
+
+    .work-list__title {
+      font-size: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-list__item:hover .work-list__title,
+    .work-list__item.is-active .work-list__title {
+      transform: none;
+    }
+  }
+</style>

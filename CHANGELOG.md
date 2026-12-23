@@ -34,12 +34,27 @@ not be presented as shipped.
 -   Placeholder media under `public/work/<slug>/` and a drop-in guide at
     `public/work/README.md` showing exact paths and dimensions for final videos,
     GIFs and screenshots.
+-   Editorial `/work` listing (`src/pages/work/index.astro`) rendering all five
+    published projects from `getPublishedWorkProjects()` as numbered cards via
+    `WorkCard.astro`, with category and year eyebrows, summary, role,
+    technology tags, optional impact highlight pill, accessible cover media,
+    and a `View case study →` CTA linking to `/work/<slug>`.
+-   Progressive-enhancement category filtering via `WorkFilter.astro` and
+    `src/scripts/workFilter.ts`, with an accurate live count
+    (`05 case studies`) and graceful degradation without JavaScript.
+-   Homepage Featured Work section now reads from `getFeaturedWorkProjects()`
+    instead of hardcoded placeholder cards, with a link to `/work`.
 
 ### Changed
 
 -   `ROADMAP.md` §1.3 and §10 and `AGENTS.md` §8 now list KAJJA (instead of
     Spring Step) among the initial professional portfolio candidates; KAJJA
     remains a LAB candidate and may appear in both contexts.
+-   Work cards now carry the shared view-transition name so a card morphs into
+    its case-study heading.
+-   `/work` mosaic grid now limits to five projects and uses asymmetric desktop
+    row ratios (40/60, 70/30, 100) with native theme color tokens instead of
+    a hardcoded dark-blue background.
 
 ------------------------------------------------------------------------
 

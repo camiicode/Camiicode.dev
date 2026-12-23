@@ -1,0 +1,207 @@
+---
+import { detailPath } from '../../lib/routes';
+import { projectViewTransitionName } from '../../lib/transitions';
+import type { WorkProject } from '../../lib/work';
+
+interface Props {
+  project: WorkProject;
+}
+
+const { project } = Astro.props;
+const href = detailPath('work', project.slug);
+---
+
+<article class="work-card" data-work-card data-category={project.category} data-cursor="view">
+  <a class="work-card__media" href={href} aria-label={`${project.title} case study`} transition:name={projectViewTransitionName('work', project.slug)}>
+    <img
+      src={project.coverMedia.src}
+      alt={project.coverMedia.alt}
+      loading="lazy"
+      decoding="async"
+      width="800"
+      height="500"
+    />
+  </a>
+
+  <div class="work-card__body">
+    <p class="work-card__eyebrow">
+      <span class="work-card__index">{project.index}</span>
+      <span>{project.category}</span>
+      <span>{project.year}</span>
+    </p>
+
+    <h3 class="work-card__title">
+      <a href={href}>{project.title}</a>
+    </h3>
+
+    <p class="work-card__summary">{project.summary}</p>
+
+    <p class="work-card__role">{project.role}</p>
+
+    <ul class="work-card__tags" aria-label="Technologies">
+      {project.technologies.map((technology) => <li>{technology}</li>)}
+    </ul>
+
+    {
+      project.impactHighlights && project.impactHighlights.length > 0 && (
+        <span class="work-card__pill">{project.impactHighlights[0]}</span>
+      )
+    }
+
+    <a class="work-card__cta" href={href}>View case study →</a>
+  </div>
+</article>
+
+<style>
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--cc-panel-edge);
+    border-radius: var(--cc-radius);
+    background: color-mix(in oklab, var(--cc-panel) 88%, transparent);
+    overflow: hidden;
+    transition:
+      border-color 0.35s ease,
+      transform 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+
+  .work-card:hover,
+  .work-card:focus-within {
+    border-color: var(--cc-line-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px color-mix(in oklab, var(--cc-primary-dark) 40%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card:hover,
+    .work-card:focus-within {
+      transform: none;
+    }
+  }
+
+  .work-card__media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--cc-surface-deep);
+  }
+
+  .work-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .work-card:hover .work-card__media img,
+  .work-card:focus-within .work-card__media img {
+    transform: scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card:hover .work-card__media img,
+    .work-card:focus-within .work-card__media img {
+      transform: none;
+    }
+  }
+
+  .work-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    flex: 1;
+  }
+
+  .work-card__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cc-accent);
+  }
+
+  .work-card__index {
+    font-weight: 700;
+  }
+
+  .work-card__title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .work-card__title a {
+    color: var(--cc-text);
+    text-decoration: none;
+  }
+
+  .work-card__title a:hover {
+    color: var(--cc-primary-light);
+  }
+
+  .work-card__summary {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--cc-text-muted);
+  }
+
+  .work-card__role {
+    font-size: 0.78rem;
+    color: var(--cc-text-muted);
+  }
+
+  .work-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work-card__tags li {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--cc-line);
+    border-radius: 2px;
+    color: var(--cc-text-muted);
+  }
+
+  .work-card__pill {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--cc-primary-light) 22%, transparent);
+    color: var(--cc-primary-light);
+  }
+
+  .work-card__cta {
+    margin-top: auto;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--cc-primary-light);
+    text-decoration: none;
+  }
+
+  .work-card__cta:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 768px) {
+    .work-card__body {
+      padding: 1.5rem;
+    }
+  }
+</style>

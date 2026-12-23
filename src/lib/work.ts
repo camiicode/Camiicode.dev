@@ -134,6 +134,17 @@ export function getAdjacentWorkProjects(slug: string, entries?: WorkProject[]): 
 }
 
 /**
+ * Returns the unique, sorted list of categories among published projects.
+ */
+export function getWorkCategories(entries?: WorkProject[]): string[] {
+  const source = entries ?? readEntriesFromDisk();
+  const categories = source
+    .filter((project) => project.published)
+    .map((project) => project.category);
+  return [...new Set(categories)].sort((a, b) => a.localeCompare(b));
+}
+
+/**
  * Validates collection-level invariants (unique slug, index and featuredOrder).
  * Throws on the first violation.
  */

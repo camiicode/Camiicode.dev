@@ -1,0 +1,88 @@
+---
+interface Props {
+  categories: string[];
+  total: number;
+}
+
+const { categories, total } = Astro.props;
+---
+
+<div class="work-filter" data-work-filter>
+  <div class="work-filter__pills" role="group" aria-label="Filter projects by category">
+    <button type="button" class="work-filter__pill" data-filter="all" aria-pressed="true">
+      All
+    </button>
+    {
+      categories.map((category) => (
+        <button
+          type="button"
+          class="work-filter__pill"
+          data-filter={category}
+          aria-pressed="false"
+        >
+          {category}
+        </button>
+      ))
+    }
+  </div>
+  <span class="work-filter__count" data-work-count>
+    {String(total).padStart(2, '0')} case studies
+  </span>
+</div>
+
+<style>
+  .work-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .work-filter__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .work-filter__pill {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--cc-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cc-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .work-filter__pill:hover {
+    border-color: var(--cc-primary-light);
+    color: var(--cc-text);
+  }
+
+  .work-filter__pill[aria-pressed='true'] {
+    background: var(--cc-cta-bg);
+    color: var(--cc-cta-text);
+    border-color: var(--cc-cta-bg);
+  }
+
+  .work-filter__count {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cc-text-muted);
+  }
+
+  @media (min-width: 768px) {
+    .work-filter__pills {
+      gap: 0.6rem;
+    }
+  }
+</style>

@@ -28,7 +28,7 @@ test('navigates primary and nested routes without reloading the document', async
   await page.locator('[data-footer-nav] a[href="/work"]').click();
 
   await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('h1')).toContainText('Products in production');
+  await expect(page.locator('h1')).toContainText('Selected Work.');
   expect(await documentStamp(page)).toBe(stamp);
 
   await page.locator('a[href="/work/tomanote"]').first().click();
