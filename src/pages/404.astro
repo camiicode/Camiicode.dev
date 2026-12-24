@@ -12,6 +12,12 @@ const suggestions = get404Suggestions(3);
   noindex={true}
 >
   <section class="nf-page" data-not-found data-cursor-context="default">
+    <div class="grid-frame" aria-hidden="true" data-layout-grid>
+      <span class="grid-frame__v" style="left: 33.333%"></span>
+      <span class="grid-frame__v" style="left: 66.666%"></span>
+      <span class="grid-frame__h" style="top: var(--header-h)"></span>
+      <span class="grid-frame__h" style="bottom: 0"></span>
+    </div>
     <div class="nf-shell">
       <p class="nf-eyebrow">Error 404</p>
       <p class="nf-display nf-code" aria-hidden="true">404</p>
@@ -61,6 +67,7 @@ const suggestions = get404Suggestions(3);
     --nf-accent: var(--cc-contrast-light);
     --nf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
+    position: relative;
     min-height: 100svh;
     display: flex;
     align-items: center;

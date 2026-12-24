@@ -67,6 +67,12 @@ const allProjects = getPublishedWorkProjects();
        CASES SECTION — SELECTED WORKS IN ROWS
        ============================================================ -->
   <section class="work" id="work">
+    <div class="grid-frame" aria-hidden="true" data-layout-grid>
+      <span class="grid-frame__v" style="left: 33.333%"></span>
+      <span class="grid-frame__v" style="left: 66.666%"></span>
+      <span class="grid-frame__h" style="top: var(--header-h)"></span>
+      <span class="grid-frame__h" style="bottom: 0"></span>
+    </div>
     <div class="work-head reveal">
       <h2 class="display">Selected work.</h2>
       <span class="mono">Case Study 01 / {String(featuredProjects.length).padStart(2, '0')}</span>
@@ -113,6 +119,12 @@ const allProjects = getPublishedWorkProjects();
        PROJECT GRID — MOSAIC WITH TAGS AND SEARCH
        ============================================================ -->
   <section class="showcase" id="projects">
+    <div class="grid-frame" aria-hidden="true" data-layout-grid>
+      <span class="grid-frame__v" style="left: 33.333%"></span>
+      <span class="grid-frame__v" style="left: 66.666%"></span>
+      <span class="grid-frame__h" style="top: var(--header-h)"></span>
+      <span class="grid-frame__h" style="bottom: 0"></span>
+    </div>
     <div class="showcase-head reveal">
       <h2 class="display">All<br />projects.</h2>
       <p>
@@ -165,6 +177,12 @@ const allProjects = getPublishedWorkProjects();
        CONTACT CTA + FORM (Formspree)
        ============================================================ -->
   <section class="feature" id="contact">
+    <div class="grid-frame" aria-hidden="true" data-layout-grid>
+      <span class="grid-frame__v" style="left: 33.333%"></span>
+      <span class="grid-frame__v" style="left: 66.666%"></span>
+      <span class="grid-frame__h" style="top: var(--header-h)"></span>
+      <span class="grid-frame__h" style="bottom: 0"></span>
+    </div>
     <div class="feature-inner">
       <div class="feature-visual reveal">
         <img
@@ -606,6 +624,7 @@ const allProjects = getPublishedWorkProjects();
 
   /* ---------- Feature / contact ---------- */
   .feature {
+    position: relative;
     padding: 140px 36px;
     border-top: 1px solid var(--line);
     background: var(--bg);
@@ -728,19 +747,6 @@ const allProjects = getPublishedWorkProjects();
 </style>
 
 <script is:inline>
-  // Progress bar
-  const progress = document.createElement('div');
-  progress.className = 'progress';
-  progress.id = 'progress';
-  document.body.prepend(progress);
-  function updateProgress() {
-    const h = document.documentElement;
-    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
-    progress.style.width = (scrolled * 100) + '%';
-  }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
   // Carousel
   const slides = Array.from(document.querySelectorAll('.slide'));
   const dotsContainer = document.getElementById('dots');

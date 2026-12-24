@@ -137,6 +137,12 @@ const counter = `Case Study ${project.index} / 05`;
          OVERVIEW
          ============================================================ -->
     <section class="cs-section" data-case-overview aria-labelledby="cs-overview-heading">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-shell">
         <p class="cs-eyebrow">Overview</p>
         <h2 class="cs-display cs-section__heading" id="cs-overview-heading">Overview</h2>
@@ -148,6 +154,12 @@ const counter = `Case Study ${project.index} / 05`;
          CHALLENGE
          ============================================================ -->
     <section class="cs-section" aria-labelledby="cs-challenge-heading">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-shell">
         <p class="cs-eyebrow">The challenge</p>
         <h2 class="cs-display cs-section__heading" id="cs-challenge-heading">What we had to solve.</h2>
@@ -166,6 +178,12 @@ const counter = `Case Study ${project.index} / 05`;
          APPROACH
          ============================================================ -->
     <section class="cs-section" aria-labelledby="cs-approach-heading">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-shell">
         <p class="cs-eyebrow">How we worked</p>
         <h2 class="cs-display cs-section__heading" id="cs-approach-heading">Our approach.</h2>
@@ -196,6 +214,12 @@ const counter = `Case Study ${project.index} / 05`;
          GALLERY / SYSTEM
          ============================================================ -->
     <section class="cs-section" aria-labelledby="cs-gallery-heading">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-shell">
         <p class="cs-eyebrow">The system</p>
         <h2 class="cs-display cs-section__heading" id="cs-gallery-heading">Gallery.</h2>
@@ -217,6 +241,12 @@ const counter = `Case Study ${project.index} / 05`;
          IMPACT / RESULTS
          ============================================================ -->
     <section class="cs-section" aria-labelledby="cs-impact-heading">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-shell">
         <p class="cs-eyebrow">Impact</p>
         <h2 class="cs-display cs-section__heading" id="cs-impact-heading">Project results.</h2>
@@ -241,6 +271,12 @@ const counter = `Case Study ${project.index} / 05`;
          RELATED / MORE WORK
          ============================================================ -->
     <section class="cs-section" aria-labelledby="cs-related-heading">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-shell">
         <p class="cs-eyebrow">More work</p>
         <h2 class="cs-display cs-section__heading" id="cs-related-heading">Related projects.</h2>
@@ -269,6 +305,12 @@ const counter = `Case Study ${project.index} / 05`;
          MARQUEE CTA
          ============================================================ -->
     <section class="cs-cta" aria-label="Contact call to action">
+      <div class="grid-frame" aria-hidden="true" data-layout-grid>
+        <span class="grid-frame__v" style="left: 33.333%"></span>
+        <span class="grid-frame__v" style="left: 66.666%"></span>
+        <span class="grid-frame__h" style="top: var(--header-h)"></span>
+        <span class="grid-frame__h" style="bottom: 0"></span>
+      </div>
       <div class="cs-marquee" data-case-marquee>
         <div class="cs-marquee__track" data-case-marquee-track>
           <span>
@@ -505,6 +547,7 @@ const counter = `Case Study ${project.index} / 05`;
 
   /* ---------- Sections ---------- */
   .cs-section {
+    position: relative;
     padding: 5rem var(--frame-x);
     border-top: 1px solid var(--cs-line);
     background: var(--cs-bg);
@@ -751,6 +794,7 @@ const counter = `Case Study ${project.index} / 05`;
 
   /* ---------- Marquee ---------- */
   .cs-cta {
+    position: relative;
     padding: 5rem 0;
     border-top: 1px solid var(--cs-line);
     overflow: hidden;
