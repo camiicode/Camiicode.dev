@@ -11,6 +11,9 @@ import { initTheme } from './theme';
 import { initTilt } from './tilt';
 import { initWorkFilter } from './workFilter';
 import { initWorkReel } from './workReel';
+import { initHome } from './home';
+import { initHomepage } from './homepage';
+void initHomepage;
 import { initCaseStudy } from './caseStudy';
 
 /**
@@ -31,6 +34,7 @@ const INITIALIZERS: readonly LifecycleInitializer[] = [
   { id: 'workFilter', init: initWorkFilter },
   { id: 'workReel', init: initWorkReel },
   { id: 'caseStudy', init: initCaseStudy },
+  { id: 'home', init: initHome },
 ];
 
 const lifecycle = new AnimationLifecycle(INITIALIZERS);
