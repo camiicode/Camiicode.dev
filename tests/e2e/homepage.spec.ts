@@ -57,3 +57,19 @@ test('milestone timeline centers first card at start and last card at end', asyn
   const nodeTop = activeNodeBox!.y;
   expect(headerBottom).toBeLessThanOrEqual(nodeTop + 1);
 });
+
+test('homepage Featured Work CTA links to /work', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' });
+  await expect(page.locator('.hero-btn--solid')).toHaveAttribute('href', '/work');
+});
+
+test('global scroll progress bar exists and updates on scroll', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' });
+  await expect(page.locator('#progress')).toBeAttached();
+
+  const before = await page.locator('#progress').evaluate((el) => (el as HTMLElement).style.width);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(150);
+  const after = await page.locator('#progress').evaluate((el) => (el as HTMLElement).style.width);
+  expect(after).not.toBe(before);
+});
