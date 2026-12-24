@@ -180,11 +180,9 @@ test('every page heading, eyebrow and lead reads in English', async ({ page }) =
   }
 
   await page.goto('/');
-  await expect(page.locator('#about .section-title')).toHaveText('Self-taught since fourteen.');
-  await expect(page.locator('#projects .section-title')).toHaveText('Products in production.');
-  await expect(page.locator('#studio .section-title')).toHaveText(
-    'In continuous development.',
-  );
+  await expect(page.locator('#about-title')).toHaveText('Self-taught since fourteen.');
+  await expect(page.locator('#featured-title')).toHaveText('Selected work.');
+  await expect(page.locator('#lab-title')).toHaveText('In continuous development.');
 });
 
 test('the CV selector still offers the Spanish and English files in English UI', async ({
