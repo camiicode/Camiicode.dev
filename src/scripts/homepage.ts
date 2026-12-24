@@ -42,8 +42,13 @@ export function initHomepage(): () => void {
   if (wrap && track) {
     const layoutTimeline = (): void => {
       const stickyH = window.innerHeight;
-      const trackWidth = track.scrollWidth;
-      const maxShift = Math.max(0, trackWidth - window.innerWidth + 68);
+      const lastNode = nodes[nodes.length - 1];
+      // Shift distance that brings the last milestone card's center onto the
+      // active focal slot (viewport center). Using the last node's offset keeps
+      // the trailing gutter (padding) accounted for, which scrollWidth omits.
+      const maxShift = lastNode
+        ? Math.max(0, lastNode.offsetLeft + lastNode.offsetWidth / 2 - window.innerWidth / 2)
+        : 0;
       wrap.style.height = `${stickyH + maxShift}px`;
       timelineMaxShift = maxShift;
     };

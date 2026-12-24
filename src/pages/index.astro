@@ -448,7 +448,7 @@ const allProjects = getPublishedWorkProjects();
     justify-content: center;
     background: var(--cc-bg-about);
   }
-  .timeline-head {
+  .timeline-sticky .timeline-head {
     position: absolute;
     top: clamp(3.5rem, 8vh, 5rem);
     left: 0;
@@ -485,7 +485,9 @@ const allProjects = getPublishedWorkProjects();
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 0 var(--frame-x);
+    /* Symmetric leading/trailing gutters so the first and last milestone cards
+       center on the active focal slot at 0% and 100% scroll progress. */
+    padding-inline: calc(50% - (min(30rem, 74vw) / 2));
     will-change: transform;
   }
   .node {
