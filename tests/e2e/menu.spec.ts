@@ -36,10 +36,11 @@ test('menu closes with the Escape key', async ({ page }) => {
   await expect(page.locator('[data-menu]')).toHaveAttribute('aria-hidden', 'true');
 });
 
-test('in-page anchors keep their smooth scroll behavior', async ({ page }) => {
+test('Featured Work CTA navigates to the work page', async ({ page }) => {
   await page.goto('/');
 
   await page.locator('[data-hero]').getByRole('link', { name: 'Featured Work' }).click();
 
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await page.waitForURL('**/work');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Selected');
 });

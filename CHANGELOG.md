@@ -58,6 +58,12 @@ not be presented as shipped.
     featured case study suggestions, `noindex` directive, keyboard operability,
     custom cursor support and responsive layout.
     (`tomanote`, `av-seguros-real`, `vera`, `joyeria-londres`, `kajja`),
+-   Homepage below-the-fold redesign (`src/pages/index.astro`) porting the
+    `temp-index.html` prototype (about museum timeline, featured work carousel
+    and case list, LAB specimens, bento notes and mask reveal) onto native
+    Camiicode design tokens, reading projects from `getFeaturedWorkProjects()` /
+    `getPublishedWorkProjects()`, with mobile-first CSS and an `initHome`
+    initializer registered in AnimationLifecycle.
     generated from the typed `work` collection with unique titles and
     descriptions, a full-bleed hero media frame (video with poster and
     reduced-motion guard or image), metadata spec rail, overview, numbered

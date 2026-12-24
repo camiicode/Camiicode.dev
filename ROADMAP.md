@@ -1086,6 +1086,35 @@ Implement:
 
 **Release target:** `v0.3.0`
 
+### milestone-0.2.5 — Homepage Below-the-Fold Redesign
+
+**Branch:** `milestone-0.2.5_homepage-below-fold-redesign`
+
+Redesign everything below the first `<section>` (3D Hero) of the homepage using
+`temp-index.html` as the visual reference, adapted to Camiicode.dev's native
+design tokens. Preserve the 3D Hero 100% intact.
+
+Scope:
+
+- About museum timeline, featured work carousel + case list, LAB specimens,
+  bento notes and mask reveal.
+- Project cards read from `getPublishedWorkProjects()` /
+  `getFeaturedWorkProjects()` with valid `/work/<slug>` links.
+- Mobile-first CSS (`min-width` only), English-only copy, BaseLayout (no
+  duplicate navbar).
+- Interactive behaviors registered in AnimationLifecycle with teardown.
+- `temp-index.html` deleted once implemented.
+
+**Acceptance criteria:**
+
+- First Hero section remains untouched.
+- Below-fold sections render the new architecture with native tokens.
+- Project links use real published slugs; no fabricated projects/metrics.
+- Zero `max-width` media queries; zero "Mixxy Studio".
+- Full quality gate passes.
+
+**Release target:** `v0.3.0`
+
 ---
 
 # v0.4.0 — About, Professional Journey & Resume
