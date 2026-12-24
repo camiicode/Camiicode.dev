@@ -7,6 +7,7 @@ import { AnimationLifecycle, type LifecycleInitializer } from './lifecycle';
 import { initMagnetic } from './magnetic';
 import { initMenu } from './menu';
 import { initScroll, scrollTriggerCount } from './scroll';
+import { initScrollProgress } from './scrollProgress';
 import { initTheme } from './theme';
 import { initTilt } from './tilt';
 import { initWorkFilter } from './workFilter';
@@ -26,6 +27,7 @@ import { initCaseStudy } from './caseStudy';
 const INITIALIZERS: readonly LifecycleInitializer[] = [
   { id: 'theme', init: initTheme },
   { id: 'scroll', init: initScroll },
+  { id: 'scrollProgress', init: initScrollProgress },
   { id: 'menu', init: initMenu },
   { id: 'language', init: initLanguage },
   { id: 'cursor', init: initCursor },

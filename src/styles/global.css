@@ -714,6 +714,19 @@ html.lenis body {
     color: var(--cc-primary-light);
   }
 
+  /* Global scroll progress bar ----------------------------------- */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--cc-accent);
+    z-index: 200;
+    pointer-events: none;
+    transition: width 0.1s linear;
+  }
+
   /* Hero --------------------------------------------------------- */
   .hero {
     position: relative;
